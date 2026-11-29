@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from .lead_response_custom_fields import LeadResponse_customFields
     from .lead_response_inquiry import LeadResponse_inquiry
     from .lead_response_phone_identity import LeadResponse_phoneIdentity
+    from .lead_response_possible_duplicate import LeadResponse_possibleDuplicate
     from .lead_response_processing_status import LeadResponse_processingStatus
     from .lead_response_profile import LeadResponse_profile
     from .lead_response_service_address import LeadResponse_serviceAddress
@@ -74,6 +75,8 @@ class LeadResponse(AdditionalDataHolder, Parsable):
     modified_at: Optional[datetime.datetime] = None
     # Describes Leadping's canonical identity for a phone number, including normalization, carrier, line type, reputation, and lookup history.
     phone_identity: Optional[LeadResponse_phoneIdentity] = None
+    # An intake match. Earlier lead details are supplied only when visible to the viewer.
+    possible_duplicate: Optional[LeadResponse_possibleDuplicate] = None
     # Defines the asynchronous verification and enrichment lifecycle for a lead.
     processing_status: Optional[LeadResponse_processingStatus] = None
     # UTC timestamp when the processing stage last changed.
@@ -112,6 +115,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
         from .lead_response_custom_fields import LeadResponse_customFields
         from .lead_response_inquiry import LeadResponse_inquiry
         from .lead_response_phone_identity import LeadResponse_phoneIdentity
+        from .lead_response_possible_duplicate import LeadResponse_possibleDuplicate
         from .lead_response_processing_status import LeadResponse_processingStatus
         from .lead_response_profile import LeadResponse_profile
         from .lead_response_service_address import LeadResponse_serviceAddress
@@ -126,6 +130,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
         from .lead_response_custom_fields import LeadResponse_customFields
         from .lead_response_inquiry import LeadResponse_inquiry
         from .lead_response_phone_identity import LeadResponse_phoneIdentity
+        from .lead_response_possible_duplicate import LeadResponse_possibleDuplicate
         from .lead_response_processing_status import LeadResponse_processingStatus
         from .lead_response_profile import LeadResponse_profile
         from .lead_response_service_address import LeadResponse_serviceAddress
@@ -155,6 +160,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
             "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(LeadMetadata)),
             "modifiedAt": lambda n : setattr(self, 'modified_at', n.get_datetime_value()),
             "phoneIdentity": lambda n : setattr(self, 'phone_identity', n.get_object_value(LeadResponse_phoneIdentity)),
+            "possibleDuplicate": lambda n : setattr(self, 'possible_duplicate', n.get_object_value(LeadResponse_possibleDuplicate)),
             "processingStatus": lambda n : setattr(self, 'processing_status', n.get_enum_value(LeadResponse_processingStatus)),
             "processingStatusChangedAt": lambda n : setattr(self, 'processing_status_changed_at', n.get_datetime_value()),
             "processingStatusReason": lambda n : setattr(self, 'processing_status_reason', n.get_str_value()),
@@ -195,6 +201,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
         writer.write_object_value("metadata", self.metadata)
         writer.write_datetime_value("modifiedAt", self.modified_at)
         writer.write_object_value("phoneIdentity", self.phone_identity)
+        writer.write_object_value("possibleDuplicate", self.possible_duplicate)
         writer.write_enum_value("processingStatus", self.processing_status)
         writer.write_datetime_value("processingStatusChangedAt", self.processing_status_changed_at)
         writer.write_str_value("processingStatusReason", self.processing_status_reason)

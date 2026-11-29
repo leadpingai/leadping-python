@@ -29,6 +29,8 @@ class OrganizationRequest(AdditionalDataHolder, Parsable):
     called_lead_status_id: Optional[str] = None
     # Human-readable description that explains this organization profile request to API users.
     description: Optional[str] = None
+    # Days to look back for possible duplicate leads across the organization. Zero disables detection.
+    duplicate_lead_lookback_days: Optional[int] = None
     # Employer Identification Number used for organization and 10DLC verification.
     ein: Optional[str] = None
     # Whether the organization was formed less than 90 days ago.
@@ -80,6 +82,7 @@ class OrganizationRequest(AdditionalDataHolder, Parsable):
             "automaticallyMarkLeadsMessaged": lambda n : setattr(self, 'automatically_mark_leads_messaged', n.get_bool_value()),
             "calledLeadStatusId": lambda n : setattr(self, 'called_lead_status_id', n.get_str_value()),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
+            "duplicateLeadLookbackDays": lambda n : setattr(self, 'duplicate_lead_lookback_days', n.get_int_value()),
             "ein": lambda n : setattr(self, 'ein', n.get_str_value()),
             "isYoungerThan90": lambda n : setattr(self, 'is_younger_than90', n.get_bool_value()),
             "messagedLeadStatusId": lambda n : setattr(self, 'messaged_lead_status_id', n.get_str_value()),
@@ -109,6 +112,7 @@ class OrganizationRequest(AdditionalDataHolder, Parsable):
         writer.write_bool_value("automaticallyMarkLeadsMessaged", self.automatically_mark_leads_messaged)
         writer.write_str_value("calledLeadStatusId", self.called_lead_status_id)
         writer.write_str_value("description", self.description)
+        writer.write_int_value("duplicateLeadLookbackDays", self.duplicate_lead_lookback_days)
         writer.write_str_value("ein", self.ein)
         writer.write_bool_value("isYoungerThan90", self.is_younger_than90)
         writer.write_str_value("messagedLeadStatusId", self.messaged_lead_status_id)

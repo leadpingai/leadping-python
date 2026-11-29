@@ -71,6 +71,8 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
     description: Optional[str] = None
     # Domain name connected to the organization website or activation workflow.
     domain: Optional[str] = None
+    # Days to look back for possible duplicate leads across the organization. Zero disables detection.
+    duplicate_lead_lookback_days: Optional[int] = None
     # Employer Identification Number used for organization and 10DLC verification.
     ein: Optional[str] = None
     # Extends an identifier-and-name resource reference with an optional string value used for display or selection metadata.
@@ -180,6 +182,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
             "createdAt": lambda n : setattr(self, 'created_at', n.get_datetime_value()),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "domain": lambda n : setattr(self, 'domain', n.get_str_value()),
+            "duplicateLeadLookbackDays": lambda n : setattr(self, 'duplicate_lead_lookback_days', n.get_int_value()),
             "ein": lambda n : setattr(self, 'ein', n.get_str_value()),
             "einDocument": lambda n : setattr(self, 'ein_document', n.get_object_value(OrganizationResponse_einDocument)),
             "enabled": lambda n : setattr(self, 'enabled', n.get_bool_value()),
@@ -232,6 +235,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
         writer.write_datetime_value("createdAt", self.created_at)
         writer.write_str_value("description", self.description)
         writer.write_str_value("domain", self.domain)
+        writer.write_int_value("duplicateLeadLookbackDays", self.duplicate_lead_lookback_days)
         writer.write_str_value("ein", self.ein)
         writer.write_object_value("einDocument", self.ein_document)
         writer.write_bool_value("enabled", self.enabled)
