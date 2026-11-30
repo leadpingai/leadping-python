@@ -55,6 +55,8 @@ class AutomationResponse(AdditionalDataHolder, Parsable):
     organization: Optional[AutomationResponse_organization] = None
     # Organization ID that owns this automation.
     organization_id: Optional[str] = None
+    # When the current automation version was saved and its schedule started.
+    schedule_started_at: Optional[datetime.datetime] = None
     # Scope that limits where this automation configuration response applies in Leadping.
     scope: Optional[str] = None
     # Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
@@ -116,6 +118,7 @@ class AutomationResponse(AdditionalDataHolder, Parsable):
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "organization": lambda n : setattr(self, 'organization', n.get_object_value(AutomationResponse_organization)),
             "organizationId": lambda n : setattr(self, 'organization_id', n.get_str_value()),
+            "scheduleStartedAt": lambda n : setattr(self, 'schedule_started_at', n.get_datetime_value()),
             "scope": lambda n : setattr(self, 'scope', n.get_str_value()),
             "timeZoneId": lambda n : setattr(self, 'time_zone_id', n.get_str_value()),
             "triggers": lambda n : setattr(self, 'triggers', n.get_collection_of_object_values(AutomationTrigger)),
@@ -150,6 +153,7 @@ class AutomationResponse(AdditionalDataHolder, Parsable):
         writer.write_str_value("name", self.name)
         writer.write_object_value("organization", self.organization)
         writer.write_str_value("organizationId", self.organization_id)
+        writer.write_datetime_value("scheduleStartedAt", self.schedule_started_at)
         writer.write_str_value("scope", self.scope)
         writer.write_str_value("timeZoneId", self.time_zone_id)
         writer.write_collection_of_object_values("triggers", self.triggers)

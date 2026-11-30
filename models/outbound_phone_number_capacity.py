@@ -32,9 +32,9 @@ class OutboundPhoneNumberCapacity(AdditionalDataHolder, Parsable):
     phone_number_id: Optional[str] = None
     # Indicates whether this phone number has an approved 10DLC messaging campaign assignment.
     sms_approved: Optional[bool] = None
-    # Next midnight Eastern time, when SMS daily capacity resets.
+    # Next time an attempt leaves the rolling 24-hour SMS window.
     sms_daily_resets_at: Optional[datetime.datetime] = None
-    # Start of the next Eastern time hour, when SMS hourly capacity resets.
+    # Next time an attempt leaves the rolling 60-minute SMS window.
     sms_hourly_resets_at: Optional[datetime.datetime] = None
     # Number of SMS limit this hour represented by this Leadping outbound phone number capacity.
     sms_limit_this_hour: Optional[int] = None
@@ -44,6 +44,8 @@ class OutboundPhoneNumberCapacity(AdditionalDataHolder, Parsable):
     sms_limit_today: Optional[int] = None
     # The next time SMS capacity becomes available in the rolling minute window.
     sms_minutely_resets_at: Optional[datetime.datetime] = None
+    # Earliest projected automated SMS slot under the current sender limits and spacing. Null when unavailable.
+    sms_next_slot_at: Optional[datetime.datetime] = None
     # Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
     sms_ramp_direction: Optional[OutboundPhoneNumberCapacity_smsRampDirection] = None
     # Indicates whether SMS limits for this phone number are still ramping up.
@@ -60,9 +62,9 @@ class OutboundPhoneNumberCapacity(AdditionalDataHolder, Parsable):
     sms_used_this_minute: Optional[int] = None
     # SMS used today for the applicable messaging or voice capacity window.
     sms_used_today: Optional[int] = None
-    # Next midnight Eastern time, when voice daily capacity resets.
+    # Next time an attempt leaves the rolling 24-hour voice window.
     voice_daily_resets_at: Optional[datetime.datetime] = None
-    # Start of the next Eastern time hour, when voice hourly capacity resets.
+    # Next time an attempt leaves the rolling 60-minute voice window.
     voice_hourly_resets_at: Optional[datetime.datetime] = None
     # Voice limit this hour associated with this Leadping outbound phone number capacity.
     voice_limit_this_hour: Optional[int] = None
@@ -72,6 +74,8 @@ class OutboundPhoneNumberCapacity(AdditionalDataHolder, Parsable):
     voice_limit_today: Optional[int] = None
     # The next time voice capacity becomes available in the rolling minute window.
     voice_minutely_resets_at: Optional[datetime.datetime] = None
+    # Earliest projected call slot under the current sender limits and spacing. Null when unavailable.
+    voice_next_slot_at: Optional[datetime.datetime] = None
     # Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
     voice_ramp_direction: Optional[OutboundPhoneNumberCapacity_voiceRampDirection] = None
     # Indicates whether call limits for this phone number are still ramping up.
@@ -127,6 +131,7 @@ class OutboundPhoneNumberCapacity(AdditionalDataHolder, Parsable):
             "smsLimitThisMinute": lambda n : setattr(self, 'sms_limit_this_minute', n.get_int_value()),
             "smsLimitToday": lambda n : setattr(self, 'sms_limit_today', n.get_int_value()),
             "smsMinutelyResetsAt": lambda n : setattr(self, 'sms_minutely_resets_at', n.get_datetime_value()),
+            "smsNextSlotAt": lambda n : setattr(self, 'sms_next_slot_at', n.get_datetime_value()),
             "smsRampDirection": lambda n : setattr(self, 'sms_ramp_direction', n.get_enum_value(OutboundPhoneNumberCapacity_smsRampDirection)),
             "smsRamping": lambda n : setattr(self, 'sms_ramping', n.get_bool_value()),
             "smsRemainingThisHour": lambda n : setattr(self, 'sms_remaining_this_hour', n.get_int_value()),
@@ -141,6 +146,7 @@ class OutboundPhoneNumberCapacity(AdditionalDataHolder, Parsable):
             "voiceLimitThisMinute": lambda n : setattr(self, 'voice_limit_this_minute', n.get_int_value()),
             "voiceLimitToday": lambda n : setattr(self, 'voice_limit_today', n.get_int_value()),
             "voiceMinutelyResetsAt": lambda n : setattr(self, 'voice_minutely_resets_at', n.get_datetime_value()),
+            "voiceNextSlotAt": lambda n : setattr(self, 'voice_next_slot_at', n.get_datetime_value()),
             "voiceRampDirection": lambda n : setattr(self, 'voice_ramp_direction', n.get_enum_value(OutboundPhoneNumberCapacity_voiceRampDirection)),
             "voiceRamping": lambda n : setattr(self, 'voice_ramping', n.get_bool_value()),
             "voiceRemainingThisHour": lambda n : setattr(self, 'voice_remaining_this_hour', n.get_int_value()),
@@ -173,6 +179,7 @@ class OutboundPhoneNumberCapacity(AdditionalDataHolder, Parsable):
         writer.write_int_value("smsLimitThisMinute", self.sms_limit_this_minute)
         writer.write_int_value("smsLimitToday", self.sms_limit_today)
         writer.write_datetime_value("smsMinutelyResetsAt", self.sms_minutely_resets_at)
+        writer.write_datetime_value("smsNextSlotAt", self.sms_next_slot_at)
         writer.write_enum_value("smsRampDirection", self.sms_ramp_direction)
         writer.write_bool_value("smsRamping", self.sms_ramping)
         writer.write_int_value("smsRemainingThisHour", self.sms_remaining_this_hour)
@@ -187,6 +194,7 @@ class OutboundPhoneNumberCapacity(AdditionalDataHolder, Parsable):
         writer.write_int_value("voiceLimitThisMinute", self.voice_limit_this_minute)
         writer.write_int_value("voiceLimitToday", self.voice_limit_today)
         writer.write_datetime_value("voiceMinutelyResetsAt", self.voice_minutely_resets_at)
+        writer.write_datetime_value("voiceNextSlotAt", self.voice_next_slot_at)
         writer.write_enum_value("voiceRampDirection", self.voice_ramp_direction)
         writer.write_bool_value("voiceRamping", self.voice_ramping)
         writer.write_int_value("voiceRemainingThisHour", self.voice_remaining_this_hour)

@@ -39,6 +39,12 @@ class OrganizationRequest(AdditionalDataHolder, Parsable):
     messaged_lead_status_id: Optional[str] = None
     # Primary organization name.
     name: Optional[str] = None
+    # Statuses excluded from Next call.
+    next_call_excluded_status_ids: Optional[list[str]] = None
+    # Tags that exclude a lead from Next call.
+    next_call_excluded_tag_ids: Optional[list[str]] = None
+    # Additional statuses eligible for Next call.
+    next_call_included_status_ids: Optional[list[str]] = None
     # Main service or offer described during organization setup.
     offer: Optional[str] = None
     # Phone details for the lead, user, or organization represented by this organization profile request.
@@ -87,6 +93,9 @@ class OrganizationRequest(AdditionalDataHolder, Parsable):
             "isYoungerThan90": lambda n : setattr(self, 'is_younger_than90', n.get_bool_value()),
             "messagedLeadStatusId": lambda n : setattr(self, 'messaged_lead_status_id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
+            "nextCallExcludedStatusIds": lambda n : setattr(self, 'next_call_excluded_status_ids', n.get_collection_of_primitive_values(str)),
+            "nextCallExcludedTagIds": lambda n : setattr(self, 'next_call_excluded_tag_ids', n.get_collection_of_primitive_values(str)),
+            "nextCallIncludedStatusIds": lambda n : setattr(self, 'next_call_included_status_ids', n.get_collection_of_primitive_values(str)),
             "offer": lambda n : setattr(self, 'offer', n.get_str_value()),
             "phone": lambda n : setattr(self, 'phone', n.get_str_value()),
             "secondaryName": lambda n : setattr(self, 'secondary_name', n.get_str_value()),
@@ -117,6 +126,9 @@ class OrganizationRequest(AdditionalDataHolder, Parsable):
         writer.write_bool_value("isYoungerThan90", self.is_younger_than90)
         writer.write_str_value("messagedLeadStatusId", self.messaged_lead_status_id)
         writer.write_str_value("name", self.name)
+        writer.write_collection_of_primitive_values("nextCallExcludedStatusIds", self.next_call_excluded_status_ids)
+        writer.write_collection_of_primitive_values("nextCallExcludedTagIds", self.next_call_excluded_tag_ids)
+        writer.write_collection_of_primitive_values("nextCallIncludedStatusIds", self.next_call_included_status_ids)
         writer.write_str_value("offer", self.offer)
         writer.write_str_value("phone", self.phone)
         writer.write_str_value("secondaryName", self.secondary_name)

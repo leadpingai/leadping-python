@@ -12,6 +12,10 @@ class IncomingCallerResponse(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
+    # The matched lead's profile image, when available.
+    lead_avatar_url: Optional[str] = None
+    # The matched lead's email for Gravatar fallback.
+    lead_email: Optional[str] = None
     # The lead associated with the caller in the current organization.
     lead_id: Optional[str] = None
     # The associated lead's name, when available.
@@ -34,6 +38,8 @@ class IncomingCallerResponse(AdditionalDataHolder, Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         fields: dict[str, Callable[[Any], None]] = {
+            "leadAvatarUrl": lambda n : setattr(self, 'lead_avatar_url', n.get_str_value()),
+            "leadEmail": lambda n : setattr(self, 'lead_email', n.get_str_value()),
             "leadId": lambda n : setattr(self, 'lead_id', n.get_str_value()),
             "leadName": lambda n : setattr(self, 'lead_name', n.get_str_value()),
         }
@@ -47,6 +53,8 @@ class IncomingCallerResponse(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
+        writer.write_str_value("leadAvatarUrl", self.lead_avatar_url)
+        writer.write_str_value("leadEmail", self.lead_email)
         writer.write_str_value("leadId", self.lead_id)
         writer.write_str_value("leadName", self.lead_name)
         writer.write_additional_data_value(self.additional_data)
