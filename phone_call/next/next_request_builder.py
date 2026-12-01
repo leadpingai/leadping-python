@@ -8,6 +8,7 @@ from uuid import UUID
 
 if TYPE_CHECKING:
     from .item.with_request_item_request_builder import WithRequestItemRequestBuilder
+    from .mobile.mobile_request_builder import MobileRequestBuilder
 
 class NextRequestBuilder(BaseRequestBuilder):
     """
@@ -35,5 +36,14 @@ class NextRequestBuilder(BaseRequestBuilder):
         url_tpl_params = get_path_parameters(self.path_parameters)
         url_tpl_params["requestId"] = request_id
         return WithRequestItemRequestBuilder(self.request_adapter, url_tpl_params)
+    
+    @property
+    def mobile(self) -> MobileRequestBuilder:
+        """
+        The mobile property
+        """
+        from .mobile.mobile_request_builder import MobileRequestBuilder
+
+        return MobileRequestBuilder(self.request_adapter, self.path_parameters)
     
 

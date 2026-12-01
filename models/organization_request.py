@@ -35,6 +35,8 @@ class OrganizationRequest(AdditionalDataHolder, Parsable):
     ein: Optional[str] = None
     # Whether the organization was formed less than 90 days ago.
     is_younger_than90: Optional[bool] = None
+    # Wallet balance in USD at or below which the organization receives a low-balance warning.
+    low_balance_warning_threshold: Optional[float] = None
     # Destination status for delivered outbound messages.
     messaged_lead_status_id: Optional[str] = None
     # Primary organization name.
@@ -91,6 +93,7 @@ class OrganizationRequest(AdditionalDataHolder, Parsable):
             "duplicateLeadLookbackDays": lambda n : setattr(self, 'duplicate_lead_lookback_days', n.get_int_value()),
             "ein": lambda n : setattr(self, 'ein', n.get_str_value()),
             "isYoungerThan90": lambda n : setattr(self, 'is_younger_than90', n.get_bool_value()),
+            "lowBalanceWarningThreshold": lambda n : setattr(self, 'low_balance_warning_threshold', n.get_float_value()),
             "messagedLeadStatusId": lambda n : setattr(self, 'messaged_lead_status_id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "nextCallExcludedStatusIds": lambda n : setattr(self, 'next_call_excluded_status_ids', n.get_collection_of_primitive_values(str)),
@@ -124,6 +127,7 @@ class OrganizationRequest(AdditionalDataHolder, Parsable):
         writer.write_int_value("duplicateLeadLookbackDays", self.duplicate_lead_lookback_days)
         writer.write_str_value("ein", self.ein)
         writer.write_bool_value("isYoungerThan90", self.is_younger_than90)
+        writer.write_float_value("lowBalanceWarningThreshold", self.low_balance_warning_threshold)
         writer.write_str_value("messagedLeadStatusId", self.messaged_lead_status_id)
         writer.write_str_value("name", self.name)
         writer.write_collection_of_primitive_values("nextCallExcludedStatusIds", self.next_call_excluded_status_ids)

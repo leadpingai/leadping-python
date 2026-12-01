@@ -83,6 +83,8 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
     id: Optional[str] = None
     # Whether this record belongs to demo data.
     is_demo: Optional[bool] = None
+    # Wallet balance in USD at or below which the organization receives a low-balance warning.
+    low_balance_warning_threshold: Optional[float] = None
     # Destination status for delivered outbound messages.
     messaged_lead_status_id: Optional[str] = None
     # UTC timestamp when the resource was last modified, or null when it has not been updated.
@@ -194,6 +196,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
             "enabled": lambda n : setattr(self, 'enabled', n.get_bool_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isDemo": lambda n : setattr(self, 'is_demo', n.get_bool_value()),
+            "lowBalanceWarningThreshold": lambda n : setattr(self, 'low_balance_warning_threshold', n.get_float_value()),
             "messagedLeadStatusId": lambda n : setattr(self, 'messaged_lead_status_id', n.get_str_value()),
             "modifiedAt": lambda n : setattr(self, 'modified_at', n.get_datetime_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
@@ -250,6 +253,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
         writer.write_bool_value("enabled", self.enabled)
         writer.write_str_value("id", self.id)
         writer.write_bool_value("isDemo", self.is_demo)
+        writer.write_float_value("lowBalanceWarningThreshold", self.low_balance_warning_threshold)
         writer.write_str_value("messagedLeadStatusId", self.messaged_lead_status_id)
         writer.write_datetime_value("modifiedAt", self.modified_at)
         writer.write_str_value("name", self.name)
