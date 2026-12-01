@@ -24,7 +24,7 @@ class WithChannelItemRequestBuilder(BaseRequestBuilder):
     def by_opted_in(self,opted_in: bool) -> WithOptedInItemRequestBuilder:
         """
         Gets an item from the leadping.suppressions.admin.leads.item.item.item collection
-        param opted_in: Unique identifier of the item
+        param opted_in: Whether the lead opted in to the specified channel.
         Returns: WithOptedInItemRequestBuilder
         """
         if opted_in is None:

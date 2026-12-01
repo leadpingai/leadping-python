@@ -45,7 +45,12 @@ class DeclineRequestBuilder(BaseRequestBuilder):
         from ...models.problem_details import ProblemDetails
 
         error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": ProblemDetails,
+            "404": ProblemDetails,
+            "409": ProblemDetails,
+            "415": ProblemDetails,
             "429": ProblemDetails,
+            "503": ProblemDetails,
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
@@ -62,7 +67,7 @@ class DeclineRequestBuilder(BaseRequestBuilder):
             raise TypeError("body cannot be null.")
         request_info = RequestInformation(Method.POST, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "application/problem+json")
+        request_info.headers.try_add("Accept", "application/json, application/problem+json")
         request_info.set_content_from_parsable(self.request_adapter, "application/json", body)
         return request_info
     

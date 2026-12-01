@@ -14,6 +14,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ....models.phone_call_response import PhoneCallResponse
     from ....models.problem_details import ProblemDetails
     from ....models.request_data_options import RequestDataOptions
 
@@ -30,12 +31,12 @@ class WithRequestItemRequestBuilder(BaseRequestBuilder):
         """
         super().__init__(request_adapter, "{+baseurl}/phone-call/next/{requestId}{?texting*}", path_parameters)
     
-    async def post(self,body: RequestDataOptions, request_configuration: Optional[RequestConfiguration[WithRequestItemRequestBuilderPostQueryParameters]] = None) -> Optional[bytes]:
+    async def post(self,body: RequestDataOptions, request_configuration: Optional[RequestConfiguration[WithRequestItemRequestBuilderPostQueryParameters]] = None) -> Optional[PhoneCallResponse]:
         """
         Start the next eligible call from a rep’s Leadping inbox. Supply the inbox filters so the next call comes from the leads in the rep’s current view.
         param body: Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: bytes
+        Returns: Optional[PhoneCallResponse]
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -45,13 +46,17 @@ class WithRequestItemRequestBuilder(BaseRequestBuilder):
         from ....models.problem_details import ProblemDetails
 
         error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": ProblemDetails,
             "401": ProblemDetails,
             "403": ProblemDetails,
+            "415": ProblemDetails,
             "429": ProblemDetails,
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        return await self.request_adapter.send_primitive_async(request_info, "bytes", error_mapping)
+        from ....models.phone_call_response import PhoneCallResponse
+
+        return await self.request_adapter.send_async(request_info, PhoneCallResponse, error_mapping)
     
     def to_post_request_information(self,body: RequestDataOptions, request_configuration: Optional[RequestConfiguration[WithRequestItemRequestBuilderPostQueryParameters]] = None) -> RequestInformation:
         """
@@ -64,7 +69,7 @@ class WithRequestItemRequestBuilder(BaseRequestBuilder):
             raise TypeError("body cannot be null.")
         request_info = RequestInformation(Method.POST, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "application/problem+json")
+        request_info.headers.try_add("Accept", "application/json")
         request_info.set_content_from_parsable(self.request_adapter, "application/json", body)
         return request_info
     
@@ -83,6 +88,7 @@ class WithRequestItemRequestBuilder(BaseRequestBuilder):
         """
         Start the next eligible call from a rep’s Leadping inbox. Supply the inbox filters so the next call comes from the leads in the rep’s current view.
         """
+        # Whether to use the texting inbox filters when selecting the next lead.
         texting: Optional[bool] = None
 
     

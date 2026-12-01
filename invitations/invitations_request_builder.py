@@ -35,7 +35,7 @@ class InvitationsRequestBuilder(BaseRequestBuilder):
     def by_id(self,id: str) -> InvitationsItemRequestBuilder:
         """
         Gets an item from the leadping.invitations.item collection
-        param id: Unique identifier of the item
+        param id: The invitation identifier.
         Returns: InvitationsItemRequestBuilder
         """
         if id is None:
@@ -76,7 +76,7 @@ class InvitationsRequestBuilder(BaseRequestBuilder):
         """
         request_info = RequestInformation(Method.GET, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "text/plain;q=0.9")
+        request_info.headers.try_add("Accept", "application/json")
         return request_info
     
     def with_url(self,raw_url: str) -> InvitationsRequestBuilder:
@@ -103,6 +103,7 @@ class InvitationsRequestBuilder(BaseRequestBuilder):
         """
         List open, unexpired organization invitations for the signed-in recipient’s verified email address, or use an invitation token to look up one invite.
         """
+        # The optional invitation link token for the recipient.
         token: Optional[str] = None
 
     

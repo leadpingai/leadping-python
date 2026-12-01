@@ -19,4 +19,5 @@ class BillableUnit(str, Enum):
     Payment_processing_fee = "payment_processing_fee",
     Connection_action = "connection_action",
     Automation_run = "automation_run",
+    Ai_credit = "ai_credit",
 

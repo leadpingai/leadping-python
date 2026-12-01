@@ -32,7 +32,7 @@ class WithOptedInItemRequestBuilder(BaseRequestBuilder):
     
     async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SuppressionCheckResult]:
         """
-        Record a lead's SMS or voice opt-in or opt-out as a platform administrator.
+        Records the opt-in or opt-out for the specified lead and channel.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[SuppressionCheckResult]
         """
@@ -42,6 +42,7 @@ class WithOptedInItemRequestBuilder(BaseRequestBuilder):
         from .......models.problem_details import ProblemDetails
 
         error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": ProblemDetails,
             "401": ProblemDetails,
             "403": ProblemDetails,
             "429": ProblemDetails,
@@ -54,13 +55,13 @@ class WithOptedInItemRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Record a lead's SMS or voice opt-in or opt-out as a platform administrator.
+        Records the opt-in or opt-out for the specified lead and channel.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
         request_info = RequestInformation(Method.POST, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "text/plain;q=0.9")
+        request_info.headers.try_add("Accept", "application/json")
         return request_info
     
     def with_url(self,raw_url: str) -> WithOptedInItemRequestBuilder:

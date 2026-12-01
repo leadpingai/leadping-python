@@ -30,12 +30,12 @@ class RetryRequestBuilder(BaseRequestBuilder):
         """
         super().__init__(request_adapter, "{+baseurl}/conversations/{conversation%2Did}/retry", path_parameters)
     
-    async def post(self,body: CallRetryRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[bytes]:
+    async def post(self,body: CallRetryRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[bool]:
         """
         Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: bytes
+        Returns: Optional[bool]
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -45,13 +45,16 @@ class RetryRequestBuilder(BaseRequestBuilder):
         from ....models.problem_details import ProblemDetails
 
         error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": ProblemDetails,
             "401": ProblemDetails,
             "403": ProblemDetails,
+            "409": ProblemDetails,
+            "415": ProblemDetails,
             "429": ProblemDetails,
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        return await self.request_adapter.send_primitive_async(request_info, "bytes", error_mapping)
+        return await self.request_adapter.send_primitive_async(request_info, "bool", error_mapping)
     
     def to_post_request_information(self,body: CallRetryRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
@@ -64,7 +67,7 @@ class RetryRequestBuilder(BaseRequestBuilder):
             raise TypeError("body cannot be null.")
         request_info = RequestInformation(Method.POST, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "application/problem+json")
+        request_info.headers.try_add("Accept", "application/json")
         request_info.set_content_from_parsable(self.request_adapter, "application/json", body)
         return request_info
     

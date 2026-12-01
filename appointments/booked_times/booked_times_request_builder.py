@@ -14,6 +14,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ...models.appointment_interval import AppointmentInterval
     from ...models.problem_details import ProblemDetails
 
 class BookedTimesRequestBuilder(BaseRequestBuilder):
@@ -29,11 +30,11 @@ class BookedTimesRequestBuilder(BaseRequestBuilder):
         """
         super().__init__(request_adapter, "{+baseurl}/appointments/booked-times{?appointmentId*,leadId*,ownerId*}", path_parameters)
     
-    async def get(self,request_configuration: Optional[RequestConfiguration[BookedTimesRequestBuilderGetQueryParameters]] = None) -> Optional[bytes]:
+    async def get(self,request_configuration: Optional[RequestConfiguration[BookedTimesRequestBuilderGetQueryParameters]] = None) -> Optional[list[AppointmentInterval]]:
         """
         Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: bytes
+        Returns: Optional[list[AppointmentInterval]]
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -43,11 +44,14 @@ class BookedTimesRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "401": ProblemDetails,
             "403": ProblemDetails,
+            "404": ProblemDetails,
             "429": ProblemDetails,
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        return await self.request_adapter.send_primitive_async(request_info, "bytes", error_mapping)
+        from ...models.appointment_interval import AppointmentInterval
+
+        return await self.request_adapter.send_collection_async(request_info, AppointmentInterval, error_mapping)
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[BookedTimesRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
@@ -57,7 +61,7 @@ class BookedTimesRequestBuilder(BaseRequestBuilder):
         """
         request_info = RequestInformation(Method.GET, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "application/problem+json")
+        request_info.headers.try_add("Accept", "application/json")
         return request_info
     
     def with_url(self,raw_url: str) -> BookedTimesRequestBuilder:
@@ -91,10 +95,13 @@ class BookedTimesRequestBuilder(BaseRequestBuilder):
                 return "ownerId"
             return original_name
         
+        # The appointment to exclude when rescheduling.
         appointment_id: Optional[str] = None
 
+        # The lead identifier.
         lead_id: Optional[str] = None
 
+        # The assignee whose schedule to check. Defaults to the lead assignee or current user.
         owner_id: Optional[str] = None
 
     

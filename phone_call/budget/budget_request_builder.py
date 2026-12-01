@@ -32,7 +32,7 @@ class BudgetRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CallBudgetResponse]:
         """
-        Checks whether wallet credit and spending limits allow the current organization to start a call.
+        Uses the current organization to determine the wallet and spending limits that apply.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[CallBudgetResponse]
         """
@@ -54,13 +54,13 @@ class BudgetRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Checks whether wallet credit and spending limits allow the current organization to start a call.
+        Uses the current organization to determine the wallet and spending limits that apply.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
         request_info = RequestInformation(Method.GET, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "text/plain;q=0.9")
+        request_info.headers.try_add("Accept", "application/json")
         return request_info
     
     def with_url(self,raw_url: str) -> BudgetRequestBuilder:

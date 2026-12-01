@@ -34,7 +34,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     def by_lead_id(self,lead_id: str) -> WithLeadItemRequestBuilder:
         """
         Gets an item from the leadping.automations.item.leads.item collection
-        param lead_id: Unique identifier of the item
+        param lead_id: The lead identifier.
         Returns: WithLeadItemRequestBuilder
         """
         if lead_id is None:
@@ -47,7 +47,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[list[IdNamePair]]:
         """
-        Lists the leads currently enrolled in an automation that the caller can view.
+        Each entry identifies a lead by ID and display name.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[list[IdNamePair]]
         """
@@ -59,6 +59,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "401": ProblemDetails,
             "403": ProblemDetails,
+            "404": ProblemDetails,
             "429": ProblemDetails,
         }
         if not self.request_adapter:
@@ -69,13 +70,13 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Lists the leads currently enrolled in an automation that the caller can view.
+        Each entry identifies a lead by ID and display name.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
         request_info = RequestInformation(Method.GET, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "text/plain;q=0.9")
+        request_info.headers.try_add("Accept", "application/json")
         return request_info
     
     def with_url(self,raw_url: str) -> LeadsRequestBuilder:

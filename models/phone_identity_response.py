@@ -35,8 +35,10 @@ class PhoneIdentityResponse(AdditionalDataHolder, Parsable):
     name: Optional[str] = None
     # The canonical E.164 phone number.
     number: Optional[str] = None
-    # Whether Telnyx rejected SMS routing to this destination with error 40001.
+    # Whether a recipient-specific carrier rejection currently blocks texting.
     sms_not_routable: Optional[bool] = None
+    # The provider error code responsible for the current texting restriction.
+    sms_restriction_code: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> PhoneIdentityResponse:
@@ -71,6 +73,7 @@ class PhoneIdentityResponse(AdditionalDataHolder, Parsable):
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "number": lambda n : setattr(self, 'number', n.get_str_value()),
             "smsNotRoutable": lambda n : setattr(self, 'sms_not_routable', n.get_bool_value()),
+            "smsRestrictionCode": lambda n : setattr(self, 'sms_restriction_code', n.get_str_value()),
         }
         return fields
     
@@ -92,6 +95,7 @@ class PhoneIdentityResponse(AdditionalDataHolder, Parsable):
         writer.write_str_value("name", self.name)
         writer.write_str_value("number", self.number)
         writer.write_bool_value("smsNotRoutable", self.sms_not_routable)
+        writer.write_str_value("smsRestrictionCode", self.sms_restriction_code)
         writer.write_additional_data_value(self.additional_data)
     
 

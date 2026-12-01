@@ -14,6 +14,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ....models.organization_invitation_response import OrganizationInvitationResponse
     from ....models.problem_details import ProblemDetails
 
 class DeclineRequestBuilder(BaseRequestBuilder):
@@ -29,11 +30,11 @@ class DeclineRequestBuilder(BaseRequestBuilder):
         """
         super().__init__(request_adapter, "{+baseurl}/invitations/{id}/decline", path_parameters)
     
-    async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[bytes]:
+    async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[OrganizationInvitationResponse]:
         """
         Decline a pending Leadping organization invitation by ID while signed in as the recipient. Use this endpoint to turn down the invitation to join.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: bytes
+        Returns: Optional[OrganizationInvitationResponse]
         """
         request_info = self.to_post_request_information(
             request_configuration
@@ -43,11 +44,16 @@ class DeclineRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "401": ProblemDetails,
             "403": ProblemDetails,
+            "404": ProblemDetails,
+            "409": ProblemDetails,
             "429": ProblemDetails,
+            "503": ProblemDetails,
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        return await self.request_adapter.send_primitive_async(request_info, "bytes", error_mapping)
+        from ....models.organization_invitation_response import OrganizationInvitationResponse
+
+        return await self.request_adapter.send_async(request_info, OrganizationInvitationResponse, error_mapping)
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
@@ -57,7 +63,7 @@ class DeclineRequestBuilder(BaseRequestBuilder):
         """
         request_info = RequestInformation(Method.POST, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "application/problem+json")
+        request_info.headers.try_add("Accept", "application/json")
         return request_info
     
     def with_url(self,raw_url: str) -> DeclineRequestBuilder:

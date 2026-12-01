@@ -25,7 +25,7 @@ class DialRequestBuilder(BaseRequestBuilder):
     def by_request_id(self,request_id: UUID) -> WithRequestItemRequestBuilder:
         """
         Gets an item from the leadping.phoneCall.dial.item collection
-        param request_id: Unique identifier of the item
+        param request_id: The identifier to reuse when retrying the same request.
         Returns: WithRequestItemRequestBuilder
         """
         if request_id is None:

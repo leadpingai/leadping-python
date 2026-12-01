@@ -24,7 +24,7 @@ class WithLeadItemRequestBuilder(BaseRequestBuilder):
     def by_channel(self,channel: str) -> WithChannelItemRequestBuilder:
         """
         Gets an item from the leadping.suppressions.admin.leads.item.item collection
-        param channel: Unique identifier of the item
+        param channel: The consent channel, SMS or voice.
         Returns: WithChannelItemRequestBuilder
         """
         if channel is None:

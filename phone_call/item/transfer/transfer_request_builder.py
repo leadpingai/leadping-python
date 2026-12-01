@@ -46,6 +46,7 @@ class TransferRequestBuilder(BaseRequestBuilder):
             "401": ProblemDetails,
             "403": ProblemDetails,
             "404": ProblemDetails,
+            "415": ProblemDetails,
             "429": ProblemDetails,
             "500": ProblemDetails,
         }
