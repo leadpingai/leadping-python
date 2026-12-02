@@ -40,6 +40,8 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
     current_lead_status: Optional[ConversationResponse_currentLeadStatus] = None
     # Next scheduled change requiring fresh server eligibility for this live row.
     eligibility_changes_at: Optional[datetime.datetime] = None
+    # Call filters satisfied by this live row regardless of its winning priority action.
+    eligible_call_actions: Optional[list[int]] = None
     # Email address used to resolve the lead's avatar when available.
     email: Optional[str] = None
     # Monotonic event boundary. Mark-read requests must send the version the reader observed.
@@ -141,6 +143,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
             "complianceStatus": lambda n : setattr(self, 'compliance_status', n.get_str_value()),
             "currentLeadStatus": lambda n : setattr(self, 'current_lead_status', n.get_object_value(ConversationResponse_currentLeadStatus)),
             "eligibilityChangesAt": lambda n : setattr(self, 'eligibility_changes_at', n.get_datetime_value()),
+            "eligibleCallActions": lambda n : setattr(self, 'eligible_call_actions', n.get_collection_of_primitive_values(int)),
             "email": lambda n : setattr(self, 'email', n.get_str_value()),
             "eventVersion": lambda n : setattr(self, 'event_version', n.get_int_value()),
             "firstName": lambda n : setattr(self, 'first_name', n.get_str_value()),
@@ -195,6 +198,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
         writer.write_str_value("complianceStatus", self.compliance_status)
         writer.write_object_value("currentLeadStatus", self.current_lead_status)
         writer.write_datetime_value("eligibilityChangesAt", self.eligibility_changes_at)
+        writer.write_collection_of_primitive_values("eligibleCallActions", self.eligible_call_actions)
         writer.write_str_value("email", self.email)
         writer.write_int_value("eventVersion", self.event_version)
         writer.write_str_value("firstName", self.first_name)

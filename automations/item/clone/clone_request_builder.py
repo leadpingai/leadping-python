@@ -33,7 +33,7 @@ class CloneRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: CloneAutomationRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[AutomationResponse]:
         """
-        Clones an automation as a disabled workflow in the same organization.
+        The newly created, disabled copy of the automation.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[AutomationResponse]
@@ -58,7 +58,7 @@ class CloneRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: CloneAutomationRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Clones an automation as a disabled workflow in the same organization.
+        The newly created, disabled copy of the automation.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

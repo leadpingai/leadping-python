@@ -33,7 +33,7 @@ class MetricsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[MetricsRequestBuilderGetQueryParameters]] = None) -> Optional[list[AutomationMetricsDay]]:
         """
-        Get daily execution metrics for an automation over the selected local dates.
+        Daily execution metrics grouped by date in the requested time zone.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[list[AutomationMetricsDay]]
         """
@@ -55,7 +55,7 @@ class MetricsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[MetricsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get daily execution metrics for an automation over the selected local dates.
+        Daily execution metrics grouped by date in the requested time zone.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -77,7 +77,7 @@ class MetricsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class MetricsRequestBuilderGetQueryParameters():
         """
-        Get daily execution metrics for an automation over the selected local dates.
+        Daily execution metrics grouped by date in the requested time zone.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
