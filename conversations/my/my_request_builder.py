@@ -29,7 +29,7 @@ class MyRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/conversations/my{?archiveFilter*,contactable*,priority*,selectedConversationId*,textingAvailable*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/conversations/my{?action*,archiveFilter*,contactable*,groupByAction*,priority*,selectedConversationId*,textingAvailable*}", path_parameters)
     
     async def post(self,body: RequestDataOptions, request_configuration: Optional[RequestConfiguration[MyRequestBuilderPostQueryParameters]] = None) -> Optional[ConversationPage]:
         """
@@ -100,21 +100,31 @@ class MyRequestBuilder(BaseRequestBuilder):
                 raise TypeError("original_name cannot be null.")
             if original_name == "archive_filter":
                 return "archiveFilter"
+            if original_name == "group_by_action":
+                return "groupByAction"
             if original_name == "selected_conversation_id":
                 return "selectedConversationId"
             if original_name == "texting_available":
                 return "textingAvailable"
+            if original_name == "action":
+                return "action"
             if original_name == "contactable":
                 return "contactable"
             if original_name == "priority":
                 return "priority"
             return original_name
         
+        # Restricts conversations to this evaluated inbox action.
+        action: Optional[str] = None
+
         # Optional filter selecting active, archived, or all lead conversations.
         archive_filter: Optional[str] = None
 
         # Whether to include only conversations where calling is available.
         contactable: Optional[bool] = None
+
+        # Groups the queue by inbox action before paging.
+        group_by_action: Optional[bool] = None
 
         # Orders the full filtered inbox by the next action before paging.
         priority: Optional[bool] = None
