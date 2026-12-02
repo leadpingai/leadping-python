@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 @dataclass
 class SpendLimitsResponse(AdditionalDataHolder, Parsable):
     """
-    UTC calendar usage budgets, settled spend, and pending usage reservations in USD.
+    Calendar usage budgets, settled spend, and pending usage reservations in USD.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
@@ -24,9 +24,9 @@ class SpendLimitsResponse(AdditionalDataHolder, Parsable):
     calling_used: Optional[float] = None
     # Daily usage budget in USD. Null means no daily limit; zero stops new paid usage.
     daily_limit: Optional[float] = None
-    # UTC timestamp when the next calendar day begins and daily spending resets.
+    # UTC timestamp when the organization’s next local calendar day begins and daily spending resets.
     daily_resets_at: Optional[datetime.datetime] = None
-    # Settled usage spending in USD for the current UTC calendar day.
+    # Settled usage spending in USD for the organization’s current local calendar day.
     daily_spent: Optional[float] = None
     # Monthly usage budget in USD. Null means no monthly limit; zero stops new paid usage.
     monthly_limit: Optional[float] = None
@@ -42,6 +42,10 @@ class SpendLimitsResponse(AdditionalDataHolder, Parsable):
     texting_period: Optional[SpendPeriod] = None
     # Settled texting charges this period plus pending texting reservations.
     texting_used: Optional[float] = None
+    # The timeZoneId property
+    time_zone_id: Optional[str] = None
+    # The weeklyResetsAt property
+    weekly_resets_at: Optional[datetime.datetime] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> SpendLimitsResponse:
@@ -77,6 +81,8 @@ class SpendLimitsResponse(AdditionalDataHolder, Parsable):
             "textingLimit": lambda n : setattr(self, 'texting_limit', n.get_float_value()),
             "textingPeriod": lambda n : setattr(self, 'texting_period', n.get_enum_value(SpendPeriod)),
             "textingUsed": lambda n : setattr(self, 'texting_used', n.get_float_value()),
+            "timeZoneId": lambda n : setattr(self, 'time_zone_id', n.get_str_value()),
+            "weeklyResetsAt": lambda n : setattr(self, 'weekly_resets_at', n.get_datetime_value()),
         }
         return fields
     
@@ -101,6 +107,8 @@ class SpendLimitsResponse(AdditionalDataHolder, Parsable):
         writer.write_float_value("textingLimit", self.texting_limit)
         writer.write_enum_value("textingPeriod", self.texting_period)
         writer.write_float_value("textingUsed", self.texting_used)
+        writer.write_str_value("timeZoneId", self.time_zone_id)
+        writer.write_datetime_value("weeklyResetsAt", self.weekly_resets_at)
         writer.write_additional_data_value(self.additional_data)
     
 

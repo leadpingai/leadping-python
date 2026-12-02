@@ -24,6 +24,8 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
     automation_id: Optional[str] = None
     # Persisted origin of an automation run and the events produced by its actions.
     automation_lineage: Optional[AutomationRunRecord_automationLineage] = None
+    # The awaitingSmsReply property
+    awaiting_sms_reply: Optional[bool] = None
     # UTC timestamp when processing completed for this automation run record.
     completed_at: Optional[datetime.datetime] = None
     # Results of condition nodes already visited by this run, preserved across waits and retries.
@@ -42,6 +44,8 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
     organization_id: Optional[str] = None
     # Number of processing attempts made for this workflow or delivery request.
     processing_attempts: Optional[int] = None
+    # The replyConversationId property
+    reply_conversation_id: Optional[str] = None
     # The replyEventId property
     reply_event_id: Optional[str] = None
     # Human-readable reason explaining why Leadping skipped this automation run.
@@ -85,6 +89,7 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
             "actions": lambda n : setattr(self, 'actions', n.get_collection_of_object_values(AutomationActionRunRecord)),
             "automationId": lambda n : setattr(self, 'automation_id', n.get_str_value()),
             "automationLineage": lambda n : setattr(self, 'automation_lineage', n.get_object_value(AutomationRunRecord_automationLineage)),
+            "awaitingSmsReply": lambda n : setattr(self, 'awaiting_sms_reply', n.get_bool_value()),
             "completedAt": lambda n : setattr(self, 'completed_at', n.get_datetime_value()),
             "conditionResults": lambda n : setattr(self, 'condition_results', n.get_object_value(AutomationRunRecord_conditionResults)),
             "executionMode": lambda n : setattr(self, 'execution_mode', n.get_str_value()),
@@ -94,6 +99,7 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
             "leadId": lambda n : setattr(self, 'lead_id', n.get_str_value()),
             "organizationId": lambda n : setattr(self, 'organization_id', n.get_str_value()),
             "processingAttempts": lambda n : setattr(self, 'processing_attempts', n.get_int_value()),
+            "replyConversationId": lambda n : setattr(self, 'reply_conversation_id', n.get_str_value()),
             "replyEventId": lambda n : setattr(self, 'reply_event_id', n.get_str_value()),
             "skippedReason": lambda n : setattr(self, 'skipped_reason', n.get_str_value()),
             "startedAt": lambda n : setattr(self, 'started_at', n.get_datetime_value()),
@@ -115,6 +121,7 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
         writer.write_collection_of_object_values("actions", self.actions)
         writer.write_str_value("automationId", self.automation_id)
         writer.write_object_value("automationLineage", self.automation_lineage)
+        writer.write_bool_value("awaitingSmsReply", self.awaiting_sms_reply)
         writer.write_datetime_value("completedAt", self.completed_at)
         writer.write_object_value("conditionResults", self.condition_results)
         writer.write_str_value("executionMode", self.execution_mode)
@@ -124,6 +131,7 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
         writer.write_str_value("leadId", self.lead_id)
         writer.write_str_value("organizationId", self.organization_id)
         writer.write_int_value("processingAttempts", self.processing_attempts)
+        writer.write_str_value("replyConversationId", self.reply_conversation_id)
         writer.write_str_value("replyEventId", self.reply_event_id)
         writer.write_str_value("skippedReason", self.skipped_reason)
         writer.write_datetime_value("startedAt", self.started_at)

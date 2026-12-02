@@ -16,6 +16,8 @@ class AutomationSmsDeliveryRecord(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
+    # The conversationId property
+    conversation_id: Optional[str] = None
     # Machine-readable delivery failure code.
     error_code: Optional[str] = None
     # UTC time of the next automatic delivery retry, if any.
@@ -52,6 +54,7 @@ class AutomationSmsDeliveryRecord(AdditionalDataHolder, Parsable):
         from .automation_sms_delivery_record_status import AutomationSmsDeliveryRecord_status
 
         fields: dict[str, Callable[[Any], None]] = {
+            "conversationId": lambda n : setattr(self, 'conversation_id', n.get_str_value()),
             "errorCode": lambda n : setattr(self, 'error_code', n.get_str_value()),
             "nextRetryAt": lambda n : setattr(self, 'next_retry_at', n.get_datetime_value()),
             "reason": lambda n : setattr(self, 'reason', n.get_str_value()),
@@ -70,6 +73,7 @@ class AutomationSmsDeliveryRecord(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
+        writer.write_str_value("conversationId", self.conversation_id)
         writer.write_str_value("errorCode", self.error_code)
         writer.write_datetime_value("nextRetryAt", self.next_retry_at)
         writer.write_str_value("reason", self.reason)

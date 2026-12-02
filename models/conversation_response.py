@@ -24,6 +24,8 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
     archive_reason: Optional[int] = None
     # UTC timestamp when this record was archived.
     archived_at: Optional[datetime.datetime] = None
+    # The reason a conversation appears in the priority inbox.
+    assigned_inbox_action: Optional[int] = None
     # The lead assignee used for inbox audience selection.
     assigned_to_user_id: Optional[str] = None
     # Optional profile image URL explicitly associated with the lead.
@@ -52,6 +54,8 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
     id: Optional[str] = None
     # The reason a conversation appears in the priority inbox.
     inbox_action: Optional[int] = None
+    # The inboxActionAssignedAt property
+    inbox_action_assigned_at: Optional[datetime.datetime] = None
     # Customer reply time, due time, or request time explaining the action.
     inbox_action_at: Optional[datetime.datetime] = None
     # Indicates whether the Leadping conversation has been archived.
@@ -135,6 +139,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
             "activeOutboundPhoneNumberId": lambda n : setattr(self, 'active_outbound_phone_number_id', n.get_str_value()),
             "archiveReason": lambda n : setattr(self, 'archive_reason', n.get_int_value()),
             "archivedAt": lambda n : setattr(self, 'archived_at', n.get_datetime_value()),
+            "assignedInboxAction": lambda n : setattr(self, 'assigned_inbox_action', n.get_int_value()),
             "assignedToUserId": lambda n : setattr(self, 'assigned_to_user_id', n.get_str_value()),
             "avatarUrl": lambda n : setattr(self, 'avatar_url', n.get_str_value()),
             "callRetryAt": lambda n : setattr(self, 'call_retry_at', n.get_datetime_value()),
@@ -149,6 +154,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
             "firstName": lambda n : setattr(self, 'first_name', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "inboxAction": lambda n : setattr(self, 'inbox_action', n.get_int_value()),
+            "inboxActionAssignedAt": lambda n : setattr(self, 'inbox_action_assigned_at', n.get_datetime_value()),
             "inboxActionAt": lambda n : setattr(self, 'inbox_action_at', n.get_datetime_value()),
             "isArchived": lambda n : setattr(self, 'is_archived', n.get_bool_value()),
             "isDemo": lambda n : setattr(self, 'is_demo', n.get_bool_value()),
@@ -190,6 +196,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
         writer.write_str_value("activeOutboundPhoneNumberId", self.active_outbound_phone_number_id)
         writer.write_int_value("archiveReason", self.archive_reason)
         writer.write_datetime_value("archivedAt", self.archived_at)
+        writer.write_int_value("assignedInboxAction", self.assigned_inbox_action)
         writer.write_str_value("assignedToUserId", self.assigned_to_user_id)
         writer.write_str_value("avatarUrl", self.avatar_url)
         writer.write_datetime_value("callRetryAt", self.call_retry_at)
@@ -204,6 +211,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
         writer.write_str_value("firstName", self.first_name)
         writer.write_str_value("id", self.id)
         writer.write_int_value("inboxAction", self.inbox_action)
+        writer.write_datetime_value("inboxActionAssignedAt", self.inbox_action_assigned_at)
         writer.write_datetime_value("inboxActionAt", self.inbox_action_at)
         writer.write_bool_value("isArchived", self.is_archived)
         writer.write_bool_value("isDemo", self.is_demo)

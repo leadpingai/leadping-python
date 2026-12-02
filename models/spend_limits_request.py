@@ -19,7 +19,7 @@ class SpendLimitsRequest(AdditionalDataHolder, Parsable):
     calling_limit: Optional[float] = None
     # Calendar period for an organization channel budget, in UTC.
     calling_period: Optional[SpendPeriod] = None
-    # Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.
+    # Daily usage budget in USD for the organization’s local calendar day. Null removes the limit; zero stops new paid usage.
     daily_limit: Optional[float] = None
     # Monthly usage budget in USD for the UTC calendar month. Null removes the limit; zero stops new paid usage.
     monthly_limit: Optional[float] = None
