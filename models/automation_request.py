@@ -26,7 +26,7 @@ class AutomationRequest(AdditionalDataHolder, Parsable):
     connections: Optional[list[AutomationConnection]] = None
     # Human-readable description that explains this automation configuration request to API users.
     description: Optional[str] = None
-    # Indicates whether this automation configuration request is active and available in the Leadping API.
+    # Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.
     enabled: Optional[bool] = None
     # Stable unique identifier of an existing resource to update; omit it when the API assigns an identifier during creation.
     id: Optional[str] = None
@@ -34,6 +34,8 @@ class AutomationRequest(AdditionalDataHolder, Parsable):
     name: Optional[str] = None
     # Scope that limits where this automation configuration request applies in Leadping.
     scope: Optional[str] = None
+    # Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+    stop_on_reply: Optional[bool] = None
     # Time zone used by workflow time and day conditions in preview and runtime. New workflows default to the organization's time zone.
     time_zone_id: Optional[str] = None
     # Automation triggers that can start this workflow.
@@ -78,6 +80,7 @@ class AutomationRequest(AdditionalDataHolder, Parsable):
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "scope": lambda n : setattr(self, 'scope', n.get_str_value()),
+            "stopOnReply": lambda n : setattr(self, 'stop_on_reply', n.get_bool_value()),
             "timeZoneId": lambda n : setattr(self, 'time_zone_id', n.get_str_value()),
             "triggers": lambda n : setattr(self, 'triggers', n.get_collection_of_object_values(AutomationTrigger)),
             "version": lambda n : setattr(self, 'version', n.get_int_value()),
@@ -101,6 +104,7 @@ class AutomationRequest(AdditionalDataHolder, Parsable):
         writer.write_str_value("id", self.id)
         writer.write_str_value("name", self.name)
         writer.write_str_value("scope", self.scope)
+        writer.write_bool_value("stopOnReply", self.stop_on_reply)
         writer.write_str_value("timeZoneId", self.time_zone_id)
         writer.write_collection_of_object_values("triggers", self.triggers)
         writer.write_int_value("version", self.version)

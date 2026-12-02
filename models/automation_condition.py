@@ -21,6 +21,8 @@ class AutomationCondition(AdditionalDataHolder, Parsable):
     is_enabled: Optional[bool] = None
     # Automation comparison operator used by this condition.
     operator: Optional[str] = None
+    # The priority property
+    priority: Optional[int] = None
     # Key-value settings that configure how this automation condition behaves.
     settings: Optional[AutomationCondition_settings] = None
     # Type classification used to route and interpret this automation condition in the Leadping API.
@@ -50,6 +52,7 @@ class AutomationCondition(AdditionalDataHolder, Parsable):
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isEnabled": lambda n : setattr(self, 'is_enabled', n.get_bool_value()),
             "operator": lambda n : setattr(self, 'operator', n.get_str_value()),
+            "priority": lambda n : setattr(self, 'priority', n.get_int_value()),
             "settings": lambda n : setattr(self, 'settings', n.get_object_value(AutomationCondition_settings)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
@@ -66,6 +69,7 @@ class AutomationCondition(AdditionalDataHolder, Parsable):
         writer.write_str_value("id", self.id)
         writer.write_bool_value("isEnabled", self.is_enabled)
         writer.write_str_value("operator", self.operator)
+        writer.write_int_value("priority", self.priority)
         writer.write_object_value("settings", self.settings)
         writer.write_str_value("type", self.type)
         writer.write_additional_data_value(self.additional_data)

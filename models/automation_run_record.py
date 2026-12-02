@@ -42,12 +42,16 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
     organization_id: Optional[str] = None
     # Number of processing attempts made for this workflow or delivery request.
     processing_attempts: Optional[int] = None
+    # The replyEventId property
+    reply_event_id: Optional[str] = None
     # Human-readable reason explaining why Leadping skipped this automation run.
     skipped_reason: Optional[str] = None
     # UTC timestamp when processing started for this automation run record.
     started_at: Optional[datetime.datetime] = None
     # Current lifecycle status for this automation run record in the Leadping API.
     status: Optional[str] = None
+    # The stopOnReply property
+    stop_on_reply: Optional[bool] = None
     # Identifier of the trigger node selected when this run was queued.
     trigger_id: Optional[str] = None
     # Automation trigger type that starts the workflow.
@@ -90,9 +94,11 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
             "leadId": lambda n : setattr(self, 'lead_id', n.get_str_value()),
             "organizationId": lambda n : setattr(self, 'organization_id', n.get_str_value()),
             "processingAttempts": lambda n : setattr(self, 'processing_attempts', n.get_int_value()),
+            "replyEventId": lambda n : setattr(self, 'reply_event_id', n.get_str_value()),
             "skippedReason": lambda n : setattr(self, 'skipped_reason', n.get_str_value()),
             "startedAt": lambda n : setattr(self, 'started_at', n.get_datetime_value()),
             "status": lambda n : setattr(self, 'status', n.get_str_value()),
+            "stopOnReply": lambda n : setattr(self, 'stop_on_reply', n.get_bool_value()),
             "triggerId": lambda n : setattr(self, 'trigger_id', n.get_str_value()),
             "triggerType": lambda n : setattr(self, 'trigger_type', n.get_str_value()),
         }
@@ -118,9 +124,11 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
         writer.write_str_value("leadId", self.lead_id)
         writer.write_str_value("organizationId", self.organization_id)
         writer.write_int_value("processingAttempts", self.processing_attempts)
+        writer.write_str_value("replyEventId", self.reply_event_id)
         writer.write_str_value("skippedReason", self.skipped_reason)
         writer.write_datetime_value("startedAt", self.started_at)
         writer.write_str_value("status", self.status)
+        writer.write_bool_value("stopOnReply", self.stop_on_reply)
         writer.write_str_value("triggerId", self.trigger_id)
         writer.write_str_value("triggerType", self.trigger_type)
         writer.write_additional_data_value(self.additional_data)

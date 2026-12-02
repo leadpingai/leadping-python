@@ -24,6 +24,8 @@ class AutomationPreviewResponse(AdditionalDataHolder, Parsable):
     condition_results: Optional[list[AutomationPreviewConditionResult]] = None
     # Example payload clients can use to understand this automation preview response format.
     sample_payload: Optional[AutomationPreviewResponse_samplePayload] = None
+    # The selectedConnectionId property
+    selected_connection_id: Optional[str] = None
     # Automation trigger type that starts the workflow.
     trigger_type: Optional[str] = None
     # Result schema for the Leadping API automation validation result returned by lookup and validation endpoints.
@@ -61,6 +63,7 @@ class AutomationPreviewResponse(AdditionalDataHolder, Parsable):
             "actionResults": lambda n : setattr(self, 'action_results', n.get_collection_of_object_values(AutomationPreviewActionResult)),
             "conditionResults": lambda n : setattr(self, 'condition_results', n.get_collection_of_object_values(AutomationPreviewConditionResult)),
             "samplePayload": lambda n : setattr(self, 'sample_payload', n.get_object_value(AutomationPreviewResponse_samplePayload)),
+            "selectedConnectionId": lambda n : setattr(self, 'selected_connection_id', n.get_str_value()),
             "triggerType": lambda n : setattr(self, 'trigger_type', n.get_str_value()),
             "validation": lambda n : setattr(self, 'validation', n.get_object_value(AutomationValidationResult)),
             "warnings": lambda n : setattr(self, 'warnings', n.get_collection_of_primitive_values(str)),
@@ -78,6 +81,7 @@ class AutomationPreviewResponse(AdditionalDataHolder, Parsable):
         writer.write_collection_of_object_values("actionResults", self.action_results)
         writer.write_collection_of_object_values("conditionResults", self.condition_results)
         writer.write_object_value("samplePayload", self.sample_payload)
+        writer.write_str_value("selectedConnectionId", self.selected_connection_id)
         writer.write_str_value("triggerType", self.trigger_type)
         writer.write_object_value("validation", self.validation)
         writer.write_collection_of_primitive_values("warnings", self.warnings)
