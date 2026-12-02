@@ -38,6 +38,8 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
     compliance_status: Optional[str] = None
     # Summary schema for Leadping API current lead status change summary data used in dashboards and reports.
     current_lead_status: Optional[ConversationResponse_currentLeadStatus] = None
+    # Next scheduled change requiring fresh server eligibility for this live row.
+    eligibility_changes_at: Optional[datetime.datetime] = None
     # Email address used to resolve the lead's avatar when available.
     email: Optional[str] = None
     # Monotonic event boundary. Mark-read requests must send the version the reader observed.
@@ -88,6 +90,10 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
     outbound_phone_number_override_id: Optional[str] = None
     # Extends an identifier-and-name resource reference with an optional string value used for display or selection metadata.
     phone_number: Optional[ConversationResponse_phoneNumber] = None
+    # The reason a conversation appears in the priority inbox.
+    priority_call_action: Optional[int] = None
+    # The priorityCallAt property
+    priority_call_at: Optional[datetime.datetime] = None
     # The priorityLabel property
     priority_label: Optional[str] = None
     # The priorityPreview property
@@ -134,6 +140,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
             "canTextNow": lambda n : setattr(self, 'can_text_now', n.get_bool_value()),
             "complianceStatus": lambda n : setattr(self, 'compliance_status', n.get_str_value()),
             "currentLeadStatus": lambda n : setattr(self, 'current_lead_status', n.get_object_value(ConversationResponse_currentLeadStatus)),
+            "eligibilityChangesAt": lambda n : setattr(self, 'eligibility_changes_at', n.get_datetime_value()),
             "email": lambda n : setattr(self, 'email', n.get_str_value()),
             "eventVersion": lambda n : setattr(self, 'event_version', n.get_int_value()),
             "firstName": lambda n : setattr(self, 'first_name', n.get_str_value()),
@@ -159,6 +166,8 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
             "nextStep": lambda n : setattr(self, 'next_step', n.get_str_value()),
             "outboundPhoneNumberOverrideId": lambda n : setattr(self, 'outbound_phone_number_override_id', n.get_str_value()),
             "phoneNumber": lambda n : setattr(self, 'phone_number', n.get_object_value(ConversationResponse_phoneNumber)),
+            "priorityCallAction": lambda n : setattr(self, 'priority_call_action', n.get_int_value()),
+            "priorityCallAt": lambda n : setattr(self, 'priority_call_at', n.get_datetime_value()),
             "priorityLabel": lambda n : setattr(self, 'priority_label', n.get_str_value()),
             "priorityPreview": lambda n : setattr(self, 'priority_preview', n.get_str_value()),
             "replyVersion": lambda n : setattr(self, 'reply_version', n.get_int_value()),
@@ -185,6 +194,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
         writer.write_bool_value("canTextNow", self.can_text_now)
         writer.write_str_value("complianceStatus", self.compliance_status)
         writer.write_object_value("currentLeadStatus", self.current_lead_status)
+        writer.write_datetime_value("eligibilityChangesAt", self.eligibility_changes_at)
         writer.write_str_value("email", self.email)
         writer.write_int_value("eventVersion", self.event_version)
         writer.write_str_value("firstName", self.first_name)
@@ -210,6 +220,8 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
         writer.write_str_value("nextStep", self.next_step)
         writer.write_str_value("outboundPhoneNumberOverrideId", self.outbound_phone_number_override_id)
         writer.write_object_value("phoneNumber", self.phone_number)
+        writer.write_int_value("priorityCallAction", self.priority_call_action)
+        writer.write_datetime_value("priorityCallAt", self.priority_call_at)
         writer.write_str_value("priorityLabel", self.priority_label)
         writer.write_str_value("priorityPreview", self.priority_preview)
         writer.write_int_value("replyVersion", self.reply_version)

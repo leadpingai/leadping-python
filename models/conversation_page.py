@@ -18,10 +18,14 @@ class ConversationPage(AdditionalDataHolder, Parsable):
 
     # The continuationToken property
     continuation_token: Optional[str] = None
+    # Time until a scheduled eligibility change, excluding periodic score re-ranking.
+    eligibility_refresh_after: Optional[str] = None
     # The items property
     items: Optional[list[ConversationResponse]] = None
     # Visible unanswered conversations, capped at ReplyCountDisplayLimit + 1. Included on request.
     needs_reply_count: Optional[int] = None
+    # The authorized conversation IDs included in the capped reply count.
+    needs_reply_ids: Optional[list[str]] = None
     # The pageSize property
     page_size: Optional[int] = None
     # Time remaining until a scheduled action or contact window could change this page, measured on the server.
@@ -55,8 +59,10 @@ class ConversationPage(AdditionalDataHolder, Parsable):
 
         fields: dict[str, Callable[[Any], None]] = {
             "continuationToken": lambda n : setattr(self, 'continuation_token', n.get_str_value()),
+            "eligibilityRefreshAfter": lambda n : setattr(self, 'eligibility_refresh_after', n.get_str_value()),
             "items": lambda n : setattr(self, 'items', n.get_collection_of_object_values(ConversationResponse)),
             "needsReplyCount": lambda n : setattr(self, 'needs_reply_count', n.get_int_value()),
+            "needsReplyIds": lambda n : setattr(self, 'needs_reply_ids', n.get_collection_of_primitive_values(str)),
             "pageSize": lambda n : setattr(self, 'page_size', n.get_int_value()),
             "refreshAfter": lambda n : setattr(self, 'refresh_after', n.get_str_value()),
             "selectedConversation": lambda n : setattr(self, 'selected_conversation', n.get_object_value(ConversationPage_selectedConversation)),
@@ -73,8 +79,10 @@ class ConversationPage(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_str_value("continuationToken", self.continuation_token)
+        writer.write_str_value("eligibilityRefreshAfter", self.eligibility_refresh_after)
         writer.write_collection_of_object_values("items", self.items)
         writer.write_int_value("needsReplyCount", self.needs_reply_count)
+        writer.write_collection_of_primitive_values("needsReplyIds", self.needs_reply_ids)
         writer.write_int_value("pageSize", self.page_size)
         writer.write_str_value("refreshAfter", self.refresh_after)
         writer.write_object_value("selectedConversation", self.selected_conversation)

@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from ...models.problem_details import ProblemDetails
     from .clone.clone_request_builder import CloneRequestBuilder
     from .leads.leads_request_builder import LeadsRequestBuilder
+    from .metrics.metrics_request_builder import MetricsRequestBuilder
     from .run.run_request_builder import RunRequestBuilder
     from .runs.runs_request_builder import RunsRequestBuilder
     from .run_for_audience.run_for_audience_request_builder import RunForAudienceRequestBuilder
@@ -177,6 +178,15 @@ class AutomationsItemRequestBuilder(BaseRequestBuilder):
         from .leads.leads_request_builder import LeadsRequestBuilder
 
         return LeadsRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def metrics(self) -> MetricsRequestBuilder:
+        """
+        The metrics property
+        """
+        from .metrics.metrics_request_builder import MetricsRequestBuilder
+
+        return MetricsRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def run(self) -> RunRequestBuilder:
