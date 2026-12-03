@@ -77,6 +77,8 @@ class EventTableRow(AdditionalDataHolder, Parsable):
     from_phone_number_id: Optional[str] = None
     # Unique Leadping identifier for this event timeline table row.
     id: Optional[str] = None
+    # Whether automation initiated this event.
+    is_automated: Optional[bool] = None
     # Whether the scheduled send is waiting for spending capacity to reset.
     is_budget_delayed: Optional[bool] = None
     # Whether this record belongs to demo data.
@@ -195,6 +197,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
             "fromPhoneNumber": lambda n : setattr(self, 'from_phone_number', n.get_str_value()),
             "fromPhoneNumberId": lambda n : setattr(self, 'from_phone_number_id', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
+            "isAutomated": lambda n : setattr(self, 'is_automated', n.get_bool_value()),
             "isBudgetDelayed": lambda n : setattr(self, 'is_budget_delayed', n.get_bool_value()),
             "isDemo": lambda n : setattr(self, 'is_demo', n.get_bool_value()),
             "leadId": lambda n : setattr(self, 'lead_id', n.get_str_value()),
@@ -263,6 +266,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
         writer.write_str_value("fromPhoneNumber", self.from_phone_number)
         writer.write_str_value("fromPhoneNumberId", self.from_phone_number_id)
         writer.write_str_value("id", self.id)
+        writer.write_bool_value("isAutomated", self.is_automated)
         writer.write_bool_value("isBudgetDelayed", self.is_budget_delayed)
         writer.write_bool_value("isDemo", self.is_demo)
         writer.write_str_value("leadId", self.lead_id)

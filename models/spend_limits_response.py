@@ -28,6 +28,12 @@ class SpendLimitsResponse(AdditionalDataHolder, Parsable):
     daily_resets_at: Optional[datetime.datetime] = None
     # Settled usage spending in USD for the organization’s current local calendar day.
     daily_spent: Optional[float] = None
+    # Optional phone identity lookup budget in USD.
+    identity_lookup_limit: Optional[float] = None
+    # Calendar period for an organization channel budget, in UTC.
+    identity_lookup_period: Optional[SpendPeriod] = None
+    # Settled phone identity lookup charges this period plus pending lookup reservations.
+    identity_lookup_used: Optional[float] = None
     # Monthly usage budget in USD. Null means no monthly limit; zero stops new paid usage.
     monthly_limit: Optional[float] = None
     # UTC timestamp when the next calendar month begins and monthly spending resets.
@@ -74,6 +80,9 @@ class SpendLimitsResponse(AdditionalDataHolder, Parsable):
             "dailyLimit": lambda n : setattr(self, 'daily_limit', n.get_float_value()),
             "dailyResetsAt": lambda n : setattr(self, 'daily_resets_at', n.get_datetime_value()),
             "dailySpent": lambda n : setattr(self, 'daily_spent', n.get_float_value()),
+            "identityLookupLimit": lambda n : setattr(self, 'identity_lookup_limit', n.get_float_value()),
+            "identityLookupPeriod": lambda n : setattr(self, 'identity_lookup_period', n.get_enum_value(SpendPeriod)),
+            "identityLookupUsed": lambda n : setattr(self, 'identity_lookup_used', n.get_float_value()),
             "monthlyLimit": lambda n : setattr(self, 'monthly_limit', n.get_float_value()),
             "monthlyResetsAt": lambda n : setattr(self, 'monthly_resets_at', n.get_datetime_value()),
             "monthlySpent": lambda n : setattr(self, 'monthly_spent', n.get_float_value()),
@@ -100,6 +109,9 @@ class SpendLimitsResponse(AdditionalDataHolder, Parsable):
         writer.write_float_value("dailyLimit", self.daily_limit)
         writer.write_datetime_value("dailyResetsAt", self.daily_resets_at)
         writer.write_float_value("dailySpent", self.daily_spent)
+        writer.write_float_value("identityLookupLimit", self.identity_lookup_limit)
+        writer.write_enum_value("identityLookupPeriod", self.identity_lookup_period)
+        writer.write_float_value("identityLookupUsed", self.identity_lookup_used)
         writer.write_float_value("monthlyLimit", self.monthly_limit)
         writer.write_datetime_value("monthlyResetsAt", self.monthly_resets_at)
         writer.write_float_value("monthlySpent", self.monthly_spent)
