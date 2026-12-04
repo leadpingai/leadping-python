@@ -4,6 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
+from uuid import UUID
 
 @dataclass
 class AppointmentRequest(AdditionalDataHolder, Parsable):
@@ -15,6 +16,8 @@ class AppointmentRequest(AdditionalDataHolder, Parsable):
 
     # The assignedToUserId property
     assigned_to_user_id: Optional[str] = None
+    # Reuse this identifier when retrying the same booking. It applies only to creation.
+    creation_id: Optional[UUID] = None
     # The endAt property
     end_at: Optional[datetime.datetime] = None
     # The expectedRevision property
@@ -48,6 +51,7 @@ class AppointmentRequest(AdditionalDataHolder, Parsable):
         """
         fields: dict[str, Callable[[Any], None]] = {
             "assignedToUserId": lambda n : setattr(self, 'assigned_to_user_id', n.get_str_value()),
+            "creationId": lambda n : setattr(self, 'creation_id', n.get_uuid_value()),
             "endAt": lambda n : setattr(self, 'end_at', n.get_datetime_value()),
             "expectedRevision": lambda n : setattr(self, 'expected_revision', n.get_int_value()),
             "leadId": lambda n : setattr(self, 'lead_id', n.get_str_value()),
@@ -67,6 +71,7 @@ class AppointmentRequest(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_str_value("assignedToUserId", self.assigned_to_user_id)
+        writer.write_uuid_value("creationId", self.creation_id)
         writer.write_datetime_value("endAt", self.end_at)
         writer.write_int_value("expectedRevision", self.expected_revision)
         writer.write_str_value("leadId", self.lead_id)

@@ -42,6 +42,8 @@ class AutomationActionRunRecord(AdditionalDataHolder, Parsable):
     selected_connection_id: Optional[str] = None
     # Delivery outcome of the persisted SMS. Workflow steps advance on command acceptance, without waiting for delivery.
     sms_delivery: Optional[AutomationActionRunRecord_smsDelivery] = None
+    # Last instant at which an SMS reply can resume this action.
+    sms_reply_deadline: Optional[datetime.datetime] = None
     # UTC timestamp when processing started for this automation action run record.
     started_at: Optional[datetime.datetime] = None
     # Current lifecycle status for this automation action run record in the Leadping API.
@@ -81,6 +83,7 @@ class AutomationActionRunRecord(AdditionalDataHolder, Parsable):
             "scheduledAt": lambda n : setattr(self, 'scheduled_at', n.get_datetime_value()),
             "selectedConnectionId": lambda n : setattr(self, 'selected_connection_id', n.get_str_value()),
             "smsDelivery": lambda n : setattr(self, 'sms_delivery', n.get_object_value(AutomationActionRunRecord_smsDelivery)),
+            "smsReplyDeadline": lambda n : setattr(self, 'sms_reply_deadline', n.get_datetime_value()),
             "startedAt": lambda n : setattr(self, 'started_at', n.get_datetime_value()),
             "status": lambda n : setattr(self, 'status', n.get_str_value()),
         }
@@ -107,6 +110,7 @@ class AutomationActionRunRecord(AdditionalDataHolder, Parsable):
         writer.write_datetime_value("scheduledAt", self.scheduled_at)
         writer.write_str_value("selectedConnectionId", self.selected_connection_id)
         writer.write_object_value("smsDelivery", self.sms_delivery)
+        writer.write_datetime_value("smsReplyDeadline", self.sms_reply_deadline)
         writer.write_datetime_value("startedAt", self.started_at)
         writer.write_str_value("status", self.status)
         writer.write_additional_data_value(self.additional_data)
