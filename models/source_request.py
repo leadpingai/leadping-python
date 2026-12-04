@@ -24,6 +24,8 @@ class SourceRequest(AdditionalDataHolder, Parsable):
     default_tag_names: Optional[list[str]] = None
     # Human-readable description that explains this lead source request to API users.
     description: Optional[str] = None
+    # US contact-address states rejected during source intake.
+    excluded_states: Optional[list[str]] = None
     # Human-readable source name.
     name: Optional[str] = None
     # Whether to normalize capitalization in incoming lead names and cities.
@@ -54,6 +56,7 @@ class SourceRequest(AdditionalDataHolder, Parsable):
             "defaultTagIds": lambda n : setattr(self, 'default_tag_ids', n.get_collection_of_primitive_values(str)),
             "defaultTagNames": lambda n : setattr(self, 'default_tag_names', n.get_collection_of_primitive_values(str)),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
+            "excludedStates": lambda n : setattr(self, 'excluded_states', n.get_collection_of_primitive_values(str)),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "normalizeIncomingData": lambda n : setattr(self, 'normalize_incoming_data', n.get_bool_value()),
             "requiresTrustedForm": lambda n : setattr(self, 'requires_trusted_form', n.get_bool_value()),
@@ -74,6 +77,7 @@ class SourceRequest(AdditionalDataHolder, Parsable):
         writer.write_collection_of_primitive_values("defaultTagIds", self.default_tag_ids)
         writer.write_collection_of_primitive_values("defaultTagNames", self.default_tag_names)
         writer.write_str_value("description", self.description)
+        writer.write_collection_of_primitive_values("excludedStates", self.excluded_states)
         writer.write_str_value("name", self.name)
         writer.write_bool_value("normalizeIncomingData", self.normalize_incoming_data)
         writer.write_bool_value("requiresTrustedForm", self.requires_trusted_form)

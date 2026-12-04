@@ -48,6 +48,8 @@ class SourceResponse(AdditionalDataHolder, Parsable):
     description: Optional[str] = None
     # Indicates whether this lead source response is active and available in the Leadping API.
     enabled: Optional[bool] = None
+    # US contact-address states rejected during source intake.
+    excluded_states: Optional[list[str]] = None
     # UTC timestamp when this source first delivered a lead to Leadping.
     first_lead_received_at: Optional[datetime.datetime] = None
     # Stable unique identifier of the resource.
@@ -66,6 +68,8 @@ class SourceResponse(AdditionalDataHolder, Parsable):
     normalize_incoming_data: Optional[bool] = None
     # Provides a compact API reference to another resource using its stable identifier and human-readable display name.
     organization: Optional[SourceResponse_organization] = None
+    # Read-only intake exclusions inherited from the organization that owns this source.
+    organization_excluded_states: Optional[list[str]] = None
     # Indicates whether leads from this source must include a TrustedForm or Leadping Consent certificate for consent proof.
     requires_trusted_form: Optional[bool] = None
     # Provides a compact API reference to another resource using its stable identifier and human-readable display name.
@@ -114,6 +118,7 @@ class SourceResponse(AdditionalDataHolder, Parsable):
             "defaultTags": lambda n : setattr(self, 'default_tags', n.get_collection_of_object_values(TagSummary)),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "enabled": lambda n : setattr(self, 'enabled', n.get_bool_value()),
+            "excludedStates": lambda n : setattr(self, 'excluded_states', n.get_collection_of_primitive_values(str)),
             "firstLeadReceivedAt": lambda n : setattr(self, 'first_lead_received_at', n.get_datetime_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isDemo": lambda n : setattr(self, 'is_demo', n.get_bool_value()),
@@ -123,6 +128,7 @@ class SourceResponse(AdditionalDataHolder, Parsable):
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "normalizeIncomingData": lambda n : setattr(self, 'normalize_incoming_data', n.get_bool_value()),
             "organization": lambda n : setattr(self, 'organization', n.get_object_value(SourceResponse_organization)),
+            "organizationExcludedStates": lambda n : setattr(self, 'organization_excluded_states', n.get_collection_of_primitive_values(str)),
             "requiresTrustedForm": lambda n : setattr(self, 'requires_trusted_form', n.get_bool_value()),
             "user": lambda n : setattr(self, 'user', n.get_object_value(SourceResponse_user)),
         }
@@ -150,6 +156,7 @@ class SourceResponse(AdditionalDataHolder, Parsable):
         writer.write_collection_of_object_values("defaultTags", self.default_tags)
         writer.write_str_value("description", self.description)
         writer.write_bool_value("enabled", self.enabled)
+        writer.write_collection_of_primitive_values("excludedStates", self.excluded_states)
         writer.write_datetime_value("firstLeadReceivedAt", self.first_lead_received_at)
         writer.write_str_value("id", self.id)
         writer.write_bool_value("isDemo", self.is_demo)
@@ -159,6 +166,7 @@ class SourceResponse(AdditionalDataHolder, Parsable):
         writer.write_str_value("name", self.name)
         writer.write_bool_value("normalizeIncomingData", self.normalize_incoming_data)
         writer.write_object_value("organization", self.organization)
+        writer.write_collection_of_primitive_values("organizationExcludedStates", self.organization_excluded_states)
         writer.write_bool_value("requiresTrustedForm", self.requires_trusted_form)
         writer.write_object_value("user", self.user)
         writer.write_additional_data_value(self.additional_data)

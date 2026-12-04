@@ -16,6 +16,8 @@ class OrganizationMemberStateEligibility(AdditionalDataHolder, Parsable):
     all_states: Optional[bool] = None
     # Allowed state abbreviations when all states is false. An empty list permits no states.
     allowed_states: Optional[list[str]] = None
+    # Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+    excluded_states: Optional[list[str]] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> OrganizationMemberStateEligibility:
@@ -36,6 +38,7 @@ class OrganizationMemberStateEligibility(AdditionalDataHolder, Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "allStates": lambda n : setattr(self, 'all_states', n.get_bool_value()),
             "allowedStates": lambda n : setattr(self, 'allowed_states', n.get_collection_of_primitive_values(str)),
+            "excludedStates": lambda n : setattr(self, 'excluded_states', n.get_collection_of_primitive_values(str)),
         }
         return fields
     
@@ -49,6 +52,7 @@ class OrganizationMemberStateEligibility(AdditionalDataHolder, Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_bool_value("allStates", self.all_states)
         writer.write_collection_of_primitive_values("allowedStates", self.allowed_states)
+        writer.write_collection_of_primitive_values("excludedStates", self.excluded_states)
         writer.write_additional_data_value(self.additional_data)
     
 

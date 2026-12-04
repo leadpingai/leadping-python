@@ -79,6 +79,8 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
     ein_document: Optional[OrganizationResponse_einDocument] = None
     # Indicates whether this organization profile response is active and available in the Leadping API.
     enabled: Optional[bool] = None
+    # Contact-address states excluded from new lead intake across this organization.
+    excluded_states: Optional[list[str]] = None
     # Stable unique identifier of the resource.
     id: Optional[str] = None
     # Whether this record belongs to demo data.
@@ -194,6 +196,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
             "ein": lambda n : setattr(self, 'ein', n.get_str_value()),
             "einDocument": lambda n : setattr(self, 'ein_document', n.get_object_value(OrganizationResponse_einDocument)),
             "enabled": lambda n : setattr(self, 'enabled', n.get_bool_value()),
+            "excludedStates": lambda n : setattr(self, 'excluded_states', n.get_collection_of_primitive_values(str)),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isDemo": lambda n : setattr(self, 'is_demo', n.get_bool_value()),
             "lowBalanceWarningThreshold": lambda n : setattr(self, 'low_balance_warning_threshold', n.get_float_value()),
@@ -251,6 +254,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
         writer.write_str_value("ein", self.ein)
         writer.write_object_value("einDocument", self.ein_document)
         writer.write_bool_value("enabled", self.enabled)
+        writer.write_collection_of_primitive_values("excludedStates", self.excluded_states)
         writer.write_str_value("id", self.id)
         writer.write_bool_value("isDemo", self.is_demo)
         writer.write_float_value("lowBalanceWarningThreshold", self.low_balance_warning_threshold)
