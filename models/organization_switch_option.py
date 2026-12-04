@@ -25,6 +25,8 @@ class OrganizationSwitchOption(AdditionalDataHolder, Parsable):
     activation_summary: Optional[str] = None
     # Whether the organization has a default billing payment method.
     has_payment_method: Optional[bool] = None
+    # Whether this organization has an assigned phone number.
+    has_phone_numbers: Optional[bool] = None
     # Unique Leadping identifier for this organization switch option.
     id: Optional[str] = None
     # Whether this organization switch option is current.
@@ -80,6 +82,7 @@ class OrganizationSwitchOption(AdditionalDataHolder, Parsable):
             "activationStatus": lambda n : setattr(self, 'activation_status', n.get_enum_value(OrganizationSwitchOption_activationStatus)),
             "activationSummary": lambda n : setattr(self, 'activation_summary', n.get_str_value()),
             "hasPaymentMethod": lambda n : setattr(self, 'has_payment_method', n.get_bool_value()),
+            "hasPhoneNumbers": lambda n : setattr(self, 'has_phone_numbers', n.get_bool_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isCurrent": lambda n : setattr(self, 'is_current', n.get_bool_value()),
             "isDemo": lambda n : setattr(self, 'is_demo', n.get_bool_value()),
@@ -106,6 +109,7 @@ class OrganizationSwitchOption(AdditionalDataHolder, Parsable):
         writer.write_enum_value("activationStatus", self.activation_status)
         writer.write_str_value("activationSummary", self.activation_summary)
         writer.write_bool_value("hasPaymentMethod", self.has_payment_method)
+        writer.write_bool_value("hasPhoneNumbers", self.has_phone_numbers)
         writer.write_str_value("id", self.id)
         writer.write_bool_value("isCurrent", self.is_current)
         writer.write_bool_value("isDemo", self.is_demo)

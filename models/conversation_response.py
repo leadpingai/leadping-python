@@ -28,6 +28,8 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
     assigned_inbox_action: Optional[int] = None
     # The lead assignee used for inbox audience selection.
     assigned_to_user_id: Optional[str] = None
+    # Names of the distinct automations in which this lead is currently enrolled.
+    automation_names: Optional[list[str]] = None
     # Optional profile image URL explicitly associated with the lead.
     avatar_url: Optional[str] = None
     # Rep-selected time for the next call attempt.
@@ -141,6 +143,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
             "archivedAt": lambda n : setattr(self, 'archived_at', n.get_datetime_value()),
             "assignedInboxAction": lambda n : setattr(self, 'assigned_inbox_action', n.get_int_value()),
             "assignedToUserId": lambda n : setattr(self, 'assigned_to_user_id', n.get_str_value()),
+            "automationNames": lambda n : setattr(self, 'automation_names', n.get_collection_of_primitive_values(str)),
             "avatarUrl": lambda n : setattr(self, 'avatar_url', n.get_str_value()),
             "callRetryAt": lambda n : setattr(self, 'call_retry_at', n.get_datetime_value()),
             "canCallNow": lambda n : setattr(self, 'can_call_now', n.get_bool_value()),
@@ -198,6 +201,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
         writer.write_datetime_value("archivedAt", self.archived_at)
         writer.write_int_value("assignedInboxAction", self.assigned_inbox_action)
         writer.write_str_value("assignedToUserId", self.assigned_to_user_id)
+        writer.write_collection_of_primitive_values("automationNames", self.automation_names)
         writer.write_str_value("avatarUrl", self.avatar_url)
         writer.write_datetime_value("callRetryAt", self.call_retry_at)
         writer.write_bool_value("canCallNow", self.can_call_now)

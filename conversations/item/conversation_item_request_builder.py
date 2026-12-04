@@ -16,6 +16,7 @@ from warnings import warn
 if TYPE_CHECKING:
     from ...models.conversation_response import ConversationResponse
     from ...models.problem_details import ProblemDetails
+    from .inbox_action.inbox_action_request_builder import InboxActionRequestBuilder
     from .mark_handled.mark_handled_request_builder import MarkHandledRequestBuilder
     from .mark_read.mark_read_request_builder import MarkReadRequestBuilder
     from .mark_reply_needed.mark_reply_needed_request_builder import MarkReplyNeededRequestBuilder
@@ -80,6 +81,15 @@ class ConversationItemRequestBuilder(BaseRequestBuilder):
         if raw_url is None:
             raise TypeError("raw_url cannot be null.")
         return ConversationItemRequestBuilder(self.request_adapter, raw_url)
+    
+    @property
+    def inbox_action(self) -> InboxActionRequestBuilder:
+        """
+        The inboxAction property
+        """
+        from .inbox_action.inbox_action_request_builder import InboxActionRequestBuilder
+
+        return InboxActionRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def mark_handled(self) -> MarkHandledRequestBuilder:
