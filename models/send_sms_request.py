@@ -19,7 +19,7 @@ class SendSmsRequest(AdditionalDataHolder, Parsable):
     conversation_id: Optional[str] = None
     # Sender phone number ID used for this outbound SMS or call.
     from_phone_number_id: Optional[str] = None
-    # Public HTTPS media URLs to attach. Supplying at least one URL sends the message as MMS.
+    # HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
     media_urls: Optional[list[str]] = None
     # Idempotency key used to prevent duplicate outbound delivery.
     outbound_idempotency_key: Optional[str] = None
