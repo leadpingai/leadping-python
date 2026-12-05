@@ -44,7 +44,7 @@ class OrganizationMemberResponse(AdditionalDataHolder, Parsable):
     removed_by_user_id: Optional[str] = None
     # Identifies an organization member's access level and permission scope within Leadping.
     role: Optional[OrganizationMemberRole] = None
-    # Defines the states an organization member can work; this is not verification of professional licensing.
+    # Defines the contact-address states excluded for an organization member.
     state_eligibility: Optional[OrganizationMemberStateEligibility] = None
     # Provides a compact API reference to another resource using its stable identifier and human-readable display name.
     user: Optional[IdNamePair] = None

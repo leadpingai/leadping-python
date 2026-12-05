@@ -12,7 +12,7 @@ from .organization_member_state_eligibility import OrganizationMemberStateEligib
 @dataclass
 class OrganizationMemberRequest_stateEligibility(OrganizationMemberStateEligibility, Parsable):
     """
-    Defines the states an organization member can work; this is not verification of professional licensing.
+    Defines the contact-address states excluded for an organization member.
     """
     
     @staticmethod

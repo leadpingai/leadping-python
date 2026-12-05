@@ -20,7 +20,7 @@ class OrganizationMemberRequest(AdditionalDataHolder, Parsable):
     email: Optional[str] = None
     # Identifies an organization member's access level and permission scope within Leadping.
     role: Optional[OrganizationMemberRole] = None
-    # Defines the states an organization member can work; this is not verification of professional licensing.
+    # Defines the contact-address states excluded for an organization member.
     state_eligibility: Optional[OrganizationMemberRequest_stateEligibility] = None
     # User ID to add, update, or remove from the organization.
     user_id: Optional[str] = None

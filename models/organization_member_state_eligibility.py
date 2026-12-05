@@ -7,16 +7,12 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class OrganizationMemberStateEligibility(AdditionalDataHolder, Parsable):
     """
-    Defines the states an organization member can work; this is not verification of professional licensing.
+    Defines the contact-address states excluded for an organization member.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Whether all states are eligible, subject to organization and source restrictions.
-    all_states: Optional[bool] = None
-    # Allowed state abbreviations when all states is false. An empty list permits no states.
-    allowed_states: Optional[list[str]] = None
-    # Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+    # Members cannot be assigned or contact leads in these states. An empty list excludes no states.
     excluded_states: Optional[list[str]] = None
     
     @staticmethod
@@ -36,8 +32,6 @@ class OrganizationMemberStateEligibility(AdditionalDataHolder, Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         fields: dict[str, Callable[[Any], None]] = {
-            "allStates": lambda n : setattr(self, 'all_states', n.get_bool_value()),
-            "allowedStates": lambda n : setattr(self, 'allowed_states', n.get_collection_of_primitive_values(str)),
             "excludedStates": lambda n : setattr(self, 'excluded_states', n.get_collection_of_primitive_values(str)),
         }
         return fields
@@ -50,8 +44,6 @@ class OrganizationMemberStateEligibility(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_bool_value("allStates", self.all_states)
-        writer.write_collection_of_primitive_values("allowedStates", self.allowed_states)
         writer.write_collection_of_primitive_values("excludedStates", self.excluded_states)
         writer.write_additional_data_value(self.additional_data)
     
