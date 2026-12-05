@@ -8,6 +8,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 if TYPE_CHECKING:
     from .files.files_request_builder import FilesRequestBuilder
     from .item.with_sms_event_item_request_builder import WithSmsEventItemRequestBuilder
+    from .organizations.organizations_request_builder import OrganizationsRequestBuilder
     from .send.send_request_builder import SendRequestBuilder
 
 class SmsRequestBuilder(BaseRequestBuilder):
@@ -45,6 +46,15 @@ class SmsRequestBuilder(BaseRequestBuilder):
         from .files.files_request_builder import FilesRequestBuilder
 
         return FilesRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def organizations(self) -> OrganizationsRequestBuilder:
+        """
+        The organizations property
+        """
+        from .organizations.organizations_request_builder import OrganizationsRequestBuilder
+
+        return OrganizationsRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def send(self) -> SendRequestBuilder:
