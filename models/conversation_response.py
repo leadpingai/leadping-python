@@ -74,6 +74,8 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
     last_event_is_internal_note: Optional[bool] = None
     # UTC timestamp of the latest inbound customer activity.
     last_inbound_at: Optional[datetime.datetime] = None
+    # Identifier of the latest inbound activity when the source supplies one.
+    last_inbound_event_id: Optional[str] = None
     # Preview of the latest inbound customer activity, preserved across outbound updates.
     last_inbound_snippet: Optional[str] = None
     # Last name of the lead, user, or contact represented by this conversation response.
@@ -166,6 +168,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
             "lastEventAt": lambda n : setattr(self, 'last_event_at', n.get_datetime_value()),
             "lastEventIsInternalNote": lambda n : setattr(self, 'last_event_is_internal_note', n.get_bool_value()),
             "lastInboundAt": lambda n : setattr(self, 'last_inbound_at', n.get_datetime_value()),
+            "lastInboundEventId": lambda n : setattr(self, 'last_inbound_event_id', n.get_str_value()),
             "lastInboundSnippet": lambda n : setattr(self, 'last_inbound_snippet', n.get_str_value()),
             "lastName": lambda n : setattr(self, 'last_name', n.get_str_value()),
             "lastSnippet": lambda n : setattr(self, 'last_snippet', n.get_str_value()),
@@ -224,6 +227,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
         writer.write_datetime_value("lastEventAt", self.last_event_at)
         writer.write_bool_value("lastEventIsInternalNote", self.last_event_is_internal_note)
         writer.write_datetime_value("lastInboundAt", self.last_inbound_at)
+        writer.write_str_value("lastInboundEventId", self.last_inbound_event_id)
         writer.write_str_value("lastInboundSnippet", self.last_inbound_snippet)
         writer.write_str_value("lastName", self.last_name)
         writer.write_str_value("lastSnippet", self.last_snippet)

@@ -76,6 +76,8 @@ class SmsEventTableRow(AdditionalDataHolder, Parsable):
     lead_avatar_url: Optional[str] = None
     # Media attached to this SMS/MMS event.
     media: Optional[list[MessageMediaAttachment]] = None
+    # Last persisted revision of this message.
+    modified_at: Optional[datetime.datetime] = None
     # Organization summary connected to this SMS event table row.
     organization: Optional[str] = None
     # Organization display name shown for this SMS event.
@@ -175,6 +177,7 @@ class SmsEventTableRow(AdditionalDataHolder, Parsable):
             "lead": lambda n : setattr(self, 'lead', n.get_object_value(IdNamePair)),
             "leadAvatarUrl": lambda n : setattr(self, 'lead_avatar_url', n.get_str_value()),
             "media": lambda n : setattr(self, 'media', n.get_collection_of_object_values(MessageMediaAttachment)),
+            "modifiedAt": lambda n : setattr(self, 'modified_at', n.get_datetime_value()),
             "organization": lambda n : setattr(self, 'organization', n.get_str_value()),
             "organizationName": lambda n : setattr(self, 'organization_name', n.get_str_value()),
             "outboundPhoneNumberId": lambda n : setattr(self, 'outbound_phone_number_id', n.get_str_value()),
@@ -232,6 +235,7 @@ class SmsEventTableRow(AdditionalDataHolder, Parsable):
         writer.write_object_value("lead", self.lead)
         writer.write_str_value("leadAvatarUrl", self.lead_avatar_url)
         writer.write_collection_of_object_values("media", self.media)
+        writer.write_datetime_value("modifiedAt", self.modified_at)
         writer.write_str_value("organization", self.organization)
         writer.write_str_value("organizationName", self.organization_name)
         writer.write_str_value("outboundPhoneNumberId", self.outbound_phone_number_id)
