@@ -18,6 +18,8 @@ class OutboundPhoneNumberCapacity(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
+    # Time at which the sender's usage and next slots were evaluated.
+    calculated_at: Optional[datetime.datetime] = None
     # Indicates whether Leadping successfully calculated capacity for this phone number.
     capacity_available: Optional[bool] = None
     # Human-readable reason for the current phone-number health state.
@@ -118,6 +120,7 @@ class OutboundPhoneNumberCapacity(AdditionalDataHolder, Parsable):
         from .phone_number_outbound_health_status import PhoneNumberOutboundHealthStatus
 
         fields: dict[str, Callable[[Any], None]] = {
+            "calculatedAt": lambda n : setattr(self, 'calculated_at', n.get_datetime_value()),
             "capacityAvailable": lambda n : setattr(self, 'capacity_available', n.get_bool_value()),
             "healthReason": lambda n : setattr(self, 'health_reason', n.get_str_value()),
             "healthStatus": lambda n : setattr(self, 'health_status', n.get_enum_value(PhoneNumberOutboundHealthStatus)),
@@ -166,6 +169,7 @@ class OutboundPhoneNumberCapacity(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
+        writer.write_datetime_value("calculatedAt", self.calculated_at)
         writer.write_bool_value("capacityAvailable", self.capacity_available)
         writer.write_str_value("healthReason", self.health_reason)
         writer.write_enum_value("healthStatus", self.health_status)
