@@ -14,6 +14,8 @@ class AutomationConnection(AdditionalDataHolder, Parsable):
 
     # Unique identifier for this connection.
     id: Optional[str] = None
+    # Follow this connection only when the source step's reply window expires.
+    on_timeout: Optional[bool] = None
     # Graph node identifier where the connection begins.
     source_node_id: Optional[str] = None
     # Graph node identifier where the connection ends.
@@ -39,6 +41,7 @@ class AutomationConnection(AdditionalDataHolder, Parsable):
         """
         fields: dict[str, Callable[[Any], None]] = {
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
+            "onTimeout": lambda n : setattr(self, 'on_timeout', n.get_bool_value()),
             "sourceNodeId": lambda n : setattr(self, 'source_node_id', n.get_str_value()),
             "targetNodeId": lambda n : setattr(self, 'target_node_id', n.get_str_value()),
             "weight": lambda n : setattr(self, 'weight', n.get_int_value()),
@@ -54,6 +57,7 @@ class AutomationConnection(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_str_value("id", self.id)
+        writer.write_bool_value("onTimeout", self.on_timeout)
         writer.write_str_value("sourceNodeId", self.source_node_id)
         writer.write_str_value("targetNodeId", self.target_node_id)
         writer.write_int_value("weight", self.weight)

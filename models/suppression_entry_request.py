@@ -22,6 +22,8 @@ class SuppressionEntryRequest(AdditionalDataHolder, Parsable):
     reason: Optional[str] = None
     # Optional provider or customer identifier that uniquely identifies the recipient.
     recipient_identifier: Optional[str] = None
+    # The specific suppression entry selected for administrative release.
+    suppression_entry_id: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> SuppressionEntryRequest:
@@ -45,6 +47,7 @@ class SuppressionEntryRequest(AdditionalDataHolder, Parsable):
             "phoneNumber": lambda n : setattr(self, 'phone_number', n.get_str_value()),
             "reason": lambda n : setattr(self, 'reason', n.get_str_value()),
             "recipientIdentifier": lambda n : setattr(self, 'recipient_identifier', n.get_str_value()),
+            "suppressionEntryId": lambda n : setattr(self, 'suppression_entry_id', n.get_str_value()),
         }
         return fields
     
@@ -61,6 +64,7 @@ class SuppressionEntryRequest(AdditionalDataHolder, Parsable):
         writer.write_str_value("phoneNumber", self.phone_number)
         writer.write_str_value("reason", self.reason)
         writer.write_str_value("recipientIdentifier", self.recipient_identifier)
+        writer.write_str_value("suppressionEntryId", self.suppression_entry_id)
         writer.write_additional_data_value(self.additional_data)
     
 

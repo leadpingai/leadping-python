@@ -36,6 +36,8 @@ class AutomationActionRunRecord(AdditionalDataHolder, Parsable):
     order: Optional[int] = None
     # Number of processing attempts made for this workflow or delivery request.
     processing_attempts: Optional[int] = None
+    # The replyTimedOut property
+    reply_timed_out: Optional[bool] = None
     # UTC timestamp when this automation action run record was scheduled.
     scheduled_at: Optional[datetime.datetime] = None
     # Connection selected by a control-flow action such as a weighted random split.
@@ -80,6 +82,7 @@ class AutomationActionRunRecord(AdditionalDataHolder, Parsable):
             "nextRetryAt": lambda n : setattr(self, 'next_retry_at', n.get_datetime_value()),
             "order": lambda n : setattr(self, 'order', n.get_int_value()),
             "processingAttempts": lambda n : setattr(self, 'processing_attempts', n.get_int_value()),
+            "replyTimedOut": lambda n : setattr(self, 'reply_timed_out', n.get_bool_value()),
             "scheduledAt": lambda n : setattr(self, 'scheduled_at', n.get_datetime_value()),
             "selectedConnectionId": lambda n : setattr(self, 'selected_connection_id', n.get_str_value()),
             "smsDelivery": lambda n : setattr(self, 'sms_delivery', n.get_object_value(AutomationActionRunRecord_smsDelivery)),
@@ -107,6 +110,7 @@ class AutomationActionRunRecord(AdditionalDataHolder, Parsable):
         writer.write_datetime_value("nextRetryAt", self.next_retry_at)
         writer.write_int_value("order", self.order)
         writer.write_int_value("processingAttempts", self.processing_attempts)
+        writer.write_bool_value("replyTimedOut", self.reply_timed_out)
         writer.write_datetime_value("scheduledAt", self.scheduled_at)
         writer.write_str_value("selectedConnectionId", self.selected_connection_id)
         writer.write_object_value("smsDelivery", self.sms_delivery)

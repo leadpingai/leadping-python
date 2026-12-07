@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from ...models.customer_analytics_response import CustomerAnalyticsResponse
     from ...models.problem_details import ProblemDetails
     from .export.export_request_builder import ExportRequestBuilder
+    from .sources.sources_request_builder import SourcesRequestBuilder
 
 class MyRequestBuilder(BaseRequestBuilder):
     """
@@ -86,6 +87,15 @@ class MyRequestBuilder(BaseRequestBuilder):
         from .export.export_request_builder import ExportRequestBuilder
 
         return ExportRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def sources(self) -> SourcesRequestBuilder:
+        """
+        The sources property
+        """
+        from .sources.sources_request_builder import SourcesRequestBuilder
+
+        return SourcesRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
     class MyRequestBuilderGetQueryParameters():
