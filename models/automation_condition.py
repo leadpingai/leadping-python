@@ -21,7 +21,7 @@ class AutomationCondition(AdditionalDataHolder, Parsable):
     is_enabled: Optional[bool] = None
     # Automation comparison operator used by this condition.
     operator: Optional[str] = None
-    # The priority property
+    # Priority.
     priority: Optional[int] = None
     # Key-value settings that configure how this automation condition behaves.
     settings: Optional[AutomationCondition_settings] = None

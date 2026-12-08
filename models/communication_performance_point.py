@@ -13,23 +13,23 @@ class CommunicationPerformancePoint(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The answeredCalls property
+    # Answered calls.
     answered_calls: Optional[int] = None
-    # The automatedOptOuts property
+    # Automated opt outs.
     automated_opt_outs: Optional[int] = None
-    # The averageCallSeconds property
+    # Average call seconds.
     average_call_seconds: Optional[float] = None
-    # The averageResponseSeconds property
+    # Average response seconds.
     average_response_seconds: Optional[float] = None
-    # The optOutPercent property
+    # Opt out percent.
     opt_out_percent: Optional[float] = None
-    # The optedOutLeads property
+    # Opted out leads.
     opted_out_leads: Optional[int] = None
-    # The replies property
+    # Replies.
     replies: Optional[int] = None
-    # The startAt property
+    # Timestamp for start on the communication performance point.
     start_at: Optional[datetime.datetime] = None
-    # The textedLeads property
+    # Texted leads.
     texted_leads: Optional[int] = None
     
     @staticmethod

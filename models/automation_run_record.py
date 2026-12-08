@@ -24,7 +24,7 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
     automation_id: Optional[str] = None
     # Persisted origin of an automation run and the events produced by its actions.
     automation_lineage: Optional[AutomationRunRecord_automationLineage] = None
-    # The awaitingSmsReply property
+    # Indicates awaiting SMS reply for the automation run record.
     awaiting_sms_reply: Optional[bool] = None
     # UTC timestamp when processing completed for this automation run record.
     completed_at: Optional[datetime.datetime] = None
@@ -44,9 +44,9 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
     organization_id: Optional[str] = None
     # Number of processing attempts made for this workflow or delivery request.
     processing_attempts: Optional[int] = None
-    # The replyConversationId property
+    # Identifier of the reply conversation.
     reply_conversation_id: Optional[str] = None
-    # The replyEventId property
+    # Identifier of the reply event.
     reply_event_id: Optional[str] = None
     # Human-readable reason explaining why Leadping skipped this automation run.
     skipped_reason: Optional[str] = None
@@ -54,7 +54,7 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
     started_at: Optional[datetime.datetime] = None
     # Current lifecycle status for this automation run record in the Leadping API.
     status: Optional[str] = None
-    # The stopOnReply property
+    # Indicates stop on reply for the automation run record.
     stop_on_reply: Optional[bool] = None
     # Identifier of the trigger node selected when this run was queued.
     trigger_id: Optional[str] = None

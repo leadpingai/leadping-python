@@ -13,15 +13,15 @@ class AutomationLeadAudience(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The assignedToUserId property
+    # Identifier of the assigned to user.
     assigned_to_user_id: Optional[str] = None
-    # The count property
+    # Count.
     count: Optional[int] = None
-    # The includeDemo property
+    # Whether to include demo.
     include_demo: Optional[bool] = None
-    # The organizationId property
+    # Identifier of the organization.
     organization_id: Optional[str] = None
-    # The selectedAt property
+    # Timestamp for selected on the automation lead audience.
     selected_at: Optional[datetime.datetime] = None
     
     @staticmethod

@@ -56,7 +56,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
     id: Optional[str] = None
     # The reason a conversation appears in the priority inbox.
     inbox_action: Optional[int] = None
-    # The inboxActionAssignedAt property
+    # Timestamp for inbox action assigned on the conversation.
     inbox_action_assigned_at: Optional[datetime.datetime] = None
     # Customer reply time, due time, or request time explaining the action.
     inbox_action_at: Optional[datetime.datetime] = None
@@ -66,7 +66,7 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
     is_demo: Optional[bool] = None
     # Indicates whether the current user has unread activity in the conversation.
     is_unread: Optional[bool] = None
-    # The lastAgentReplyAt property
+    # Timestamp for last agent reply on the conversation.
     last_agent_reply_at: Optional[datetime.datetime] = None
     # UTC timestamp when the most recent conversation event occurred.
     last_event_at: Optional[datetime.datetime] = None
@@ -102,11 +102,11 @@ class ConversationResponse(AdditionalDataHolder, Parsable):
     phone_number: Optional[ConversationResponse_phoneNumber] = None
     # The reason a conversation appears in the priority inbox.
     priority_call_action: Optional[int] = None
-    # The priorityCallAt property
+    # Timestamp for priority call on the conversation.
     priority_call_at: Optional[datetime.datetime] = None
-    # The priorityLabel property
+    # Priority label.
     priority_label: Optional[str] = None
-    # The priorityPreview property
+    # Priority preview.
     priority_preview: Optional[str] = None
     # Monotonic inbound reply boundary used when marking a conversation handled.
     reply_version: Optional[int] = None

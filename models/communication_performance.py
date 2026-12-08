@@ -17,7 +17,7 @@ class CommunicationPerformance(AdditionalDataHolder, Parsable):
 
     # Communication outcomes over a reporting interval. Missing samples produce a null rate or average.
     total: Optional[CommunicationPerformancePoint] = None
-    # The trend property
+    # Trend.
     trend: Optional[list[CommunicationPerformancePoint]] = None
     
     @staticmethod

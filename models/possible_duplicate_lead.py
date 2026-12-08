@@ -13,11 +13,11 @@ class PossibleDuplicateLead(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The leadId property
+    # Identifier of the lead.
     lead_id: Optional[str] = None
-    # The receivedAt property
+    # When the possible duplicate lead was received.
     received_at: Optional[datetime.datetime] = None
-    # The sourceName property
+    # Source name.
     source_name: Optional[str] = None
     
     @staticmethod

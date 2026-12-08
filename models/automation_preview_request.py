@@ -17,11 +17,11 @@ class AutomationPreviewRequest(AdditionalDataHolder, Parsable):
 
     # Public Leadping API schema for automation request snapshot data.
     automation: Optional[AutomationRequestSnapshot] = None
-    # The decisionActionId property
+    # Identifier of the decision action.
     decision_action_id: Optional[str] = None
-    # The exampleReply property
+    # Example reply.
     example_reply: Optional[str] = None
-    # The previousMessage property
+    # Previous message.
     previous_message: Optional[str] = None
     # Automation trigger type that starts the workflow.
     trigger_type: Optional[str] = None

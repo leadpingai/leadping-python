@@ -13,27 +13,27 @@ class AppointmentActivity(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The actorId property
+    # Identifier of the actor.
     actor_id: Optional[str] = None
-    # The actorName property
+    # Actor name.
     actor_name: Optional[str] = None
-    # The assignedToName property
+    # Assigned to name.
     assigned_to_name: Optional[str] = None
-    # The at property
+    # Timestamp for on the appointment activity.
     at: Optional[datetime.datetime] = None
-    # The endAt property
+    # Timestamp for end on the appointment activity.
     end_at: Optional[datetime.datetime] = None
-    # The notes property
+    # Notes.
     notes: Optional[str] = None
-    # The reminderAt property
+    # Timestamp for reminder on the appointment activity.
     reminder_at: Optional[datetime.datetime] = None
-    # The revision property
+    # Revision.
     revision: Optional[int] = None
-    # The startAt property
+    # Timestamp for start on the appointment activity.
     start_at: Optional[datetime.datetime] = None
-    # The title property
+    # Title for the appointment activity.
     title: Optional[str] = None
-    # The type property
+    # Type for the appointment activity.
     type: Optional[str] = None
     
     @staticmethod

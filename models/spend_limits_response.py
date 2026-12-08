@@ -48,9 +48,9 @@ class SpendLimitsResponse(AdditionalDataHolder, Parsable):
     texting_period: Optional[SpendPeriod] = None
     # Settled texting charges this period plus pending texting reservations.
     texting_used: Optional[float] = None
-    # The timeZoneId property
+    # Time zone identifier used to interpret local times.
     time_zone_id: Optional[str] = None
-    # The weeklyResetsAt property
+    # Timestamp for weekly resets on the spend limits.
     weekly_resets_at: Optional[datetime.datetime] = None
     
     @staticmethod

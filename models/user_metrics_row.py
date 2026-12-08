@@ -16,13 +16,13 @@ class UserMetricsRow(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The name property
+    # Name for the lead metrics row.
     name: Optional[str] = None
     # Current outcomes for non-deleted, non-demo leads created in the selected period.
     outcomes: Optional[CustomerLeadOutcomes] = None
     # Period totals and daily or weekly communication trends.
     performance: Optional[CommunicationPerformance] = None
-    # The userId property
+    # Identifier of the user.
     user_id: Optional[str] = None
     
     @staticmethod

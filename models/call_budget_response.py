@@ -13,9 +13,9 @@ class CallBudgetResponse(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The reason property
+    # Reason for the call budget.
     reason: Optional[str] = None
-    # The resetsAt property
+    # Timestamp for resets on the call budget.
     resets_at: Optional[datetime.datetime] = None
     
     @staticmethod

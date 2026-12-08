@@ -36,7 +36,7 @@ class AutomationActionRunRecord(AdditionalDataHolder, Parsable):
     order: Optional[int] = None
     # Number of processing attempts made for this workflow or delivery request.
     processing_attempts: Optional[int] = None
-    # The replyTimedOut property
+    # Indicates reply timed out for the automation action run record.
     reply_timed_out: Optional[bool] = None
     # UTC timestamp when this automation action run record was scheduled.
     scheduled_at: Optional[datetime.datetime] = None

@@ -18,9 +18,9 @@ class AutomationAudienceRequest(AdditionalDataHolder, Parsable):
 
     # Active leads in the current organization, optionally limited to one assignee, as of the selection time.
     audience: Optional[AutomationLeadAudience] = None
-    # The excludedLeadIds property
+    # Identifiers of the associated excluded lead records.
     excluded_lead_ids: Optional[list[str]] = None
-    # The requestId property
+    # Identifier of the request.
     request_id: Optional[UUID] = None
     
     @staticmethod

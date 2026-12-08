@@ -14,23 +14,23 @@ class AppointmentRequest(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The assignedToUserId property
+    # Identifier of the assigned to user.
     assigned_to_user_id: Optional[str] = None
     # Reuse this identifier when retrying the same booking. It applies only to creation.
     creation_id: Optional[UUID] = None
-    # The endAt property
+    # Timestamp for end on the appointment.
     end_at: Optional[datetime.datetime] = None
-    # The expectedRevision property
+    # Revision the caller expects when applying this change.
     expected_revision: Optional[int] = None
-    # The leadId property
+    # Identifier of the lead.
     lead_id: Optional[str] = None
-    # The notes property
+    # Notes.
     notes: Optional[str] = None
-    # The startAt property
+    # Timestamp for start on the appointment.
     start_at: Optional[datetime.datetime] = None
-    # The timeZoneId property
+    # Time zone identifier used to interpret local times.
     time_zone_id: Optional[str] = None
-    # The title property
+    # Title for the appointment.
     title: Optional[str] = None
     
     @staticmethod

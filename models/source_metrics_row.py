@@ -15,17 +15,17 @@ class SourceMetricsRow(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The converted property
+    # Converted.
     converted: Optional[int] = None
-    # The errors property
+    # Errors.
     errors: Optional[int] = None
-    # The leads property
+    # Leads.
     leads: Optional[int] = None
-    # The name property
+    # Name for the lead metrics row.
     name: Optional[str] = None
     # Current outcomes for non-deleted, non-demo leads created in the selected period.
     outcomes: Optional[CustomerLeadOutcomes] = None
-    # The sourceId property
+    # Identifier of the source.
     source_id: Optional[str] = None
     
     @staticmethod

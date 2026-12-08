@@ -61,15 +61,15 @@ class LeadMetadata(AdditionalDataHolder, Parsable):
     landing_page: Optional[str] = None
     # Server-issued timestamp for successful Leadping Consent evidence and recipient validation.
     leadping_consent_checked_at: Optional[datetime.datetime] = None
-    # The marketId property
+    # Identifier of the market.
     market_id: Optional[str] = None
-    # The marketIntakeId property
+    # Identifier of the market intake.
     market_intake_id: Optional[str] = None
-    # The marketName property
+    # Market name.
     market_name: Optional[str] = None
-    # The marketPoolId property
+    # Identifier of the market pool.
     market_pool_id: Optional[str] = None
-    # The marketPoolName property
+    # Market pool name.
     market_pool_name: Optional[str] = None
     # Organization ID that owns this lead's attribution metadata.
     organization_id: Optional[str] = None

@@ -72,7 +72,7 @@ class SmsEventTableRow(AdditionalDataHolder, Parsable):
     is_demo: Optional[bool] = None
     # Provides a compact API reference to another resource using its stable identifier and human-readable display name.
     lead: Optional[IdNamePair] = None
-    # The leadAvatarUrl property
+    # Lead avatar URL.
     lead_avatar_url: Optional[str] = None
     # Media attached to this SMS/MMS event.
     media: Optional[list[MessageMediaAttachment]] = None

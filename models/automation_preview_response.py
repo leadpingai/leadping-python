@@ -24,7 +24,7 @@ class AutomationPreviewResponse(AdditionalDataHolder, Parsable):
     condition_results: Optional[list[AutomationPreviewConditionResult]] = None
     # Example payload clients can use to understand this automation preview response format.
     sample_payload: Optional[AutomationPreviewResponse_samplePayload] = None
-    # The selectedConnectionId property
+    # Identifier of the selected connection.
     selected_connection_id: Optional[str] = None
     # Automation trigger type that starts the workflow.
     trigger_type: Optional[str] = None

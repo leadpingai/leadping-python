@@ -54,7 +54,7 @@ class CallEventTableRow(AdditionalDataHolder, Parsable):
     id: Optional[str] = None
     # Whether this record belongs to demo data.
     is_demo: Optional[bool] = None
-    # The leadAvatarUrl property
+    # Lead avatar URL.
     lead_avatar_url: Optional[str] = None
     # Lead ID associated with this call event.
     lead_id: Optional[str] = None

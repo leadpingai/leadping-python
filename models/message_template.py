@@ -12,13 +12,13 @@ class MessageTemplate(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The body property
+    # Body for the message template.
     body: Optional[str] = None
-    # The enabled property
+    # Whether the message template is enabled.
     enabled: Optional[bool] = None
-    # The id property
+    # Identifier for the message template.
     id: Optional[str] = None
-    # The name property
+    # Name for the message template.
     name: Optional[str] = None
     
     @staticmethod

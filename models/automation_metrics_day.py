@@ -13,13 +13,13 @@ class AutomationMetricsDay(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The date property
+    # Date.
     date: Optional[datetime.date] = None
-    # The measuredRuns property
+    # Measured runs.
     measured_runs: Optional[int] = None
-    # The runs property
+    # Runs.
     runs: Optional[int] = None
-    # The totalSeconds property
+    # Total seconds.
     total_seconds: Optional[float] = None
     
     @staticmethod

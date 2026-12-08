@@ -16,53 +16,53 @@ class AppointmentResponse(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The assignedToName property
+    # Assigned to name.
     assigned_to_name: Optional[str] = None
-    # The assignedToUserId property
+    # Identifier of the assigned to user.
     assigned_to_user_id: Optional[str] = None
-    # The createdAt property
+    # When the appointment was created.
     created_at: Optional[datetime.datetime] = None
-    # The dismissedAt property
+    # Timestamp for dismissed on the appointment.
     dismissed_at: Optional[datetime.datetime] = None
-    # The endAt property
+    # Timestamp for end on the appointment.
     end_at: Optional[datetime.datetime] = None
-    # The history property
+    # History.
     history: Optional[list[AppointmentActivity]] = None
-    # The id property
+    # Identifier for the appointment.
     id: Optional[str] = None
     # The isDemo property
     is_demo: Optional[bool] = None
-    # The leadAvatarUrl property
+    # Lead avatar URL.
     lead_avatar_url: Optional[str] = None
-    # The leadEmail property
+    # Lead email.
     lead_email: Optional[str] = None
-    # The leadFirstName property
+    # Lead first name.
     lead_first_name: Optional[str] = None
-    # The leadId property
+    # Identifier of the lead.
     lead_id: Optional[str] = None
-    # The leadLastName property
+    # Lead last name.
     lead_last_name: Optional[str] = None
-    # The leadName property
+    # Lead name.
     lead_name: Optional[str] = None
-    # The modifiedAt property
+    # When the appointment was modified.
     modified_at: Optional[datetime.datetime] = None
-    # The notes property
+    # Notes.
     notes: Optional[str] = None
-    # The organizationId property
+    # Identifier of the organization.
     organization_id: Optional[str] = None
-    # The organizationName property
+    # Organization name.
     organization_name: Optional[str] = None
-    # The reminderAt property
+    # Timestamp for reminder on the appointment.
     reminder_at: Optional[datetime.datetime] = None
-    # The revision property
+    # Revision.
     revision: Optional[int] = None
-    # The startAt property
+    # Timestamp for start on the appointment.
     start_at: Optional[datetime.datetime] = None
-    # The status property
+    # Status for the appointment.
     status: Optional[str] = None
-    # The timeZoneId property
+    # Time zone identifier used to interpret local times.
     time_zone_id: Optional[str] = None
-    # The title property
+    # Title for the appointment.
     title: Optional[str] = None
     
     @staticmethod

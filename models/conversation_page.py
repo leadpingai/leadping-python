@@ -16,23 +16,23 @@ class ConversationPage(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The continuationToken property
+    # Continuation token.
     continuation_token: Optional[str] = None
     # Time until a scheduled eligibility change, excluding periodic score re-ranking.
     eligibility_refresh_after: Optional[str] = None
-    # The items property
+    # Items.
     items: Optional[list[ConversationResponse]] = None
     # Visible unanswered conversations, capped at ReplyCountDisplayLimit + 1. Included on request.
     needs_reply_count: Optional[int] = None
     # The authorized conversation IDs included in the capped reply count.
     needs_reply_ids: Optional[list[str]] = None
-    # The pageSize property
+    # Page size.
     page_size: Optional[int] = None
     # Time remaining until a scheduled action or contact window could change this page, measured on the server.
     refresh_after: Optional[str] = None
     # Describes conversation data returned by Leadping.
     selected_conversation: Optional[ConversationPage_selectedConversation] = None
-    # The totalCount property
+    # Total count.
     total_count: Optional[int] = None
     
     @staticmethod
