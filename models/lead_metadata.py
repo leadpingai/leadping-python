@@ -61,6 +61,16 @@ class LeadMetadata(AdditionalDataHolder, Parsable):
     landing_page: Optional[str] = None
     # Server-issued timestamp for successful Leadping Consent evidence and recipient validation.
     leadping_consent_checked_at: Optional[datetime.datetime] = None
+    # The marketId property
+    market_id: Optional[str] = None
+    # The marketIntakeId property
+    market_intake_id: Optional[str] = None
+    # The marketName property
+    market_name: Optional[str] = None
+    # The marketPoolId property
+    market_pool_id: Optional[str] = None
+    # The marketPoolName property
+    market_pool_name: Optional[str] = None
     # Organization ID that owns this lead's attribution metadata.
     organization_id: Optional[str] = None
     # Organization name captured at intake for searching lead attribution.
@@ -168,6 +178,11 @@ class LeadMetadata(AdditionalDataHolder, Parsable):
             "isImported": lambda n : setattr(self, 'is_imported', n.get_bool_value()),
             "landingPage": lambda n : setattr(self, 'landing_page', n.get_str_value()),
             "leadpingConsentCheckedAt": lambda n : setattr(self, 'leadping_consent_checked_at', n.get_datetime_value()),
+            "marketId": lambda n : setattr(self, 'market_id', n.get_str_value()),
+            "marketIntakeId": lambda n : setattr(self, 'market_intake_id', n.get_str_value()),
+            "marketName": lambda n : setattr(self, 'market_name', n.get_str_value()),
+            "marketPoolId": lambda n : setattr(self, 'market_pool_id', n.get_str_value()),
+            "marketPoolName": lambda n : setattr(self, 'market_pool_name', n.get_str_value()),
             "organizationId": lambda n : setattr(self, 'organization_id', n.get_str_value()),
             "organizationName": lambda n : setattr(self, 'organization_name', n.get_str_value()),
             "origin": lambda n : setattr(self, 'origin', n.get_str_value()),
@@ -229,6 +244,11 @@ class LeadMetadata(AdditionalDataHolder, Parsable):
         writer.write_bool_value("isImported", self.is_imported)
         writer.write_str_value("landingPage", self.landing_page)
         writer.write_datetime_value("leadpingConsentCheckedAt", self.leadping_consent_checked_at)
+        writer.write_str_value("marketId", self.market_id)
+        writer.write_str_value("marketIntakeId", self.market_intake_id)
+        writer.write_str_value("marketName", self.market_name)
+        writer.write_str_value("marketPoolId", self.market_pool_id)
+        writer.write_str_value("marketPoolName", self.market_pool_name)
         writer.write_str_value("organizationId", self.organization_id)
         writer.write_str_value("organizationName", self.organization_name)
         writer.write_str_value("origin", self.origin)

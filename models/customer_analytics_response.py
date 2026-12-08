@@ -7,6 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .analytics_date_range import AnalyticsDateRange
+    from .communication_performance import CommunicationPerformance
     from .customer_activation_health import CustomerActivationHealth
     from .customer_analytics_summary import CustomerAnalyticsSummary
     from .customer_automation_health import CustomerAutomationHealth
@@ -17,6 +18,7 @@ if TYPE_CHECKING:
     from .customer_needs_attention_item import CustomerNeedsAttentionItem
     from .customer_response_metrics import CustomerResponseMetrics
     from .source_metrics_row import SourceMetricsRow
+    from .user_metrics_row import UserMetricsRow
 
 @dataclass
 class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
@@ -44,6 +46,8 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
     lead_trend: Optional[CustomerLeadTrend] = None
     # Date and time when this Leadping customer analytics was needs attention.
     needs_attention: Optional[list[CustomerNeedsAttentionItem]] = None
+    # Period totals and daily or weekly communication trends.
+    performance: Optional[CommunicationPerformance] = None
     # Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
     range: Optional[AnalyticsDateRange] = None
     # Measures how quickly and consistently an organization responds to leads across supported communication channels.
@@ -54,6 +58,8 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
     source_name: Optional[str] = None
     # Summarizes an organization's primary lead, response, communication, and conversion KPIs for the selected period.
     summary: Optional[CustomerAnalyticsSummary] = None
+    # Selected-period lead outcomes by current assignee for each organization user.
+    user_metrics: Optional[list[UserMetricsRow]] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> CustomerAnalyticsResponse:
@@ -72,6 +78,7 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .analytics_date_range import AnalyticsDateRange
+        from .communication_performance import CommunicationPerformance
         from .customer_activation_health import CustomerActivationHealth
         from .customer_analytics_summary import CustomerAnalyticsSummary
         from .customer_automation_health import CustomerAutomationHealth
@@ -82,8 +89,10 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
         from .customer_needs_attention_item import CustomerNeedsAttentionItem
         from .customer_response_metrics import CustomerResponseMetrics
         from .source_metrics_row import SourceMetricsRow
+        from .user_metrics_row import UserMetricsRow
 
         from .analytics_date_range import AnalyticsDateRange
+        from .communication_performance import CommunicationPerformance
         from .customer_activation_health import CustomerActivationHealth
         from .customer_analytics_summary import CustomerAnalyticsSummary
         from .customer_automation_health import CustomerAutomationHealth
@@ -94,6 +103,7 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
         from .customer_needs_attention_item import CustomerNeedsAttentionItem
         from .customer_response_metrics import CustomerResponseMetrics
         from .source_metrics_row import SourceMetricsRow
+        from .user_metrics_row import UserMetricsRow
 
         fields: dict[str, Callable[[Any], None]] = {
             "activationHealth": lambda n : setattr(self, 'activation_health', n.get_object_value(CustomerActivationHealth)),
@@ -105,11 +115,13 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
             "leadSources": lambda n : setattr(self, 'lead_sources', n.get_collection_of_object_values(CustomerLeadSourceBreakdown)),
             "leadTrend": lambda n : setattr(self, 'lead_trend', n.get_object_value(CustomerLeadTrend)),
             "needsAttention": lambda n : setattr(self, 'needs_attention', n.get_collection_of_object_values(CustomerNeedsAttentionItem)),
+            "performance": lambda n : setattr(self, 'performance', n.get_object_value(CommunicationPerformance)),
             "range": lambda n : setattr(self, 'range', n.get_object_value(AnalyticsDateRange)),
             "responseMetrics": lambda n : setattr(self, 'response_metrics', n.get_object_value(CustomerResponseMetrics)),
             "sourceMetrics": lambda n : setattr(self, 'source_metrics', n.get_collection_of_object_values(SourceMetricsRow)),
             "sourceName": lambda n : setattr(self, 'source_name', n.get_str_value()),
             "summary": lambda n : setattr(self, 'summary', n.get_object_value(CustomerAnalyticsSummary)),
+            "userMetrics": lambda n : setattr(self, 'user_metrics', n.get_collection_of_object_values(UserMetricsRow)),
         }
         return fields
     
@@ -130,11 +142,13 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
         writer.write_collection_of_object_values("leadSources", self.lead_sources)
         writer.write_object_value("leadTrend", self.lead_trend)
         writer.write_collection_of_object_values("needsAttention", self.needs_attention)
+        writer.write_object_value("performance", self.performance)
         writer.write_object_value("range", self.range)
         writer.write_object_value("responseMetrics", self.response_metrics)
         writer.write_collection_of_object_values("sourceMetrics", self.source_metrics)
         writer.write_str_value("sourceName", self.source_name)
         writer.write_object_value("summary", self.summary)
+        writer.write_collection_of_object_values("userMetrics", self.user_metrics)
         writer.write_additional_data_value(self.additional_data)
     
 

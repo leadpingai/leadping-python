@@ -12,7 +12,7 @@ from .admin_demo_preferences import AdminDemoPreferences
 @dataclass
 class UserResponse_adminDemoPreferences(AdminDemoPreferences, Parsable):
     """
-    Controls demo presentation for an individual platform admin.
+    Controls display preferences for an individual platform admin.
     """
     
     @staticmethod

@@ -15,4 +15,5 @@ class TransactionResponse_billingChannel(str, Enum):
     Payment = "payment",
     Connection = "connection",
     Automation = "automation",
+    Markets = "markets",
 

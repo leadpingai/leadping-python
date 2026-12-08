@@ -7,7 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class AdminDemoPreferences(AdditionalDataHolder, Parsable):
     """
-    Controls demo presentation for an individual platform admin.
+    Controls display preferences for an individual platform admin.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
@@ -16,6 +16,8 @@ class AdminDemoPreferences(AdditionalDataHolder, Parsable):
     show_demo_data: Optional[bool] = None
     # Whether demo records display a demo indicator.
     show_demo_markers: Optional[bool] = None
+    # Whether platform admin controls appear when viewing an organization.
+    show_organization_admin_controls: Optional[bool] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> AdminDemoPreferences:
@@ -36,6 +38,7 @@ class AdminDemoPreferences(AdditionalDataHolder, Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "showDemoData": lambda n : setattr(self, 'show_demo_data', n.get_bool_value()),
             "showDemoMarkers": lambda n : setattr(self, 'show_demo_markers', n.get_bool_value()),
+            "showOrganizationAdminControls": lambda n : setattr(self, 'show_organization_admin_controls', n.get_bool_value()),
         }
         return fields
     
@@ -49,6 +52,7 @@ class AdminDemoPreferences(AdditionalDataHolder, Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_bool_value("showDemoData", self.show_demo_data)
         writer.write_bool_value("showDemoMarkers", self.show_demo_markers)
+        writer.write_bool_value("showOrganizationAdminControls", self.show_organization_admin_controls)
         writer.write_additional_data_value(self.additional_data)
     
 

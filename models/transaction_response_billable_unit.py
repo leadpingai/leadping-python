@@ -19,5 +19,6 @@ class TransactionResponse_billableUnit(str, Enum):
     Payment_processing_fee = "payment_processing_fee",
     Connection_action = "connection_action",
     Automation_run = "automation_run",
+    Market_lead = "market_lead",
     Ai_credit = "ai_credit",
 

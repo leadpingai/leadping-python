@@ -71,7 +71,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
     description: Optional[str] = None
     # Domain name connected to the organization website or activation workflow.
     domain: Optional[str] = None
-    # Days to look back for possible duplicate leads across the organization. Zero disables detection.
+    # Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
     duplicate_lead_lookback_days: Optional[int] = None
     # Employer Identification Number used for organization and 10DLC verification.
     ein: Optional[str] = None

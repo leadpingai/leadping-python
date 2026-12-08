@@ -29,7 +29,7 @@ class OrganizationRequest(AdditionalDataHolder, Parsable):
     called_lead_status_id: Optional[str] = None
     # Human-readable description that explains this organization profile request to API users.
     description: Optional[str] = None
-    # Days to look back for possible duplicate leads across the organization. Zero disables detection.
+    # Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
     duplicate_lead_lookback_days: Optional[int] = None
     # Employer Identification Number used for organization and 10DLC verification.
     ein: Optional[str] = None
