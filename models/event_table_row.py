@@ -33,6 +33,8 @@ class EventTableRow(AdditionalDataHolder, Parsable):
     automation_name: Optional[str] = None
     # Automation run ID opened from this automation event.
     automation_run_id: Optional[str] = None
+    # Customer-visible reason a text step failed in the associated automation run.
+    automation_text_failure: Optional[str] = None
     # Monetary amount billed for this Leadping communication or transaction.
     billable_amount: Optional[float] = None
     # Billing state for this communication, charge, or transaction.
@@ -175,6 +177,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
             "actorUserId": lambda n : setattr(self, 'actor_user_id', n.get_str_value()),
             "automationName": lambda n : setattr(self, 'automation_name', n.get_str_value()),
             "automationRunId": lambda n : setattr(self, 'automation_run_id', n.get_str_value()),
+            "automationTextFailure": lambda n : setattr(self, 'automation_text_failure', n.get_str_value()),
             "billableAmount": lambda n : setattr(self, 'billable_amount', n.get_float_value()),
             "billingStatus": lambda n : setattr(self, 'billing_status', n.get_str_value()),
             "blockedAt": lambda n : setattr(self, 'blocked_at', n.get_datetime_value()),
@@ -244,6 +247,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
         writer.write_str_value("actorUserId", self.actor_user_id)
         writer.write_str_value("automationName", self.automation_name)
         writer.write_str_value("automationRunId", self.automation_run_id)
+        writer.write_str_value("automationTextFailure", self.automation_text_failure)
         writer.write_float_value("billableAmount", self.billable_amount)
         writer.write_str_value("billingStatus", self.billing_status)
         writer.write_datetime_value("blockedAt", self.blocked_at)

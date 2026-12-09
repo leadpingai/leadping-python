@@ -34,7 +34,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     def by_lead_id(self,lead_id: str) -> WithLeadItemRequestBuilder:
         """
         Gets an item from the leadping.automations.item.leads.item collection
-        param lead_id: The lead identifier.
+        param lead_id: Unique identifier of the item
         Returns: WithLeadItemRequestBuilder
         """
         if lead_id is None:

@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from .clone.clone_request_builder import CloneRequestBuilder
     from .leads.leads_request_builder import LeadsRequestBuilder
     from .metrics.metrics_request_builder import MetricsRequestBuilder
+    from .remove_audience.remove_audience_request_builder import RemoveAudienceRequestBuilder
     from .run.run_request_builder import RunRequestBuilder
     from .runs.runs_request_builder import RunsRequestBuilder
     from .run_for_audience.run_for_audience_request_builder import RunForAudienceRequestBuilder
@@ -187,6 +188,15 @@ class AutomationsItemRequestBuilder(BaseRequestBuilder):
         from .metrics.metrics_request_builder import MetricsRequestBuilder
 
         return MetricsRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def remove_audience(self) -> RemoveAudienceRequestBuilder:
+        """
+        The removeAudience property
+        """
+        from .remove_audience.remove_audience_request_builder import RemoveAudienceRequestBuilder
+
+        return RemoveAudienceRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def run(self) -> RunRequestBuilder:
