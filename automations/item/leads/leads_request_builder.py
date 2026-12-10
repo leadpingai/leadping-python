@@ -14,7 +14,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
-    from ....models.id_name_pair import IdNamePair
+    from ....models.automation_enrolled_lead import AutomationEnrolledLead
     from ....models.problem_details import ProblemDetails
     from .item.with_lead_item_request_builder import WithLeadItemRequestBuilder
 
@@ -67,11 +67,11 @@ class LeadsRequestBuilder(BaseRequestBuilder):
             raise Exception("Http core is null") 
         return await self.request_adapter.send_primitive_async(request_info, "bool", error_mapping)
     
-    async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[list[IdNamePair]]:
+    async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[list[AutomationEnrolledLead]]:
         """
-        Each entry identifies a lead by ID and display name.
+        Each entry includes the lead ID, display name, current lead status, phone number, and email address.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: Optional[list[IdNamePair]]
+        Returns: Optional[list[AutomationEnrolledLead]]
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -87,9 +87,9 @@ class LeadsRequestBuilder(BaseRequestBuilder):
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        from ....models.id_name_pair import IdNamePair
+        from ....models.automation_enrolled_lead import AutomationEnrolledLead
 
-        return await self.request_adapter.send_collection_async(request_info, IdNamePair, error_mapping)
+        return await self.request_adapter.send_collection_async(request_info, AutomationEnrolledLead, error_mapping)
     
     def to_delete_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
@@ -104,7 +104,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Each entry identifies a lead by ID and display name.
+        Each entry includes the lead ID, display name, current lead status, phone number, and email address.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

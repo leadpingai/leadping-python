@@ -12,6 +12,8 @@ class MessageTemplateMetricsRow(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
+    # Median minutes from an accepted send to its first attributed reply, or null for no replies.
+    median_reply_minutes: Optional[float] = None
     # The current template name or its recorded name for a deleted template.
     name: Optional[str] = None
     # Sends followed by a prospect reply within seven days and before another accepted send.
@@ -38,6 +40,7 @@ class MessageTemplateMetricsRow(AdditionalDataHolder, Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         fields: dict[str, Callable[[Any], None]] = {
+            "medianReplyMinutes": lambda n : setattr(self, 'median_reply_minutes', n.get_float_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "replied": lambda n : setattr(self, 'replied', n.get_int_value()),
             "sent": lambda n : setattr(self, 'sent', n.get_int_value()),
@@ -53,6 +56,7 @@ class MessageTemplateMetricsRow(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
+        writer.write_float_value("medianReplyMinutes", self.median_reply_minutes)
         writer.write_str_value("name", self.name)
         writer.write_int_value("replied", self.replied)
         writer.write_int_value("sent", self.sent)
