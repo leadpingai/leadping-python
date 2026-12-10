@@ -33,7 +33,7 @@ class WithSourceItemRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[WithSourceItemRequestBuilderGetQueryParameters]] = None) -> Optional[MetricsDashboardResponse]:
         """
-        Get dashboard metrics for one source in the current organization.
+        Returns the organization's dashboard metrics filtered to the selected lead source and date range.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[MetricsDashboardResponse]
         """
@@ -55,7 +55,7 @@ class WithSourceItemRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[WithSourceItemRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get dashboard metrics for one source in the current organization.
+        Returns the organization's dashboard metrics filtered to the selected lead source and date range.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -77,7 +77,7 @@ class WithSourceItemRequestBuilder(BaseRequestBuilder):
     @dataclass
     class WithSourceItemRequestBuilderGetQueryParameters():
         """
-        Get dashboard metrics for one source in the current organization.
+        Returns the organization's dashboard metrics filtered to the selected lead source and date range.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
@@ -93,8 +93,10 @@ class WithSourceItemRequestBuilder(BaseRequestBuilder):
                 return "startAt"
             return original_name
         
+        # Optional end of the reporting period.
         end_at: Optional[datetime.datetime] = None
 
+        # Optional start of the reporting period.
         start_at: Optional[datetime.datetime] = None
 
     

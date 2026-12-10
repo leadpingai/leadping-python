@@ -16,7 +16,7 @@ from warnings import warn
 if TYPE_CHECKING:
     from ..models.problem_details import ProblemDetails
     from ..models.suppression_entry_request import SuppressionEntryRequest
-    from ..models.suppression_entry_response import SuppressionEntryResponse
+    from ..models.suppression_upsert_response import SuppressionUpsertResponse
     from .admin.admin_request_builder import AdminRequestBuilder
     from .all.all_request_builder import AllRequestBuilder
     from .check.check_request_builder import CheckRequestBuilder
@@ -50,12 +50,12 @@ class SuppressionsRequestBuilder(BaseRequestBuilder):
         url_tpl_params["id"] = id
         return SuppressionsItemRequestBuilder(self.request_adapter, url_tpl_params)
     
-    async def post(self,body: SuppressionEntryRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SuppressionEntryResponse]:
+    async def post(self,body: SuppressionEntryRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SuppressionUpsertResponse]:
         """
-        The result reflects the effective compliance state after normalization, organization scoping, and suppression-history checks.
+        Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
         param body: Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: Optional[SuppressionEntryResponse]
+        Returns: Optional[SuppressionUpsertResponse]
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -75,13 +75,13 @@ class SuppressionsRequestBuilder(BaseRequestBuilder):
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        from ..models.suppression_entry_response import SuppressionEntryResponse
+        from ..models.suppression_upsert_response import SuppressionUpsertResponse
 
-        return await self.request_adapter.send_async(request_info, SuppressionEntryResponse, error_mapping)
+        return await self.request_adapter.send_async(request_info, SuppressionUpsertResponse, error_mapping)
     
     def to_post_request_information(self,body: SuppressionEntryRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        The result reflects the effective compliance state after normalization, organization scoping, and suppression-history checks.
+        Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
         param body: Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

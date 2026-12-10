@@ -24,7 +24,7 @@ class OrganizationsRequestBuilder(BaseRequestBuilder):
     def by_organization_id(self,organization_id: str) -> WithOrganizationItemRequestBuilder:
         """
         Gets an item from the leadping.sms.organizations.item collection
-        param organization_id: Unique identifier of the item
+        param organization_id: The organization whose scheduled messages should be cancelled.
         Returns: WithOrganizationItemRequestBuilder
         """
         if organization_id is None:

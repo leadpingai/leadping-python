@@ -58,6 +58,8 @@ class SourceResponse(AdditionalDataHolder, Parsable):
     is_demo: Optional[bool] = None
     # UTC timestamp when this source most recently delivered a lead to Leadping.
     last_lead_received_at: Optional[datetime.datetime] = None
+    # Destination market for new submissions when attached.
+    market_id: Optional[str] = None
     # UTC timestamp when the resource was last modified, or null when it has not been updated.
     modified_at: Optional[datetime.datetime] = None
     # Provides a compact API reference to another resource using its stable identifier and human-readable display name.
@@ -123,6 +125,7 @@ class SourceResponse(AdditionalDataHolder, Parsable):
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isDemo": lambda n : setattr(self, 'is_demo', n.get_bool_value()),
             "lastLeadReceivedAt": lambda n : setattr(self, 'last_lead_received_at', n.get_datetime_value()),
+            "marketId": lambda n : setattr(self, 'market_id', n.get_str_value()),
             "modifiedAt": lambda n : setattr(self, 'modified_at', n.get_datetime_value()),
             "modifiedByUser": lambda n : setattr(self, 'modified_by_user', n.get_object_value(SourceResponse_modifiedByUser)),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
@@ -161,6 +164,7 @@ class SourceResponse(AdditionalDataHolder, Parsable):
         writer.write_str_value("id", self.id)
         writer.write_bool_value("isDemo", self.is_demo)
         writer.write_datetime_value("lastLeadReceivedAt", self.last_lead_received_at)
+        writer.write_str_value("marketId", self.market_id)
         writer.write_datetime_value("modifiedAt", self.modified_at)
         writer.write_object_value("modifiedByUser", self.modified_by_user)
         writer.write_str_value("name", self.name)

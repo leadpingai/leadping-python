@@ -31,7 +31,7 @@ class InboxActionRequestBuilder(BaseRequestBuilder):
     
     async def post(self,request_configuration: Optional[RequestConfiguration[InboxActionRequestBuilderPostQueryParameters]] = None) -> Optional[bool]:
         """
-        Assign an inbox action at the observed conversation reply version.
+        Returns false if the conversation's reply version has changed since the caller read it.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[bool]
         """
@@ -51,7 +51,7 @@ class InboxActionRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[InboxActionRequestBuilderPostQueryParameters]] = None) -> RequestInformation:
         """
-        Assign an inbox action at the observed conversation reply version.
+        Returns false if the conversation's reply version has changed since the caller read it.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -73,7 +73,7 @@ class InboxActionRequestBuilder(BaseRequestBuilder):
     @dataclass
     class InboxActionRequestBuilderPostQueryParameters():
         """
-        Assign an inbox action at the observed conversation reply version.
+        Returns false if the conversation's reply version has changed since the caller read it.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
@@ -89,8 +89,10 @@ class InboxActionRequestBuilder(BaseRequestBuilder):
                 return "action"
             return original_name
         
+        # The inbox action to assign.
         action: Optional[str] = None
 
+        # The reply version observed when the action was selected.
         reply_version: Optional[int] = None
 
     

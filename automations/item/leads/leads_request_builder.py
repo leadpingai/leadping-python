@@ -34,7 +34,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     def by_lead_id(self,lead_id: str) -> WithLeadItemRequestBuilder:
         """
         Gets an item from the leadping.automations.item.leads.item collection
-        param lead_id: Unique identifier of the item
+        param lead_id: The enrolled lead identifier.
         Returns: WithLeadItemRequestBuilder
         """
         if lead_id is None:
@@ -47,7 +47,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     
     async def delete(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[bool]:
         """
-        Removes all enrolled leads from this automation by cancelling their open runs.
+        Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[bool]
         """
@@ -91,7 +91,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     
     def to_delete_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Removes all enrolled leads from this automation by cancelling their open runs.
+        Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

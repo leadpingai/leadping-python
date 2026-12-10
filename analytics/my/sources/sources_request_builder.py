@@ -24,7 +24,7 @@ class SourcesRequestBuilder(BaseRequestBuilder):
     def by_source_id(self,source_id: str) -> WithSourceItemRequestBuilder:
         """
         Gets an item from the leadping.analytics.my.sources.item collection
-        param source_id: Unique identifier of the item
+        param source_id: The lead source to report on.
         Returns: WithSourceItemRequestBuilder
         """
         if source_id is None:
