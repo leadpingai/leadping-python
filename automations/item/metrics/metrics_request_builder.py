@@ -33,7 +33,7 @@ class MetricsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[MetricsRequestBuilderGetQueryParameters]] = None) -> Optional[list[AutomationMetricsDay]]:
         """
-        Daily execution metrics grouped by date in the requested time zone.
+        The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[list[AutomationMetricsDay]]
         """
@@ -43,9 +43,12 @@ class MetricsRequestBuilder(BaseRequestBuilder):
         from ....models.problem_details import ProblemDetails
 
         error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": ProblemDetails,
             "401": ProblemDetails,
             "403": ProblemDetails,
+            "404": ProblemDetails,
             "429": ProblemDetails,
+            "500": ProblemDetails,
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
@@ -55,13 +58,13 @@ class MetricsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[MetricsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Daily execution metrics grouped by date in the requested time zone.
+        The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
         request_info = RequestInformation(Method.GET, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "text/plain;q=0.9")
+        request_info.headers.try_add("Accept", "application/json")
         return request_info
     
     def with_url(self,raw_url: str) -> MetricsRequestBuilder:
@@ -77,7 +80,7 @@ class MetricsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class MetricsRequestBuilderGetQueryParameters():
         """
-        Daily execution metrics grouped by date in the requested time zone.
+        The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
@@ -95,10 +98,13 @@ class MetricsRequestBuilder(BaseRequestBuilder):
                 return "start"
             return original_name
         
+        # The last local reporting date.
         end: Optional[datetime.date] = None
 
+        # The first local reporting date.
         start: Optional[datetime.date] = None
 
+        # The time zone used to group runs into calendar days.
         time_zone_id: Optional[str] = None
 
     

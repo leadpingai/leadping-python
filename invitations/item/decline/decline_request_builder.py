@@ -47,6 +47,7 @@ class DeclineRequestBuilder(BaseRequestBuilder):
             "404": ProblemDetails,
             "409": ProblemDetails,
             "429": ProblemDetails,
+            "500": ProblemDetails,
             "503": ProblemDetails,
         }
         if not self.request_adapter:

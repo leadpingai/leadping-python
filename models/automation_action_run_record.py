@@ -30,6 +30,8 @@ class AutomationActionRunRecord(AdditionalDataHolder, Parsable):
     failure_code: Optional[str] = None
     # Unique Leadping identifier for this automation action run record.
     id: Optional[str] = None
+    # Organization message template used for this SMS.
+    message_template_id: Optional[str] = None
     # UTC timestamp when Leadping will retry this automation action run record.
     next_retry_at: Optional[datetime.datetime] = None
     # Sort order used to evaluate or display this automation action run record.
@@ -79,6 +81,7 @@ class AutomationActionRunRecord(AdditionalDataHolder, Parsable):
             "failedAt": lambda n : setattr(self, 'failed_at', n.get_datetime_value()),
             "failureCode": lambda n : setattr(self, 'failure_code', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
+            "messageTemplateId": lambda n : setattr(self, 'message_template_id', n.get_str_value()),
             "nextRetryAt": lambda n : setattr(self, 'next_retry_at', n.get_datetime_value()),
             "order": lambda n : setattr(self, 'order', n.get_int_value()),
             "processingAttempts": lambda n : setattr(self, 'processing_attempts', n.get_int_value()),
@@ -107,6 +110,7 @@ class AutomationActionRunRecord(AdditionalDataHolder, Parsable):
         writer.write_datetime_value("failedAt", self.failed_at)
         writer.write_str_value("failureCode", self.failure_code)
         writer.write_str_value("id", self.id)
+        writer.write_str_value("messageTemplateId", self.message_template_id)
         writer.write_datetime_value("nextRetryAt", self.next_retry_at)
         writer.write_int_value("order", self.order)
         writer.write_int_value("processingAttempts", self.processing_attempts)

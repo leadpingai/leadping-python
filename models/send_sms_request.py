@@ -21,6 +21,8 @@ class SendSmsRequest(AdditionalDataHolder, Parsable):
     from_phone_number_id: Optional[str] = None
     # HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
     media_urls: Optional[list[str]] = None
+    # Last message template inserted into the outgoing draft.
+    message_template_id: Optional[str] = None
     # Idempotency key used to prevent duplicate outbound delivery.
     outbound_idempotency_key: Optional[str] = None
     # Version of the incoming conversation reply displayed to the agent when composing this response.
@@ -57,6 +59,7 @@ class SendSmsRequest(AdditionalDataHolder, Parsable):
             "conversationId": lambda n : setattr(self, 'conversation_id', n.get_str_value()),
             "fromPhoneNumberId": lambda n : setattr(self, 'from_phone_number_id', n.get_str_value()),
             "mediaUrls": lambda n : setattr(self, 'media_urls', n.get_collection_of_primitive_values(str)),
+            "messageTemplateId": lambda n : setattr(self, 'message_template_id', n.get_str_value()),
             "outboundIdempotencyKey": lambda n : setattr(self, 'outbound_idempotency_key', n.get_str_value()),
             "replyVersion": lambda n : setattr(self, 'reply_version', n.get_int_value()),
             "scheduledFor": lambda n : setattr(self, 'scheduled_for', n.get_datetime_value()),
@@ -79,6 +82,7 @@ class SendSmsRequest(AdditionalDataHolder, Parsable):
         writer.write_str_value("conversationId", self.conversation_id)
         writer.write_str_value("fromPhoneNumberId", self.from_phone_number_id)
         writer.write_collection_of_primitive_values("mediaUrls", self.media_urls)
+        writer.write_str_value("messageTemplateId", self.message_template_id)
         writer.write_str_value("outboundIdempotencyKey", self.outbound_idempotency_key)
         writer.write_int_value("replyVersion", self.reply_version)
         writer.write_datetime_value("scheduledFor", self.scheduled_for)

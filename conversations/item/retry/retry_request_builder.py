@@ -33,7 +33,7 @@ class RetryRequestBuilder(BaseRequestBuilder):
     async def post(self,body: CallRetryRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[bool]:
         """
         Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
-        param body: The request body
+        param body: Schedules or clears a call retry for a conversation.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[bool]
         """
@@ -51,6 +51,7 @@ class RetryRequestBuilder(BaseRequestBuilder):
             "409": ProblemDetails,
             "415": ProblemDetails,
             "429": ProblemDetails,
+            "500": ProblemDetails,
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
@@ -59,7 +60,7 @@ class RetryRequestBuilder(BaseRequestBuilder):
     def to_post_request_information(self,body: CallRetryRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
-        param body: The request body
+        param body: Schedules or clears a call retry for a conversation.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

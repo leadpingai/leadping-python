@@ -1,4 +1,5 @@
 from __future__ import annotations
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
@@ -14,12 +15,16 @@ class MessageTemplate(AdditionalDataHolder, Parsable):
 
     # Body for the message template.
     body: Optional[str] = None
+    # UTC time when this template was created.
+    created_at: Optional[datetime.datetime] = None
     # Whether the message template is enabled.
     enabled: Optional[bool] = None
     # Identifier for the message template.
     id: Optional[str] = None
     # Name for the message template.
     name: Optional[str] = None
+    # UTC time of the most recent change to the name, message, or enabled state.
+    updated_at: Optional[datetime.datetime] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> MessageTemplate:
@@ -39,9 +44,11 @@ class MessageTemplate(AdditionalDataHolder, Parsable):
         """
         fields: dict[str, Callable[[Any], None]] = {
             "body": lambda n : setattr(self, 'body', n.get_str_value()),
+            "createdAt": lambda n : setattr(self, 'created_at', n.get_datetime_value()),
             "enabled": lambda n : setattr(self, 'enabled', n.get_bool_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
+            "updatedAt": lambda n : setattr(self, 'updated_at', n.get_datetime_value()),
         }
         return fields
     
@@ -54,9 +61,11 @@ class MessageTemplate(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_str_value("body", self.body)
+        writer.write_datetime_value("createdAt", self.created_at)
         writer.write_bool_value("enabled", self.enabled)
         writer.write_str_value("id", self.id)
         writer.write_str_value("name", self.name)
+        writer.write_datetime_value("updatedAt", self.updated_at)
         writer.write_additional_data_value(self.additional_data)
     
 

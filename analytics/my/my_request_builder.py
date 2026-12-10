@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from ...models.customer_analytics_response import CustomerAnalyticsResponse
     from ...models.problem_details import ProblemDetails
     from .export.export_request_builder import ExportRequestBuilder
+    from .message_templates.message_templates_request_builder import MessageTemplatesRequestBuilder
     from .sources.sources_request_builder import SourcesRequestBuilder
 
 class MyRequestBuilder(BaseRequestBuilder):
@@ -87,6 +88,15 @@ class MyRequestBuilder(BaseRequestBuilder):
         from .export.export_request_builder import ExportRequestBuilder
 
         return ExportRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def message_templates(self) -> MessageTemplatesRequestBuilder:
+        """
+        The messageTemplates property
+        """
+        from .message_templates.message_templates_request_builder import MessageTemplatesRequestBuilder
+
+        return MessageTemplatesRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def sources(self) -> SourcesRequestBuilder:

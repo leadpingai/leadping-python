@@ -30,7 +30,7 @@ class AppointmentResponse(AdditionalDataHolder, Parsable):
     history: Optional[list[AppointmentActivity]] = None
     # Identifier for the appointment.
     id: Optional[str] = None
-    # The isDemo property
+    # Whether the appointment belongs to demo data.
     is_demo: Optional[bool] = None
     # Lead avatar URL.
     lead_avatar_url: Optional[str] = None

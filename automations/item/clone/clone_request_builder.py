@@ -33,8 +33,8 @@ class CloneRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: CloneAutomationRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[AutomationResponse]:
         """
-        The newly created, disabled copy of the automation.
-        param body: The request body
+        The Location header identifies the new workflow. Enable it separately when it is ready to run.
+        param body: Supplies the name of the new, disabled copy of an automation.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[AutomationResponse]
         """
@@ -46,9 +46,13 @@ class CloneRequestBuilder(BaseRequestBuilder):
         from ....models.problem_details import ProblemDetails
 
         error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": ProblemDetails,
             "401": ProblemDetails,
             "403": ProblemDetails,
+            "404": ProblemDetails,
+            "415": ProblemDetails,
             "429": ProblemDetails,
+            "500": ProblemDetails,
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
@@ -58,8 +62,8 @@ class CloneRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: CloneAutomationRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        The newly created, disabled copy of the automation.
-        param body: The request body
+        The Location header identifies the new workflow. Enable it separately when it is ready to run.
+        param body: Supplies the name of the new, disabled copy of an automation.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -67,7 +71,7 @@ class CloneRequestBuilder(BaseRequestBuilder):
             raise TypeError("body cannot be null.")
         request_info = RequestInformation(Method.POST, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "text/plain;q=0.9")
+        request_info.headers.try_add("Accept", "application/json")
         request_info.set_content_from_parsable(self.request_adapter, "application/json", body)
         return request_info
     

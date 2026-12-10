@@ -44,6 +44,7 @@ class CancelRequestBuilder(BaseRequestBuilder):
             "401": ProblemDetails,
             "403": ProblemDetails,
             "429": ProblemDetails,
+            "500": ProblemDetails,
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
@@ -57,7 +58,7 @@ class CancelRequestBuilder(BaseRequestBuilder):
         """
         request_info = RequestInformation(Method.POST, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
-        request_info.headers.try_add("Accept", "text/plain;q=0.9")
+        request_info.headers.try_add("Accept", "application/json")
         return request_info
     
     def with_url(self,raw_url: str) -> CancelRequestBuilder:
