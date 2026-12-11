@@ -7,6 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .cancel.cancel_request_builder import CancelRequestBuilder
+    from .rewrite.rewrite_request_builder import RewriteRequestBuilder
 
 class WithSmsEventItemRequestBuilder(BaseRequestBuilder):
     """
@@ -29,5 +30,14 @@ class WithSmsEventItemRequestBuilder(BaseRequestBuilder):
         from .cancel.cancel_request_builder import CancelRequestBuilder
 
         return CancelRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def rewrite(self) -> RewriteRequestBuilder:
+        """
+        The rewrite property
+        """
+        from .rewrite.rewrite_request_builder import RewriteRequestBuilder
+
+        return RewriteRequestBuilder(self.request_adapter, self.path_parameters)
     
 

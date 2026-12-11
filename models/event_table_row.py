@@ -41,6 +41,8 @@ class EventTableRow(AdditionalDataHolder, Parsable):
     billing_status: Optional[str] = None
     # UTC timestamp when Leadping blocked this communication.
     blocked_at: Optional[datetime.datetime] = None
+    # Archived conversation audio available through the protected files endpoint.
+    call_recording_file_id: Optional[str] = None
     # Messaging campaign identifier associated with this event timeline table row.
     campaign_id: Optional[str] = None
     # Whether the current user authored this editable note.
@@ -181,6 +183,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
             "billableAmount": lambda n : setattr(self, 'billable_amount', n.get_float_value()),
             "billingStatus": lambda n : setattr(self, 'billing_status', n.get_str_value()),
             "blockedAt": lambda n : setattr(self, 'blocked_at', n.get_datetime_value()),
+            "callRecordingFileId": lambda n : setattr(self, 'call_recording_file_id', n.get_str_value()),
             "campaignId": lambda n : setattr(self, 'campaign_id', n.get_str_value()),
             "canEditNote": lambda n : setattr(self, 'can_edit_note', n.get_bool_value()),
             "cancelReason": lambda n : setattr(self, 'cancel_reason', n.get_str_value()),
@@ -251,6 +254,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
         writer.write_float_value("billableAmount", self.billable_amount)
         writer.write_str_value("billingStatus", self.billing_status)
         writer.write_datetime_value("blockedAt", self.blocked_at)
+        writer.write_str_value("callRecordingFileId", self.call_recording_file_id)
         writer.write_str_value("campaignId", self.campaign_id)
         writer.write_bool_value("canEditNote", self.can_edit_note)
         writer.write_str_value("cancelReason", self.cancel_reason)

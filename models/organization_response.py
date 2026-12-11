@@ -7,6 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .id_name_value import IdNameValue
+    from .organization_calling_settings import OrganizationCallingSettings
     from .organization_response_activation import OrganizationResponse_activation
     from .organization_response_address import OrganizationResponse_address
     from .organization_response_billing_address import OrganizationResponse_billingAddress
@@ -63,6 +64,8 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
     billing_tax_id: Optional[str] = None
     # Destination status for outbound call attempts. Null uses the built-in Called status.
     called_lead_status_id: Optional[str] = None
+    # Organization preferences for call processing.
+    calling_settings: Optional[OrganizationCallingSettings] = None
     # Describes organization compliance policy data used in Leadping API requests and responses.
     compliance_policy: Optional[OrganizationResponse_compliancePolicy] = None
     # UTC timestamp when the resource was created.
@@ -141,6 +144,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .id_name_value import IdNameValue
+        from .organization_calling_settings import OrganizationCallingSettings
         from .organization_response_activation import OrganizationResponse_activation
         from .organization_response_address import OrganizationResponse_address
         from .organization_response_billing_address import OrganizationResponse_billingAddress
@@ -156,6 +160,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
         from .organization_response_user import OrganizationResponse_user
 
         from .id_name_value import IdNameValue
+        from .organization_calling_settings import OrganizationCallingSettings
         from .organization_response_activation import OrganizationResponse_activation
         from .organization_response_address import OrganizationResponse_address
         from .organization_response_billing_address import OrganizationResponse_billingAddress
@@ -188,6 +193,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
             "billingState": lambda n : setattr(self, 'billing_state', n.get_object_value(OrganizationResponse_billingState)),
             "billingTaxId": lambda n : setattr(self, 'billing_tax_id', n.get_str_value()),
             "calledLeadStatusId": lambda n : setattr(self, 'called_lead_status_id', n.get_str_value()),
+            "callingSettings": lambda n : setattr(self, 'calling_settings', n.get_object_value(OrganizationCallingSettings)),
             "compliancePolicy": lambda n : setattr(self, 'compliance_policy', n.get_object_value(OrganizationResponse_compliancePolicy)),
             "createdAt": lambda n : setattr(self, 'created_at', n.get_datetime_value()),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
@@ -246,6 +252,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
         writer.write_object_value("billingState", self.billing_state)
         writer.write_str_value("billingTaxId", self.billing_tax_id)
         writer.write_str_value("calledLeadStatusId", self.called_lead_status_id)
+        writer.write_object_value("callingSettings", self.calling_settings)
         writer.write_object_value("compliancePolicy", self.compliance_policy)
         writer.write_datetime_value("createdAt", self.created_at)
         writer.write_str_value("description", self.description)

@@ -76,6 +76,8 @@ class UserNotificationPreferences(AdditionalDataHolder, Parsable):
     quiet_hours_start: Optional[datetime.time] = None
     # The time zone used for quiet hours, including daylight saving changes.
     quiet_hours_time_zone_id: Optional[str] = None
+    # Show live captions by default when this user views a transcribed call.
+    show_live_captions: Optional[bool] = None
     # Describes Leadping Consent certificate data used in Leadping API requests and responses.
     sms_consent_certificate: Optional[UserNotificationPreferences_smsConsentCertificate] = None
     # Whether the user has consented to receive Leadping account notification SMS messages.
@@ -152,6 +154,7 @@ class UserNotificationPreferences(AdditionalDataHolder, Parsable):
             "quietHoursQueueEnabled": lambda n : setattr(self, 'quiet_hours_queue_enabled', n.get_bool_value()),
             "quietHoursStart": lambda n : setattr(self, 'quiet_hours_start', n.get_time_value()),
             "quietHoursTimeZoneId": lambda n : setattr(self, 'quiet_hours_time_zone_id', n.get_str_value()),
+            "showLiveCaptions": lambda n : setattr(self, 'show_live_captions', n.get_bool_value()),
             "smsConsentCertificate": lambda n : setattr(self, 'sms_consent_certificate', n.get_object_value(UserNotificationPreferences_smsConsentCertificate)),
             "smsConsentOptedIn": lambda n : setattr(self, 'sms_consent_opted_in', n.get_bool_value()),
             "smsConsentUpdatedAt": lambda n : setattr(self, 'sms_consent_updated_at', n.get_datetime_value()),
@@ -205,6 +208,7 @@ class UserNotificationPreferences(AdditionalDataHolder, Parsable):
         writer.write_bool_value("quietHoursQueueEnabled", self.quiet_hours_queue_enabled)
         writer.write_time_value("quietHoursStart", self.quiet_hours_start)
         writer.write_str_value("quietHoursTimeZoneId", self.quiet_hours_time_zone_id)
+        writer.write_bool_value("showLiveCaptions", self.show_live_captions)
         writer.write_object_value("smsConsentCertificate", self.sms_consent_certificate)
         writer.write_bool_value("smsConsentOptedIn", self.sms_consent_opted_in)
         writer.write_datetime_value("smsConsentUpdatedAt", self.sms_consent_updated_at)

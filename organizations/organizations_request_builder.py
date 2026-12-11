@@ -7,6 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .api_keys.api_keys_request_builder import ApiKeysRequestBuilder
+    from .item.organizations_item_request_builder import OrganizationsItemRequestBuilder
     from .me.me_request_builder import MeRequestBuilder
 
 class OrganizationsRequestBuilder(BaseRequestBuilder):
@@ -21,6 +22,20 @@ class OrganizationsRequestBuilder(BaseRequestBuilder):
         Returns: None
         """
         super().__init__(request_adapter, "{+baseurl}/organizations", path_parameters)
+    
+    def by_id(self,id: str) -> OrganizationsItemRequestBuilder:
+        """
+        Gets an item from the leadping.organizations.item collection
+        param id: Unique identifier of the item
+        Returns: OrganizationsItemRequestBuilder
+        """
+        if id is None:
+            raise TypeError("id cannot be null.")
+        from .item.organizations_item_request_builder import OrganizationsItemRequestBuilder
+
+        url_tpl_params = get_path_parameters(self.path_parameters)
+        url_tpl_params["id"] = id
+        return OrganizationsItemRequestBuilder(self.request_adapter, url_tpl_params)
     
     @property
     def api_keys(self) -> ApiKeysRequestBuilder:

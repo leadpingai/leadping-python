@@ -8,6 +8,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 if TYPE_CHECKING:
     from .call_event_table_row_outbound_source import CallEventTableRow_outboundSource
     from .call_event_table_row_status import CallEventTableRow_status
+    from .call_transcript_turn import CallTranscriptTurn
     from .communication_console_entry import CommunicationConsoleEntry
 
 @dataclass
@@ -30,6 +31,12 @@ class CallEventTableRow(AdditionalDataHolder, Parsable):
     billable_seconds: Optional[int] = None
     # Billing state for this communication, charge, or transaction.
     billing_status: Optional[str] = None
+    # The callAnalysis property
+    call_analysis: Optional[str] = None
+    # The callRecordingFileId property
+    call_recording_file_id: Optional[str] = None
+    # The callTranscriptionEnabled property
+    call_transcription_enabled: Optional[bool] = None
     # Caller ID phone number presented during the outbound call.
     caller_id: Optional[str] = None
     # Ordered diagnostic entries recorded while Leadping processed this call.
@@ -74,6 +81,12 @@ class CallEventTableRow(AdditionalDataHolder, Parsable):
     status_reason: Optional[str] = None
     # Recipient phone number used for this communication.
     to_phone_number: Optional[str] = None
+    # The transcript property
+    transcript: Optional[str] = None
+    # The transcriptTurns property
+    transcript_turns: Optional[list[CallTranscriptTurn]] = None
+    # The transcriptUnavailable property
+    transcript_unavailable: Optional[bool] = None
     # User summary connected to this call event table row.
     user: Optional[str] = None
     # Email address for the person or agent who initiated this call event.
@@ -103,10 +116,12 @@ class CallEventTableRow(AdditionalDataHolder, Parsable):
         """
         from .call_event_table_row_outbound_source import CallEventTableRow_outboundSource
         from .call_event_table_row_status import CallEventTableRow_status
+        from .call_transcript_turn import CallTranscriptTurn
         from .communication_console_entry import CommunicationConsoleEntry
 
         from .call_event_table_row_outbound_source import CallEventTableRow_outboundSource
         from .call_event_table_row_status import CallEventTableRow_status
+        from .call_transcript_turn import CallTranscriptTurn
         from .communication_console_entry import CommunicationConsoleEntry
 
         fields: dict[str, Callable[[Any], None]] = {
@@ -116,6 +131,9 @@ class CallEventTableRow(AdditionalDataHolder, Parsable):
             "billableAmount": lambda n : setattr(self, 'billable_amount', n.get_float_value()),
             "billableSeconds": lambda n : setattr(self, 'billable_seconds', n.get_int_value()),
             "billingStatus": lambda n : setattr(self, 'billing_status', n.get_str_value()),
+            "callAnalysis": lambda n : setattr(self, 'call_analysis', n.get_str_value()),
+            "callRecordingFileId": lambda n : setattr(self, 'call_recording_file_id', n.get_str_value()),
+            "callTranscriptionEnabled": lambda n : setattr(self, 'call_transcription_enabled', n.get_bool_value()),
             "callerId": lambda n : setattr(self, 'caller_id', n.get_str_value()),
             "consoleEntries": lambda n : setattr(self, 'console_entries', n.get_collection_of_object_values(CommunicationConsoleEntry)),
             "conversationId": lambda n : setattr(self, 'conversation_id', n.get_str_value()),
@@ -138,6 +156,9 @@ class CallEventTableRow(AdditionalDataHolder, Parsable):
             "status": lambda n : setattr(self, 'status', n.get_enum_value(CallEventTableRow_status)),
             "statusReason": lambda n : setattr(self, 'status_reason', n.get_str_value()),
             "toPhoneNumber": lambda n : setattr(self, 'to_phone_number', n.get_str_value()),
+            "transcript": lambda n : setattr(self, 'transcript', n.get_str_value()),
+            "transcriptTurns": lambda n : setattr(self, 'transcript_turns', n.get_collection_of_object_values(CallTranscriptTurn)),
+            "transcriptUnavailable": lambda n : setattr(self, 'transcript_unavailable', n.get_bool_value()),
             "user": lambda n : setattr(self, 'user', n.get_str_value()),
             "userEmail": lambda n : setattr(self, 'user_email', n.get_str_value()),
             "userId": lambda n : setattr(self, 'user_id', n.get_str_value()),
@@ -160,6 +181,9 @@ class CallEventTableRow(AdditionalDataHolder, Parsable):
         writer.write_float_value("billableAmount", self.billable_amount)
         writer.write_int_value("billableSeconds", self.billable_seconds)
         writer.write_str_value("billingStatus", self.billing_status)
+        writer.write_str_value("callAnalysis", self.call_analysis)
+        writer.write_str_value("callRecordingFileId", self.call_recording_file_id)
+        writer.write_bool_value("callTranscriptionEnabled", self.call_transcription_enabled)
         writer.write_str_value("callerId", self.caller_id)
         writer.write_collection_of_object_values("consoleEntries", self.console_entries)
         writer.write_str_value("conversationId", self.conversation_id)
@@ -182,6 +206,9 @@ class CallEventTableRow(AdditionalDataHolder, Parsable):
         writer.write_enum_value("status", self.status)
         writer.write_str_value("statusReason", self.status_reason)
         writer.write_str_value("toPhoneNumber", self.to_phone_number)
+        writer.write_str_value("transcript", self.transcript)
+        writer.write_collection_of_object_values("transcriptTurns", self.transcript_turns)
+        writer.write_bool_value("transcriptUnavailable", self.transcript_unavailable)
         writer.write_str_value("user", self.user)
         writer.write_str_value("userEmail", self.user_email)
         writer.write_str_value("userId", self.user_id)
