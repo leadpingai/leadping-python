@@ -1,6 +1,11 @@
 from enum import Enum
 
 class OutboundDeliveryStatus(str, Enum):
+    Delayed = "delayed",
+    Delivered = "delivered",
+    Bounced = "bounced",
+    Suppressed = "suppressed",
+    Complained = "complained",
     Pending = "pending",
     Scheduled = "scheduled",
     Reserved = "reserved",

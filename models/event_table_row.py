@@ -31,6 +31,8 @@ class EventTableRow(AdditionalDataHolder, Parsable):
     actor_user_id: Optional[str] = None
     # Name of the automation associated with this event.
     automation_name: Optional[str] = None
+    # Customer-visible outcome of the associated automation run.
+    automation_outcome: Optional[str] = None
     # Automation run ID opened from this automation event.
     automation_run_id: Optional[str] = None
     # Customer-visible reason a text step failed in the associated automation run.
@@ -87,6 +89,8 @@ class EventTableRow(AdditionalDataHolder, Parsable):
     is_budget_delayed: Optional[bool] = None
     # Whether this record belongs to demo data.
     is_demo: Optional[bool] = None
+    # Whether another submission matched this existing lead.
+    is_duplicate_submission: Optional[bool] = None
     # Lead ID associated with this timeline event.
     lead_id: Optional[str] = None
     # Media attached to an MMS timeline event.
@@ -178,6 +182,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
             "actorLeadId": lambda n : setattr(self, 'actor_lead_id', n.get_str_value()),
             "actorUserId": lambda n : setattr(self, 'actor_user_id', n.get_str_value()),
             "automationName": lambda n : setattr(self, 'automation_name', n.get_str_value()),
+            "automationOutcome": lambda n : setattr(self, 'automation_outcome', n.get_str_value()),
             "automationRunId": lambda n : setattr(self, 'automation_run_id', n.get_str_value()),
             "automationTextFailure": lambda n : setattr(self, 'automation_text_failure', n.get_str_value()),
             "billableAmount": lambda n : setattr(self, 'billable_amount', n.get_float_value()),
@@ -206,6 +211,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
             "isAutomated": lambda n : setattr(self, 'is_automated', n.get_bool_value()),
             "isBudgetDelayed": lambda n : setattr(self, 'is_budget_delayed', n.get_bool_value()),
             "isDemo": lambda n : setattr(self, 'is_demo', n.get_bool_value()),
+            "isDuplicateSubmission": lambda n : setattr(self, 'is_duplicate_submission', n.get_bool_value()),
             "leadId": lambda n : setattr(self, 'lead_id', n.get_str_value()),
             "media": lambda n : setattr(self, 'media', n.get_collection_of_object_values(MessageMediaAttachment)),
             "nextRetryAt": lambda n : setattr(self, 'next_retry_at', n.get_datetime_value()),
@@ -249,6 +255,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
         writer.write_str_value("actorLeadId", self.actor_lead_id)
         writer.write_str_value("actorUserId", self.actor_user_id)
         writer.write_str_value("automationName", self.automation_name)
+        writer.write_str_value("automationOutcome", self.automation_outcome)
         writer.write_str_value("automationRunId", self.automation_run_id)
         writer.write_str_value("automationTextFailure", self.automation_text_failure)
         writer.write_float_value("billableAmount", self.billable_amount)
@@ -277,6 +284,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
         writer.write_bool_value("isAutomated", self.is_automated)
         writer.write_bool_value("isBudgetDelayed", self.is_budget_delayed)
         writer.write_bool_value("isDemo", self.is_demo)
+        writer.write_bool_value("isDuplicateSubmission", self.is_duplicate_submission)
         writer.write_str_value("leadId", self.lead_id)
         writer.write_collection_of_object_values("media", self.media)
         writer.write_datetime_value("nextRetryAt", self.next_retry_at)

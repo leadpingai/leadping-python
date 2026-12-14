@@ -31,7 +31,7 @@ class LeadContact(AdditionalDataHolder, Parsable):
     phone: Optional[LeadContact_phone] = None
     # Describes a physical or mailing address using international locality, administrative-area, postal-code, and country fields.
     street_address: Optional[LeadContact_streetAddress] = None
-    # IANA or Windows time zone identifier used for local scheduling and reporting.
+    # IANA time zone identifier used for local scheduling and reporting.
     time_zone_id: Optional[str] = None
     
     @staticmethod

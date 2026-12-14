@@ -36,7 +36,7 @@ class PhoneNumberLocation(AdditionalDataHolder, Parsable):
     resolved_at: Optional[datetime.datetime] = None
     # State, province, or region for the lead or organization postal address.
     state: Optional[str] = None
-    # IANA or Windows time zone identifier used for local scheduling and reporting.
+    # IANA time zone identifier used for local scheduling and reporting.
     time_zone_id: Optional[str] = None
     # Describes how a phone location value was resolved.
     time_zone_source: Optional[PhoneNumberLocation_timeZoneSource] = None
