@@ -33,7 +33,7 @@ class WithLeadItemRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: RequestDataOptions, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[PagedResultOfEventTableRow]:
         """
-        Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+        Review a lead’s event history one page at a time, including communication records, routing decisions, automation activity and event changes.
         param body: Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[PagedResultOfEventTableRow]
@@ -62,7 +62,7 @@ class WithLeadItemRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: RequestDataOptions, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+        Review a lead’s event history one page at a time, including communication records, routing decisions, automation activity and event changes.
         param body: Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

@@ -17,7 +17,7 @@ class SourceCredentialIssueResponse(AdditionalDataHolder, Parsable):
 
     # Newly issued source credential. Leadping does not retain this plaintext value.
     secret: Optional[str] = None
-    # Describes lead source data returned by Leadping.
+    # Lead source configuration and identifying information for attribution.
     source: Optional[SourceResponse] = None
     
     @staticmethod

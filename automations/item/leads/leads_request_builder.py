@@ -47,7 +47,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     
     async def delete(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[bool]:
         """
-        Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+        Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[bool]
         """
@@ -69,7 +69,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[list[AutomationEnrolledLead]]:
         """
-        Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+        Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[list[AutomationEnrolledLead]]
         """
@@ -93,7 +93,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     
     def to_delete_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+        Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -104,7 +104,7 @@ class LeadsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+        Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

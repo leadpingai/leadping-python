@@ -31,7 +31,7 @@ class RewriteRequestBuilder(BaseRequestBuilder):
     
     async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[str]:
         """
-        Draft a revision of a carrier-filtered outbound message.
+        Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[str]
         """
@@ -51,7 +51,7 @@ class RewriteRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Draft a revision of a carrier-filtered outbound message.
+        Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

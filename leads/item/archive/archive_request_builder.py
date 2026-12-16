@@ -33,7 +33,7 @@ class ArchiveRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: ArchivePostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[LeadResponse]:
         """
-        Archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+        Remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
         param body: Defines the fields clients can send when working with lead archive.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[LeadResponse]
@@ -62,7 +62,7 @@ class ArchiveRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: ArchivePostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+        Remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
         param body: Defines the fields clients can send when working with lead archive.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

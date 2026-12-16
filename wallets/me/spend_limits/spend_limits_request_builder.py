@@ -33,7 +33,7 @@ class SpendLimitsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SpendLimitsResponse]:
         """
-        Returns organization and channel budgets and usage in the current UTC periods.
+        Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[SpendLimitsResponse]
         """
@@ -86,7 +86,7 @@ class SpendLimitsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Returns organization and channel budgets and usage in the current UTC periods.
+        Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

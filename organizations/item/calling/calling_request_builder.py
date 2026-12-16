@@ -33,7 +33,7 @@ class CallingRequestBuilder(BaseRequestBuilder):
     
     async def put(self,body: UpdateCallingSettingsRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[OrganizationCallingSettings]:
         """
-        Update organization calling preferences.
+        Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
         param body: Updates the supplied calling preferences and preserves omitted values.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[OrganizationCallingSettings]
@@ -58,7 +58,7 @@ class CallingRequestBuilder(BaseRequestBuilder):
     
     def to_put_request_information(self,body: UpdateCallingSettingsRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Update organization calling preferences.
+        Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
         param body: Updates the supplied calling preferences and preserves omitted values.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

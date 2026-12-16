@@ -32,7 +32,7 @@ class ContactabilityRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[LeadContactabilityResponse]:
         """
-        Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+        Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[LeadContactabilityResponse]
         """
@@ -57,7 +57,7 @@ class ContactabilityRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+        Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

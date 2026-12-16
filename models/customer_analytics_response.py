@@ -7,6 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .analytics_date_range import AnalyticsDateRange
+    from .automation_metrics_row import AutomationMetricsRow
     from .communication_performance import CommunicationPerformance
     from .customer_activation_health import CustomerActivationHealth
     from .customer_analytics_summary import CustomerAnalyticsSummary
@@ -32,6 +33,8 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
     activation_health: Optional[CustomerActivationHealth] = None
     # Summarizes automation coverage, execution success, failures, and workflows requiring organization attention.
     automation_health: Optional[CustomerAutomationHealth] = None
+    # Lead cohorts grouped by automation run during each intake period.
+    automation_metrics: Optional[list[AutomationMetricsRow]] = None
     # Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
     communication_usage: Optional[CustomerCommunicationUsage] = None
     # Date and time when this Leadping customer analytics was generated.
@@ -48,6 +51,8 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
     needs_attention: Optional[list[CustomerNeedsAttentionItem]] = None
     # Period totals and daily or weekly communication trends.
     performance: Optional[CommunicationPerformance] = None
+    # Current outcomes for non-deleted, non-demo leads created in the selected period.
+    previous_outcomes: Optional[CustomerLeadOutcomes] = None
     # Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
     range: Optional[AnalyticsDateRange] = None
     # Measures how quickly and consistently an organization responds to leads across supported communication channels.
@@ -78,6 +83,7 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .analytics_date_range import AnalyticsDateRange
+        from .automation_metrics_row import AutomationMetricsRow
         from .communication_performance import CommunicationPerformance
         from .customer_activation_health import CustomerActivationHealth
         from .customer_analytics_summary import CustomerAnalyticsSummary
@@ -92,6 +98,7 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
         from .user_metrics_row import UserMetricsRow
 
         from .analytics_date_range import AnalyticsDateRange
+        from .automation_metrics_row import AutomationMetricsRow
         from .communication_performance import CommunicationPerformance
         from .customer_activation_health import CustomerActivationHealth
         from .customer_analytics_summary import CustomerAnalyticsSummary
@@ -108,6 +115,7 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "activationHealth": lambda n : setattr(self, 'activation_health', n.get_object_value(CustomerActivationHealth)),
             "automationHealth": lambda n : setattr(self, 'automation_health', n.get_object_value(CustomerAutomationHealth)),
+            "automationMetrics": lambda n : setattr(self, 'automation_metrics', n.get_collection_of_object_values(AutomationMetricsRow)),
             "communicationUsage": lambda n : setattr(self, 'communication_usage', n.get_object_value(CustomerCommunicationUsage)),
             "generatedAt": lambda n : setattr(self, 'generated_at', n.get_datetime_value()),
             "includesDemoData": lambda n : setattr(self, 'includes_demo_data', n.get_bool_value()),
@@ -116,6 +124,7 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
             "leadTrend": lambda n : setattr(self, 'lead_trend', n.get_object_value(CustomerLeadTrend)),
             "needsAttention": lambda n : setattr(self, 'needs_attention', n.get_collection_of_object_values(CustomerNeedsAttentionItem)),
             "performance": lambda n : setattr(self, 'performance', n.get_object_value(CommunicationPerformance)),
+            "previousOutcomes": lambda n : setattr(self, 'previous_outcomes', n.get_object_value(CustomerLeadOutcomes)),
             "range": lambda n : setattr(self, 'range', n.get_object_value(AnalyticsDateRange)),
             "responseMetrics": lambda n : setattr(self, 'response_metrics', n.get_object_value(CustomerResponseMetrics)),
             "sourceMetrics": lambda n : setattr(self, 'source_metrics', n.get_collection_of_object_values(SourceMetricsRow)),
@@ -135,6 +144,7 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_object_value("activationHealth", self.activation_health)
         writer.write_object_value("automationHealth", self.automation_health)
+        writer.write_collection_of_object_values("automationMetrics", self.automation_metrics)
         writer.write_object_value("communicationUsage", self.communication_usage)
         writer.write_datetime_value("generatedAt", self.generated_at)
         writer.write_bool_value("includesDemoData", self.includes_demo_data)
@@ -143,6 +153,7 @@ class CustomerAnalyticsResponse(AdditionalDataHolder, Parsable):
         writer.write_object_value("leadTrend", self.lead_trend)
         writer.write_collection_of_object_values("needsAttention", self.needs_attention)
         writer.write_object_value("performance", self.performance)
+        writer.write_object_value("previousOutcomes", self.previous_outcomes)
         writer.write_object_value("range", self.range)
         writer.write_object_value("responseMetrics", self.response_metrics)
         writer.write_collection_of_object_values("sourceMetrics", self.source_metrics)

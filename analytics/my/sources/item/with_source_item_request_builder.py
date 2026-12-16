@@ -33,7 +33,7 @@ class WithSourceItemRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[WithSourceItemRequestBuilderGetQueryParameters]] = None) -> Optional[MetricsDashboardResponse]:
         """
-        Returns the organization's dashboard metrics filtered to the selected lead source and date range.
+        Returns dashboard metrics for leads from a single source within the selected date range in the current organization.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[MetricsDashboardResponse]
         """
@@ -58,7 +58,7 @@ class WithSourceItemRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[WithSourceItemRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Returns the organization's dashboard metrics filtered to the selected lead source and date range.
+        Returns dashboard metrics for leads from a single source within the selected date range in the current organization.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -80,7 +80,7 @@ class WithSourceItemRequestBuilder(BaseRequestBuilder):
     @dataclass
     class WithSourceItemRequestBuilderGetQueryParameters():
         """
-        Returns the organization's dashboard metrics filtered to the selected lead source and date range.
+        Returns dashboard metrics for leads from a single source within the selected date range in the current organization.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

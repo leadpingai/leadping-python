@@ -32,7 +32,7 @@ class WithOptedInItemRequestBuilder(BaseRequestBuilder):
     
     async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SuppressionCheckResult]:
         """
-        Records the opt-in or opt-out for the specified lead and channel.
+        As a platform administrator, record a lead’s opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[SuppressionCheckResult]
         """
@@ -56,7 +56,7 @@ class WithOptedInItemRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Records the opt-in or opt-out for the specified lead and channel.
+        As a platform administrator, record a lead’s opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

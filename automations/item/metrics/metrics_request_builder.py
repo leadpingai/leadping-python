@@ -33,7 +33,7 @@ class MetricsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[MetricsRequestBuilderGetQueryParameters]] = None) -> Optional[list[AutomationMetricsDay]]:
         """
-        The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+        Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[list[AutomationMetricsDay]]
         """
@@ -58,7 +58,7 @@ class MetricsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[MetricsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+        Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -80,7 +80,7 @@ class MetricsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class MetricsRequestBuilderGetQueryParameters():
         """
-        The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+        Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

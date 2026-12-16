@@ -95,7 +95,7 @@ class MyRequestBuilder(BaseRequestBuilder):
                 return "periodStart"
             return original_name
         
-        # The period end.
+        # End of the usage reporting period.
         period_end: Optional[datetime.datetime] = None
 
         # The period start.

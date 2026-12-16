@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 @dataclass
 class SourceResponse(AdditionalDataHolder, Parsable):
     """
-    Describes lead source data returned by Leadping.
+    Lead source configuration and identifying information for attribution.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

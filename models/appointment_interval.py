@@ -15,6 +15,8 @@ class AppointmentInterval(AdditionalDataHolder, Parsable):
 
     # Timestamp for end on the appointment interval.
     end_at: Optional[datetime.datetime] = None
+    # The external property
+    external: Optional[bool] = None
     # Timestamp for start on the appointment interval.
     start_at: Optional[datetime.datetime] = None
     
@@ -36,6 +38,7 @@ class AppointmentInterval(AdditionalDataHolder, Parsable):
         """
         fields: dict[str, Callable[[Any], None]] = {
             "endAt": lambda n : setattr(self, 'end_at', n.get_datetime_value()),
+            "external": lambda n : setattr(self, 'external', n.get_bool_value()),
             "startAt": lambda n : setattr(self, 'start_at', n.get_datetime_value()),
         }
         return fields
@@ -49,6 +52,7 @@ class AppointmentInterval(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_datetime_value("endAt", self.end_at)
+        writer.write_bool_value("external", self.external)
         writer.write_datetime_value("startAt", self.start_at)
         writer.write_additional_data_value(self.additional_data)
     

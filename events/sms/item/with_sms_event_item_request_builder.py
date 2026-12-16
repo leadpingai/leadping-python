@@ -32,7 +32,7 @@ class WithSmsEventItemRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SmsEventTableRow]:
         """
-        Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+        Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[SmsEventTableRow]
         """
@@ -57,7 +57,7 @@ class WithSmsEventItemRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+        Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

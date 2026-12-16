@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from .cancel.cancel_request_builder import CancelRequestBuilder
     from .complete.complete_request_builder import CompleteRequestBuilder
     from .dismiss.dismiss_request_builder import DismissRequestBuilder
+    from .no_show.no_show_request_builder import NoShowRequestBuilder
     from .snooze.snooze_request_builder import SnoozeRequestBuilder
 
 class AppointmentsItemRequestBuilder(BaseRequestBuilder):
@@ -151,6 +152,15 @@ class AppointmentsItemRequestBuilder(BaseRequestBuilder):
         from .dismiss.dismiss_request_builder import DismissRequestBuilder
 
         return DismissRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def no_show(self) -> NoShowRequestBuilder:
+        """
+        The noShow property
+        """
+        from .no_show.no_show_request_builder import NoShowRequestBuilder
+
+        return NoShowRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def snooze(self) -> SnoozeRequestBuilder:

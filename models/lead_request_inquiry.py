@@ -12,7 +12,7 @@ from .lead_inquiry import LeadInquiry
 @dataclass
 class LeadRequest_inquiry(LeadInquiry, Parsable):
     """
-    The service or purchase requested by a lead.
+    Details of the service or purchase requested by a lead.
     """
     
     @staticmethod

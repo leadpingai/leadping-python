@@ -33,7 +33,7 @@ class PreviewRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: AutomationPreviewRequest, request_configuration: Optional[RequestConfiguration[PreviewRequestBuilderPostQueryParameters]] = None) -> Optional[AutomationPreviewResponse]:
         """
-        Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+        Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
         param body: Defines the fields clients can send when working with automation preview.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[AutomationPreviewResponse]
@@ -62,7 +62,7 @@ class PreviewRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: AutomationPreviewRequest, request_configuration: Optional[RequestConfiguration[PreviewRequestBuilderPostQueryParameters]] = None) -> RequestInformation:
         """
-        Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+        Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
         param body: Defines the fields clients can send when working with automation preview.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
@@ -88,7 +88,7 @@ class PreviewRequestBuilder(BaseRequestBuilder):
     @dataclass
     class PreviewRequestBuilderPostQueryParameters():
         """
-        Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+        Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
         """
         # When true, validates the automation without evaluating actions or writing an audit event.
         validate_only: Optional[bool] = None

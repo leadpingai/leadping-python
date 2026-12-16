@@ -37,7 +37,7 @@ class LeadIntakeRequest(AdditionalDataHolder, Parsable):
     captured_at: Optional[datetime.datetime] = None
     # City for the lead or organization postal address.
     city: Optional[str] = None
-    # Business represented by a lead contact.
+    # Business information for the company represented by a lead contact.
     company: Optional[LeadIntakeRequest_company] = None
     # Explicitly attests to SMS consent when consentCertificateType is Other. Allows manual calls and texts only.
     consent_attested: Optional[bool] = None
@@ -67,7 +67,7 @@ class LeadIntakeRequest(AdditionalDataHolder, Parsable):
     gender: Optional[str] = None
     # Stable delivery key reused when retrying the same lead submission to this source.
     idempotency_key: Optional[str] = None
-    # The service or purchase requested by a lead.
+    # Details of the service or purchase requested by a lead.
     inquiry: Optional[LeadIntakeRequest_inquiry] = None
     # Landing page URL where the lead submitted their information.
     landing_page: Optional[str] = None

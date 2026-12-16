@@ -32,7 +32,7 @@ class FollowUpsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[FollowUpsRequestBuilderGetQueryParameters]] = None) -> Optional[PagedResultOfLeadFollowUpResponse]:
         """
-        Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+        List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[PagedResultOfLeadFollowUpResponse]
         """
@@ -57,7 +57,7 @@ class FollowUpsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[FollowUpsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+        List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -79,7 +79,7 @@ class FollowUpsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class FollowUpsRequestBuilderGetQueryParameters():
         """
-        Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+        List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

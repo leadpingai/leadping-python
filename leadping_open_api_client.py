@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from .conversations.conversations_request_builder import ConversationsRequestBuilder
     from .events.events_request_builder import EventsRequestBuilder
     from .feedback.feedback_request_builder import FeedbackRequestBuilder
+    from .google_calendar.google_calendar_request_builder import GoogleCalendarRequestBuilder
     from .invitations.invitations_request_builder import InvitationsRequestBuilder
     from .leads.leads_request_builder import LeadsRequestBuilder
     from .lead_statuses.lead_statuses_request_builder import LeadStatusesRequestBuilder
@@ -141,6 +142,15 @@ class LeadpingOpenApiClient(BaseRequestBuilder):
         from .feedback.feedback_request_builder import FeedbackRequestBuilder
 
         return FeedbackRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def google_calendar(self) -> GoogleCalendarRequestBuilder:
+        """
+        The googleCalendar property
+        """
+        from .google_calendar.google_calendar_request_builder import GoogleCalendarRequestBuilder
+
+        return GoogleCalendarRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def invitations(self) -> InvitationsRequestBuilder:

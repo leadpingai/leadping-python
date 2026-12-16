@@ -27,7 +27,7 @@ class SmsRequestBuilder(BaseRequestBuilder):
     def by_sms_event_id(self,sms_event_id: str) -> WithSmsEventItemRequestBuilder:
         """
         Gets an item from the leadping.sms.item collection
-        param sms_event_id: Unique identifier of the item
+        param sms_event_id: Identifier of the outbound SMS event filtered by the carrier.
         Returns: WithSmsEventItemRequestBuilder
         """
         if sms_event_id is None:

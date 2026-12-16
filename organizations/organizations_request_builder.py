@@ -26,7 +26,7 @@ class OrganizationsRequestBuilder(BaseRequestBuilder):
     def by_id(self,id: str) -> OrganizationsItemRequestBuilder:
         """
         Gets an item from the leadping.organizations.item collection
-        param id: Unique identifier of the item
+        param id: Identifier of the organization whose calling preferences will change.
         Returns: OrganizationsItemRequestBuilder
         """
         if id is None:

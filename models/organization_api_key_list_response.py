@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 @dataclass
 class OrganizationApiKeyListResponse(AdditionalDataHolder, Parsable):
     """
-    A page of safe organization API-key previews.
+    A page of organization API key previews that omit secret key material.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

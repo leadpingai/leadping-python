@@ -33,7 +33,7 @@ class CompleteRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: AppointmentActionRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[AppointmentResponse]:
         """
-        Mark a callback appointment as completed in Leadping. Supply the expected revision so the API can detect another user’s changes before recording completion.
+        Mark a callback appointment as completed. Include the expected revision so Leadping can detect changes made by another user.
         param body: Protects appointment actions against concurrent edits.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[AppointmentResponse]
@@ -63,7 +63,7 @@ class CompleteRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: AppointmentActionRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Mark a callback appointment as completed in Leadping. Supply the expected revision so the API can detect another user’s changes before recording completion.
+        Mark a callback appointment as completed. Include the expected revision so Leadping can detect changes made by another user.
         param body: Protects appointment actions against concurrent edits.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

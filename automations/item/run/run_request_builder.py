@@ -32,7 +32,7 @@ class RunRequestBuilder(BaseRequestBuilder):
     
     async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[AutomationRunRecord]:
         """
-        Starts the specified automation through its manual trigger and returns the newly created execution record.
+        Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[AutomationRunRecord]
         """
@@ -57,7 +57,7 @@ class RunRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Starts the specified automation through its manual trigger and returns the newly created execution record.
+        Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

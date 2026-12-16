@@ -31,7 +31,7 @@ class InboxActionRequestBuilder(BaseRequestBuilder):
     
     async def post(self,request_configuration: Optional[RequestConfiguration[InboxActionRequestBuilderPostQueryParameters]] = None) -> Optional[bool]:
         """
-        Returns false if the conversation's reply version has changed since the caller read it.
+        Returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[bool]
         """
@@ -53,7 +53,7 @@ class InboxActionRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[InboxActionRequestBuilderPostQueryParameters]] = None) -> RequestInformation:
         """
-        Returns false if the conversation's reply version has changed since the caller read it.
+        Returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -75,7 +75,7 @@ class InboxActionRequestBuilder(BaseRequestBuilder):
     @dataclass
     class InboxActionRequestBuilderPostQueryParameters():
         """
-        Returns false if the conversation's reply version has changed since the caller read it.
+        Returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

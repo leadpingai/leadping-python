@@ -7,7 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class LeadCompany(AdditionalDataHolder, Parsable):
     """
-    Business represented by a lead contact.
+    Business information for the company represented by a lead contact.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

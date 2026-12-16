@@ -52,7 +52,7 @@ class SuppressionsRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: SuppressionEntryRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SuppressionUpsertResponse]:
         """
-        Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
+        Create, update or reactivate a suppression in the current organization. Matching entries keep their ID, and created is true only for new entries.
         param body: Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[SuppressionUpsertResponse]
@@ -81,7 +81,7 @@ class SuppressionsRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: SuppressionEntryRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
+        Create, update or reactivate a suppression in the current organization. Matching entries keep their ID, and created is true only for new entries.
         param body: Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

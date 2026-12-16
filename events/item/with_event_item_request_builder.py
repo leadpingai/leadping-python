@@ -32,7 +32,7 @@ class WithEventItemRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[EventTableRow]:
         """
-        Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+        Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[EventTableRow]
         """
@@ -57,7 +57,7 @@ class WithEventItemRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+        Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

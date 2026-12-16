@@ -8,7 +8,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class TagResponse(AdditionalDataHolder, Parsable):
     """
-    Describes tag data returned by Leadping.
+    Identifies a tag used to categorize leads within an organization.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

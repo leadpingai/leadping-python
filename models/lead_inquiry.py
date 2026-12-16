@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 @dataclass
 class LeadInquiry(AdditionalDataHolder, Parsable):
     """
-    The service or purchase requested by a lead.
+    Details of the service or purchase requested by a lead.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

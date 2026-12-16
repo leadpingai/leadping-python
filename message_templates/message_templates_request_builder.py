@@ -48,7 +48,7 @@ class MessageTemplatesRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[list[MessageTemplate]]:
         """
-        Retrieve your organization’s Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+        Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[list[MessageTemplate]]
         """
@@ -99,7 +99,7 @@ class MessageTemplatesRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Retrieve your organization’s Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+        Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

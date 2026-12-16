@@ -33,7 +33,7 @@ class WithRequestItemRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: RequestDataOptions, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[PhoneCallResponse]:
         """
-        Applies the supplied inbox filters and uses the mobile dialing flow.
+        Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
         param body: Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[PhoneCallResponse]
@@ -61,7 +61,7 @@ class WithRequestItemRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: RequestDataOptions, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Applies the supplied inbox filters and uses the mobile dialing flow.
+        Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
         param body: Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

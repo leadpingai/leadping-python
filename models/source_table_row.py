@@ -32,6 +32,8 @@ class SourceTableRow(AdditionalDataHolder, Parsable):
     automatic_consent_validation: Optional[bool] = None
     # Whether lead phone numbers are looked up automatically during intake.
     automatic_phone_lookup: Optional[bool] = None
+    # Whether this source is eligible for lead file imports.
+    can_import_leads: Optional[bool] = None
     # Indicates whether the organization or sender passed compliance review.
     compliance_approved: Optional[bool] = None
     # Configured cost charged when this source creates a billable lead.
@@ -54,6 +56,8 @@ class SourceTableRow(AdditionalDataHolder, Parsable):
     id: Optional[str] = None
     # Whether this record belongs to demo data.
     is_demo: Optional[bool] = None
+    # Whether this is the organization's default file upload source.
+    is_file_upload_source: Optional[bool] = None
     # UTC timestamp when this source most recently delivered a lead to Leadping.
     last_lead_received_at: Optional[datetime.datetime] = None
     # UTC timestamp when this lead source table row was last modified.
@@ -108,6 +112,7 @@ class SourceTableRow(AdditionalDataHolder, Parsable):
             "apiKeyTotalUses": lambda n : setattr(self, 'api_key_total_uses', n.get_int_value()),
             "automaticConsentValidation": lambda n : setattr(self, 'automatic_consent_validation', n.get_bool_value()),
             "automaticPhoneLookup": lambda n : setattr(self, 'automatic_phone_lookup', n.get_bool_value()),
+            "canImportLeads": lambda n : setattr(self, 'can_import_leads', n.get_bool_value()),
             "complianceApproved": lambda n : setattr(self, 'compliance_approved', n.get_bool_value()),
             "costPerLead": lambda n : setattr(self, 'cost_per_lead', n.get_float_value()),
             "createdAt": lambda n : setattr(self, 'created_at', n.get_datetime_value()),
@@ -119,6 +124,7 @@ class SourceTableRow(AdditionalDataHolder, Parsable):
             "firstLeadReceivedAt": lambda n : setattr(self, 'first_lead_received_at', n.get_datetime_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isDemo": lambda n : setattr(self, 'is_demo', n.get_bool_value()),
+            "isFileUploadSource": lambda n : setattr(self, 'is_file_upload_source', n.get_bool_value()),
             "lastLeadReceivedAt": lambda n : setattr(self, 'last_lead_received_at', n.get_datetime_value()),
             "modifiedAt": lambda n : setattr(self, 'modified_at', n.get_datetime_value()),
             "modifiedByUser": lambda n : setattr(self, 'modified_by_user', n.get_object_value(SourceTableRow_modifiedByUser)),
@@ -145,6 +151,7 @@ class SourceTableRow(AdditionalDataHolder, Parsable):
         writer.write_int_value("apiKeyTotalUses", self.api_key_total_uses)
         writer.write_bool_value("automaticConsentValidation", self.automatic_consent_validation)
         writer.write_bool_value("automaticPhoneLookup", self.automatic_phone_lookup)
+        writer.write_bool_value("canImportLeads", self.can_import_leads)
         writer.write_bool_value("complianceApproved", self.compliance_approved)
         writer.write_float_value("costPerLead", self.cost_per_lead)
         writer.write_datetime_value("createdAt", self.created_at)
@@ -156,6 +163,7 @@ class SourceTableRow(AdditionalDataHolder, Parsable):
         writer.write_datetime_value("firstLeadReceivedAt", self.first_lead_received_at)
         writer.write_str_value("id", self.id)
         writer.write_bool_value("isDemo", self.is_demo)
+        writer.write_bool_value("isFileUploadSource", self.is_file_upload_source)
         writer.write_datetime_value("lastLeadReceivedAt", self.last_lead_received_at)
         writer.write_datetime_value("modifiedAt", self.modified_at)
         writer.write_object_value("modifiedByUser", self.modified_by_user)

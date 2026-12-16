@@ -34,12 +34,16 @@ class LeadStatusChangeRequest(AdditionalDataHolder, Parsable):
     expected_revision: Optional[int] = None
     # The current follow up status for this lead status change.
     follow_up_status: Optional[str] = None
+    # Optional first-year commission in USD for the sale.
+    fyc: Optional[float] = None
     # Configured organization status ID, independent of its display name and history entry ID.
     lead_status_id: Optional[str] = None
     # The operator or customer notes recorded for this lead status change.
     notes: Optional[str] = None
     # Result of the interaction or workflow step that caused the status change.
     outcome: Optional[str] = None
+    # USD premium required when marking the lead Sold.
+    premium: Optional[float] = None
     # The reason this lead status change was changed.
     reason: Optional[str] = None
     # UTC timestamp for task due at on this lead status change.
@@ -77,9 +81,11 @@ class LeadStatusChangeRequest(AdditionalDataHolder, Parsable):
             "expectedCurrentStatusId": lambda n : setattr(self, 'expected_current_status_id', n.get_str_value()),
             "expectedRevision": lambda n : setattr(self, 'expected_revision', n.get_int_value()),
             "followUpStatus": lambda n : setattr(self, 'follow_up_status', n.get_str_value()),
+            "fyc": lambda n : setattr(self, 'fyc', n.get_float_value()),
             "leadStatusId": lambda n : setattr(self, 'lead_status_id', n.get_str_value()),
             "notes": lambda n : setattr(self, 'notes', n.get_str_value()),
             "outcome": lambda n : setattr(self, 'outcome', n.get_str_value()),
+            "premium": lambda n : setattr(self, 'premium', n.get_float_value()),
             "reason": lambda n : setattr(self, 'reason', n.get_str_value()),
             "taskDueAt": lambda n : setattr(self, 'task_due_at', n.get_datetime_value()),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
@@ -103,9 +109,11 @@ class LeadStatusChangeRequest(AdditionalDataHolder, Parsable):
         writer.write_str_value("expectedCurrentStatusId", self.expected_current_status_id)
         writer.write_int_value("expectedRevision", self.expected_revision)
         writer.write_str_value("followUpStatus", self.follow_up_status)
+        writer.write_float_value("fyc", self.fyc)
         writer.write_str_value("leadStatusId", self.lead_status_id)
         writer.write_str_value("notes", self.notes)
         writer.write_str_value("outcome", self.outcome)
+        writer.write_float_value("premium", self.premium)
         writer.write_str_value("reason", self.reason)
         writer.write_datetime_value("taskDueAt", self.task_due_at)
         writer.write_str_value("type", self.type)

@@ -22,6 +22,8 @@ class UserMetricsRow(AdditionalDataHolder, Parsable):
     outcomes: Optional[CustomerLeadOutcomes] = None
     # Period totals and daily or weekly communication trends.
     performance: Optional[CommunicationPerformance] = None
+    # Current outcomes for non-deleted, non-demo leads created in the selected period.
+    previous_outcomes: Optional[CustomerLeadOutcomes] = None
     # Identifier of the user.
     user_id: Optional[str] = None
     
@@ -51,6 +53,7 @@ class UserMetricsRow(AdditionalDataHolder, Parsable):
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "outcomes": lambda n : setattr(self, 'outcomes', n.get_object_value(CustomerLeadOutcomes)),
             "performance": lambda n : setattr(self, 'performance', n.get_object_value(CommunicationPerformance)),
+            "previousOutcomes": lambda n : setattr(self, 'previous_outcomes', n.get_object_value(CustomerLeadOutcomes)),
             "userId": lambda n : setattr(self, 'user_id', n.get_str_value()),
         }
         return fields
@@ -66,6 +69,7 @@ class UserMetricsRow(AdditionalDataHolder, Parsable):
         writer.write_str_value("name", self.name)
         writer.write_object_value("outcomes", self.outcomes)
         writer.write_object_value("performance", self.performance)
+        writer.write_object_value("previousOutcomes", self.previous_outcomes)
         writer.write_str_value("userId", self.user_id)
         writer.write_additional_data_value(self.additional_data)
     

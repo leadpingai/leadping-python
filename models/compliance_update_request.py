@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 @dataclass
 class ComplianceUpdateRequest(AdditionalDataHolder, Parsable):
     """
-    Defines the input used for compliance update.
+    Compliance settings to apply and the source of the update.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

@@ -33,7 +33,7 @@ class AssignmentRequestBuilder(BaseRequestBuilder):
     
     async def put(self,body: LeadAssignmentRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[LeadResponse]:
         """
-        Assigns the lead to an active member of the current organization, or returns it to the unassigned queue.
+        Assign a lead to an active member of the current organization or clear the assignment to return the lead to the unassigned queue.
         param body: Assigns an organization lead to an active organization member. A null user ID returns the lead to the unassigned queue.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[LeadResponse]
@@ -62,7 +62,7 @@ class AssignmentRequestBuilder(BaseRequestBuilder):
     
     def to_put_request_information(self,body: LeadAssignmentRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Assigns the lead to an active member of the current organization, or returns it to the unassigned queue.
+        Assign a lead to an active member of the current organization or clear the assignment to return the lead to the unassigned queue.
         param body: Assigns an organization lead to an active organization member. A null user ID returns the lead to the unassigned queue.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

@@ -33,7 +33,7 @@ class WarmupRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[WarmupRequestBuilderGetQueryParameters]] = None) -> Optional[PhoneNumberStatusResponse]:
         """
-        Returns warmup status for a phone number, including limits and recent events used for delivery pacing.
+        Returns warmup status for the selected phone number, including sending limits and recent events used to pace delivery.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[PhoneNumberStatusResponse]
         """
@@ -58,7 +58,7 @@ class WarmupRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[WarmupRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Returns warmup status for a phone number, including limits and recent events used for delivery pacing.
+        Returns warmup status for the selected phone number, including sending limits and recent events used to pace delivery.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -80,7 +80,7 @@ class WarmupRequestBuilder(BaseRequestBuilder):
     @dataclass
     class WarmupRequestBuilderGetQueryParameters():
         """
-        Returns warmup status for a phone number, including limits and recent events used for delivery pacing.
+        Returns warmup status for the selected phone number, including sending limits and recent events used to pace delivery.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
@@ -98,10 +98,10 @@ class WarmupRequestBuilder(BaseRequestBuilder):
                 return "windowDays"
             return original_name
         
-        # The end date.
+        # End date of the reporting period.
         end_date: Optional[datetime.date] = None
 
-        # The start date.
+        # Start date of the reporting period.
         start_date: Optional[datetime.date] = None
 
         # The window days.

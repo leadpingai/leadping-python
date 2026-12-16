@@ -12,7 +12,7 @@ from .lead_company import LeadCompany
 @dataclass
 class LeadRequest_company(LeadCompany, Parsable):
     """
-    Business represented by a lead contact.
+    Business information for the company represented by a lead contact.
     """
     
     @staticmethod

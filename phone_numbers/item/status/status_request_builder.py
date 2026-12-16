@@ -98,10 +98,10 @@ class StatusRequestBuilder(BaseRequestBuilder):
                 return "windowDays"
             return original_name
         
-        # The end date.
+        # End date of the reporting period.
         end_date: Optional[datetime.date] = None
 
-        # The start date.
+        # Start date of the reporting period.
         start_date: Optional[datetime.date] = None
 
         # The window days.

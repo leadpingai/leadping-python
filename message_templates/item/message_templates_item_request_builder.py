@@ -55,7 +55,7 @@ class MessageTemplatesItemRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[MessageTemplate]:
         """
-        Use the template identifier returned by the organization’s template list.
+        Retrieve one reusable message draft using the template identifier returned by the organization’s template list.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[MessageTemplate]
         """
@@ -119,7 +119,7 @@ class MessageTemplatesItemRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Use the template identifier returned by the organization’s template list.
+        Retrieve one reusable message draft using the template identifier returned by the organization’s template list.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

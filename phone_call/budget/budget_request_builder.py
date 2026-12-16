@@ -32,7 +32,7 @@ class BudgetRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CallBudgetResponse]:
         """
-        Uses the current organization to determine the wallet and spending limits that apply.
+        Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[CallBudgetResponse]
         """
@@ -55,7 +55,7 @@ class BudgetRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Uses the current organization to determine the wallet and spending limits that apply.
+        Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

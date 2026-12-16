@@ -32,7 +32,7 @@ class CancelRequestBuilder(BaseRequestBuilder):
     
     async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SmsResponse]:
         """
-        Cancel a queued SMS message while its status is Scheduled to prevent sending and preserve the event record. Cancellation closes when message delivery begins.
+        Cancel a queued SMS while its status is Scheduled and keep the event record. You can no longer cancel once delivery begins.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[SmsResponse]
         """
@@ -58,7 +58,7 @@ class CancelRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Cancel a queued SMS message while its status is Scheduled to prevent sending and preserve the event record. Cancellation closes when message delivery begins.
+        Cancel a queued SMS while its status is Scheduled and keep the event record. You can no longer cancel once delivery begins.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

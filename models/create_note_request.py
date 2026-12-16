@@ -7,7 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class CreateNoteRequest(AdditionalDataHolder, Parsable):
     """
-    Defines the input used for create note.
+    Text to record when adding a note to a conversation.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

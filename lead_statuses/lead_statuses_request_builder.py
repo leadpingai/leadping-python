@@ -72,7 +72,7 @@ class LeadStatusesRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: LeadStatusRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[LeadStatusResponse]:
         """
-        Creates a reusable lead status for the current organization to categorize, organize, and track leads consistently throughout its sales and follow-up workflow.
+        Create a reusable lead status for your organization so team members can categorize leads and track their progress through follow-up.
         param body: Defines the editable values used to create or update a lead status.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[LeadStatusResponse]
@@ -112,7 +112,7 @@ class LeadStatusesRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: LeadStatusRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Creates a reusable lead status for the current organization to categorize, organize, and track leads consistently throughout its sales and follow-up workflow.
+        Create a reusable lead status for your organization so team members can categorize leads and track their progress through follow-up.
         param body: Defines the editable values used to create or update a lead status.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

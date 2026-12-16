@@ -22,7 +22,7 @@ class LeadRequest(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Business represented by a lead contact.
+    # Business information for the company represented by a lead contact.
     company: Optional[LeadRequest_company] = None
     # Public Leadping API schema for lead contact profile data.
     contact: Optional[LeadContact] = None
@@ -34,7 +34,7 @@ class LeadRequest(AdditionalDataHolder, Parsable):
     enabled: Optional[bool] = None
     # Stable unique identifier of an existing resource to update; omit it when the API assigns an identifier during creation.
     id: Optional[str] = None
-    # The service or purchase requested by a lead.
+    # Details of the service or purchase requested by a lead.
     inquiry: Optional[LeadRequest_inquiry] = None
     # Public Leadping API schema for lead attribution metadata data.
     metadata: Optional[LeadMetadata] = None

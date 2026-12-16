@@ -48,8 +48,8 @@ class NotesRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: CreateNoteRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[EventTableRow]:
         """
-        Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
-        param body: Defines the input used for create note.
+        Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
+        param body: Text to record when adding a note to a conversation.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[EventTableRow]
         """
@@ -77,8 +77,8 @@ class NotesRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: CreateNoteRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
-        param body: Defines the input used for create note.
+        Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
+        param body: Text to record when adding a note to a conversation.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

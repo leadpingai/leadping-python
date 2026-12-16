@@ -25,6 +25,8 @@ class SourceMetricsRow(AdditionalDataHolder, Parsable):
     name: Optional[str] = None
     # Current outcomes for non-deleted, non-demo leads created in the selected period.
     outcomes: Optional[CustomerLeadOutcomes] = None
+    # Current outcomes for non-deleted, non-demo leads created in the selected period.
+    previous_outcomes: Optional[CustomerLeadOutcomes] = None
     # Identifier of the source.
     source_id: Optional[str] = None
     
@@ -54,6 +56,7 @@ class SourceMetricsRow(AdditionalDataHolder, Parsable):
             "leads": lambda n : setattr(self, 'leads', n.get_int_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "outcomes": lambda n : setattr(self, 'outcomes', n.get_object_value(CustomerLeadOutcomes)),
+            "previousOutcomes": lambda n : setattr(self, 'previous_outcomes', n.get_object_value(CustomerLeadOutcomes)),
             "sourceId": lambda n : setattr(self, 'source_id', n.get_str_value()),
         }
         return fields
@@ -71,6 +74,7 @@ class SourceMetricsRow(AdditionalDataHolder, Parsable):
         writer.write_int_value("leads", self.leads)
         writer.write_str_value("name", self.name)
         writer.write_object_value("outcomes", self.outcomes)
+        writer.write_object_value("previousOutcomes", self.previous_outcomes)
         writer.write_str_value("sourceId", self.source_id)
         writer.write_additional_data_value(self.additional_data)
     

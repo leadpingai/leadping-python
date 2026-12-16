@@ -34,7 +34,7 @@ class ComplianceRequestBuilder(BaseRequestBuilder):
     async def put(self,body: ComplianceUpdateRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[UserResponse]:
         """
         Updates current-user compliance settings used for messaging eligibility, billing readiness, and organization account setup.
-        param body: Defines the input used for compliance update.
+        param body: Compliance settings to apply and the source of the update.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[UserResponse]
         """
@@ -65,7 +65,7 @@ class ComplianceRequestBuilder(BaseRequestBuilder):
     def to_put_request_information(self,body: ComplianceUpdateRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Updates current-user compliance settings used for messaging eligibility, billing readiness, and organization account setup.
-        param body: Defines the input used for compliance update.
+        param body: Compliance settings to apply and the source of the update.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

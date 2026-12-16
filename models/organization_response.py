@@ -64,7 +64,7 @@ class OrganizationResponse(AdditionalDataHolder, Parsable):
     billing_tax_id: Optional[str] = None
     # Destination status for outbound call attempts. Null uses the built-in Called status.
     called_lead_status_id: Optional[str] = None
-    # Organization preferences for call processing.
+    # Organization preferences for call recording, transcription and AI summaries.
     calling_settings: Optional[OrganizationCallingSettings] = None
     # Describes organization compliance policy data used in Leadping API requests and responses.
     compliance_policy: Optional[OrganizationResponse_compliancePolicy] = None

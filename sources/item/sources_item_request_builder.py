@@ -35,7 +35,7 @@ class SourcesItemRequestBuilder(BaseRequestBuilder):
     
     async def delete(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> None:
         """
-        Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+        Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: None
         """
@@ -112,7 +112,7 @@ class SourcesItemRequestBuilder(BaseRequestBuilder):
     
     def to_delete_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+        Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

@@ -31,7 +31,7 @@ class UnreadCountRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[int]:
         """
-        Returns the current user's unread notification count for badge updates and notification center state.
+        Returns the current user's unread notification count. Use it to refresh the badge without fetching the full notification list.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[int]
         """
@@ -54,7 +54,7 @@ class UnreadCountRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Returns the current user's unread notification count for badge updates and notification center state.
+        Returns the current user's unread notification count. Use it to refresh the badge without fetching the full notification list.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

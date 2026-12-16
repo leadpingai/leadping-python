@@ -7,7 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class OrganizationCallingSettings(AdditionalDataHolder, Parsable):
     """
-    Organization preferences for call processing.
+    Organization preferences for call recording, transcription and AI summaries.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

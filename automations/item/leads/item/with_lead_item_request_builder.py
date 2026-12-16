@@ -32,7 +32,7 @@ class WithLeadItemRequestBuilder(BaseRequestBuilder):
     
     async def delete(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[bool]:
         """
-        Cancels this lead's open runs for the selected automation.
+        Cancels the selected lead's open runs for this automation. Runs for other leads in the same automation continue.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[bool]
         """
@@ -54,7 +54,7 @@ class WithLeadItemRequestBuilder(BaseRequestBuilder):
     
     def to_delete_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Cancels this lead's open runs for the selected automation.
+        Cancels the selected lead's open runs for this automation. Runs for other leads in the same automation continue.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

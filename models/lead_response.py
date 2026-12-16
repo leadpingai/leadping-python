@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 @dataclass
 class LeadResponse(AdditionalDataHolder, Parsable):
     """
-    Describes lead data returned by Leadping.
+    Lead contact details, source attribution and current workflow status.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
@@ -41,7 +41,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
     assigned_to: Optional[LeadResponse_assignedTo] = None
     # Leadping user currently responsible for this lead, or null when it is in the unassigned queue.
     assigned_to_user_id: Optional[str] = None
-    # Business represented by a lead contact.
+    # Business information for the company represented by a lead contact.
     company: Optional[LeadResponse_company] = None
     # Public Leadping API schema for lead contact profile data.
     contact: Optional[LeadContact] = None
@@ -63,7 +63,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
     has_source_sms_consent: Optional[bool] = None
     # Stable unique identifier of the resource.
     id: Optional[str] = None
-    # The service or purchase requested by a lead.
+    # Details of the service or purchase requested by a lead.
     inquiry: Optional[LeadResponse_inquiry] = None
     # Indicates whether the lead has been archived in Leadping.
     is_archived: Optional[bool] = None

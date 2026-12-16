@@ -32,7 +32,7 @@ class DownloadRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[DownloadRequestBuilderGetQueryParameters]] = None) -> Optional[UserDataExportDownloadResponse]:
         """
-        Validates an export download token and redirects to the generated file when the current-user report is ready.
+        Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[UserDataExportDownloadResponse]
         """
@@ -58,7 +58,7 @@ class DownloadRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[DownloadRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Validates an export download token and redirects to the generated file when the current-user report is ready.
+        Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -80,7 +80,7 @@ class DownloadRequestBuilder(BaseRequestBuilder):
     @dataclass
     class DownloadRequestBuilderGetQueryParameters():
         """
-        Validates an export download token and redirects to the generated file when the current-user report is ready.
+        Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
         """
         # Whether to redirect to the temporary file URL. Set to false to return the URL as JSON.
         redirect: Optional[bool] = None

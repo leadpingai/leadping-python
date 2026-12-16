@@ -32,7 +32,7 @@ class WithCallEventItemRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CallEventTableRow]:
         """
-        Returns one call event, including call metadata, provider status, related lead, and communication context.
+        Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[CallEventTableRow]
         """
@@ -57,7 +57,7 @@ class WithCallEventItemRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Returns one call event, including call metadata, provider status, related lead, and communication context.
+        Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

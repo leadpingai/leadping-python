@@ -32,7 +32,7 @@ class OutboundReadinessRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[OutboundReadinessRequestBuilderGetQueryParameters]] = None) -> Optional[OutgoingNumberSelectionResponse]:
         """
-        Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+        Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[OutgoingNumberSelectionResponse]
         """
@@ -57,7 +57,7 @@ class OutboundReadinessRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[OutboundReadinessRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+        Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -79,7 +79,7 @@ class OutboundReadinessRequestBuilder(BaseRequestBuilder):
     @dataclass
     class OutboundReadinessRequestBuilderGetQueryParameters():
         """
-        Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+        Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
         """
         # Whether to check call readiness. When false, checks SMS readiness.
         voice: Optional[bool] = None

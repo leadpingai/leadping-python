@@ -33,7 +33,7 @@ class CloneRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: CloneAutomationRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[AutomationResponse]:
         """
-        The Location header identifies the new workflow. Enable it separately when it is ready to run.
+        Create a disabled copy of an automation in the same organization. Use the Location header to review the copy before enabling it.
         param body: Supplies the name of the new, disabled copy of an automation.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[AutomationResponse]
@@ -62,7 +62,7 @@ class CloneRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: CloneAutomationRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        The Location header identifies the new workflow. Enable it separately when it is ready to run.
+        Create a disabled copy of an automation in the same organization. Use the Location header to review the copy before enabling it.
         param body: Supplies the name of the new, disabled copy of an automation.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

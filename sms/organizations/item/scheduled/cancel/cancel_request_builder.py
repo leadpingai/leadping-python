@@ -31,7 +31,7 @@ class CancelRequestBuilder(BaseRequestBuilder):
     
     async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[int]:
         """
-        Returns the number of scheduled messages cancelled for the specified organization.
+        Cancels scheduled SMS messages for the specified organization and returns the number of messages that were cancelled.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[int]
         """
@@ -52,7 +52,7 @@ class CancelRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Returns the number of scheduled messages cancelled for the specified organization.
+        Cancels scheduled SMS messages for the specified organization and returns the number of messages that were cancelled.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
