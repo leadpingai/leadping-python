@@ -18,6 +18,8 @@ class AdminDemoPreferences(AdditionalDataHolder, Parsable):
     show_demo_markers: Optional[bool] = None
     # Whether platform admin controls appear when viewing an organization.
     show_organization_admin_controls: Optional[bool] = None
+    # Whether financial metrics appear on the platform overview.
+    show_overview_financials: Optional[bool] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> AdminDemoPreferences:
@@ -39,6 +41,7 @@ class AdminDemoPreferences(AdditionalDataHolder, Parsable):
             "showDemoData": lambda n : setattr(self, 'show_demo_data', n.get_bool_value()),
             "showDemoMarkers": lambda n : setattr(self, 'show_demo_markers', n.get_bool_value()),
             "showOrganizationAdminControls": lambda n : setattr(self, 'show_organization_admin_controls', n.get_bool_value()),
+            "showOverviewFinancials": lambda n : setattr(self, 'show_overview_financials', n.get_bool_value()),
         }
         return fields
     
@@ -53,6 +56,7 @@ class AdminDemoPreferences(AdditionalDataHolder, Parsable):
         writer.write_bool_value("showDemoData", self.show_demo_data)
         writer.write_bool_value("showDemoMarkers", self.show_demo_markers)
         writer.write_bool_value("showOrganizationAdminControls", self.show_organization_admin_controls)
+        writer.write_bool_value("showOverviewFinancials", self.show_overview_financials)
         writer.write_additional_data_value(self.additional_data)
     
 
