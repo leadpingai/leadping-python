@@ -41,6 +41,8 @@ class LeadResponse(AdditionalDataHolder, Parsable):
     assigned_to: Optional[LeadResponse_assignedTo] = None
     # Leadping user currently responsible for this lead, or null when it is in the unassigned queue.
     assigned_to_user_id: Optional[str] = None
+    # Names of the distinct automations in which this lead is currently enrolled.
+    automation_names: Optional[list[str]] = None
     # Business information for the company represented by a lead contact.
     company: Optional[LeadResponse_company] = None
     # Public Leadping API schema for lead contact profile data.
@@ -59,6 +61,8 @@ class LeadResponse(AdditionalDataHolder, Parsable):
     deleted_by_user_id: Optional[str] = None
     # Whether the lead is enabled.
     enabled: Optional[bool] = None
+    # Whether the uploader attested to automated quote texts for this phone.
+    has_file_attestation: Optional[bool] = None
     # Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.
     has_source_sms_consent: Optional[bool] = None
     # Stable unique identifier of the resource.
@@ -143,6 +147,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
             "archivedByUserId": lambda n : setattr(self, 'archived_by_user_id', n.get_str_value()),
             "assignedTo": lambda n : setattr(self, 'assigned_to', n.get_object_value(LeadResponse_assignedTo)),
             "assignedToUserId": lambda n : setattr(self, 'assigned_to_user_id', n.get_str_value()),
+            "automationNames": lambda n : setattr(self, 'automation_names', n.get_collection_of_primitive_values(str)),
             "company": lambda n : setattr(self, 'company', n.get_object_value(LeadResponse_company)),
             "contact": lambda n : setattr(self, 'contact', n.get_object_value(LeadContact)),
             "contactPreferences": lambda n : setattr(self, 'contact_preferences', n.get_object_value(LeadResponse_contactPreferences)),
@@ -152,6 +157,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
             "deletedAt": lambda n : setattr(self, 'deleted_at', n.get_datetime_value()),
             "deletedByUserId": lambda n : setattr(self, 'deleted_by_user_id', n.get_str_value()),
             "enabled": lambda n : setattr(self, 'enabled', n.get_bool_value()),
+            "hasFileAttestation": lambda n : setattr(self, 'has_file_attestation', n.get_bool_value()),
             "hasSourceSmsConsent": lambda n : setattr(self, 'has_source_sms_consent', n.get_bool_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "inquiry": lambda n : setattr(self, 'inquiry', n.get_object_value(LeadResponse_inquiry)),
@@ -184,6 +190,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
         writer.write_str_value("archivedByUserId", self.archived_by_user_id)
         writer.write_object_value("assignedTo", self.assigned_to)
         writer.write_str_value("assignedToUserId", self.assigned_to_user_id)
+        writer.write_collection_of_primitive_values("automationNames", self.automation_names)
         writer.write_object_value("company", self.company)
         writer.write_object_value("contact", self.contact)
         writer.write_object_value("contactPreferences", self.contact_preferences)
@@ -193,6 +200,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
         writer.write_datetime_value("deletedAt", self.deleted_at)
         writer.write_str_value("deletedByUserId", self.deleted_by_user_id)
         writer.write_bool_value("enabled", self.enabled)
+        writer.write_bool_value("hasFileAttestation", self.has_file_attestation)
         writer.write_bool_value("hasSourceSmsConsent", self.has_source_sms_consent)
         writer.write_str_value("id", self.id)
         writer.write_object_value("inquiry", self.inquiry)

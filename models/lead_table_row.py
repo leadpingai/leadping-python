@@ -32,6 +32,8 @@ class LeadTableRow(AdditionalDataHolder, Parsable):
     assigned_to: Optional[LeadTableRow_assignedTo] = None
     # Leadping user currently responsible for this lead, or null when unassigned.
     assigned_to_user_id: Optional[str] = None
+    # Names of the automations in which this lead is currently enrolled.
+    automation_names: Optional[list[str]] = None
     # Optional profile image URL explicitly associated with the lead.
     avatar_url: Optional[str] = None
     # UTC timestamp when this lead table row was created.
@@ -117,6 +119,7 @@ class LeadTableRow(AdditionalDataHolder, Parsable):
             "archivedByUserId": lambda n : setattr(self, 'archived_by_user_id', n.get_str_value()),
             "assignedTo": lambda n : setattr(self, 'assigned_to', n.get_object_value(LeadTableRow_assignedTo)),
             "assignedToUserId": lambda n : setattr(self, 'assigned_to_user_id', n.get_str_value()),
+            "automationNames": lambda n : setattr(self, 'automation_names', n.get_collection_of_primitive_values(str)),
             "avatarUrl": lambda n : setattr(self, 'avatar_url', n.get_str_value()),
             "createdAt": lambda n : setattr(self, 'created_at', n.get_datetime_value()),
             "currentLeadStatus": lambda n : setattr(self, 'current_lead_status', n.get_object_value(LeadTableRow_currentLeadStatus)),
@@ -156,6 +159,7 @@ class LeadTableRow(AdditionalDataHolder, Parsable):
         writer.write_str_value("archivedByUserId", self.archived_by_user_id)
         writer.write_object_value("assignedTo", self.assigned_to)
         writer.write_str_value("assignedToUserId", self.assigned_to_user_id)
+        writer.write_collection_of_primitive_values("automationNames", self.automation_names)
         writer.write_str_value("avatarUrl", self.avatar_url)
         writer.write_datetime_value("createdAt", self.created_at)
         writer.write_object_value("currentLeadStatus", self.current_lead_status)
