@@ -61,6 +61,8 @@ class LeadResponse(AdditionalDataHolder, Parsable):
     deleted_by_user_id: Optional[str] = None
     # Whether the lead is enabled.
     enabled: Optional[bool] = None
+    # Whether a platform admin approved source consent specifically for this lead and phone.
+    has_admin_source_consent: Optional[bool] = None
     # Whether the uploader attested to automated quote texts for this phone.
     has_file_attestation: Optional[bool] = None
     # Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.
@@ -157,6 +159,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
             "deletedAt": lambda n : setattr(self, 'deleted_at', n.get_datetime_value()),
             "deletedByUserId": lambda n : setattr(self, 'deleted_by_user_id', n.get_str_value()),
             "enabled": lambda n : setattr(self, 'enabled', n.get_bool_value()),
+            "hasAdminSourceConsent": lambda n : setattr(self, 'has_admin_source_consent', n.get_bool_value()),
             "hasFileAttestation": lambda n : setattr(self, 'has_file_attestation', n.get_bool_value()),
             "hasSourceSmsConsent": lambda n : setattr(self, 'has_source_sms_consent', n.get_bool_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
@@ -200,6 +203,7 @@ class LeadResponse(AdditionalDataHolder, Parsable):
         writer.write_datetime_value("deletedAt", self.deleted_at)
         writer.write_str_value("deletedByUserId", self.deleted_by_user_id)
         writer.write_bool_value("enabled", self.enabled)
+        writer.write_bool_value("hasAdminSourceConsent", self.has_admin_source_consent)
         writer.write_bool_value("hasFileAttestation", self.has_file_attestation)
         writer.write_bool_value("hasSourceSmsConsent", self.has_source_sms_consent)
         writer.write_str_value("id", self.id)
