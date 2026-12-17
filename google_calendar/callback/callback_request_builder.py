@@ -31,7 +31,7 @@ class CallbackRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[CallbackRequestBuilderGetQueryParameters]] = None) -> None:
         """
-        Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+        Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: None
         """
@@ -49,7 +49,7 @@ class CallbackRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[CallbackRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+        Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -71,7 +71,7 @@ class CallbackRequestBuilder(BaseRequestBuilder):
     @dataclass
     class CallbackRequestBuilderGetQueryParameters():
         """
-        Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+        Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
         """
         # Authorization code returned by Google after consent.
         code: Optional[str] = None

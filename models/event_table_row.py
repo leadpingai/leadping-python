@@ -35,8 +35,10 @@ class EventTableRow(AdditionalDataHolder, Parsable):
     automation_outcome: Optional[str] = None
     # Automation run ID opened from this automation event.
     automation_run_id: Optional[str] = None
-    # Customer-visible reason a text step failed in the associated automation run.
+    # Customer-visible reason a text step failed or was skipped in the associated automation run.
     automation_text_failure: Optional[str] = None
+    # Whether the automated text was skipped before sending.
+    automation_text_skipped: Optional[bool] = None
     # Monetary amount billed for this Leadping communication or transaction.
     billable_amount: Optional[float] = None
     # Billing state for this communication, charge, or transaction.
@@ -185,6 +187,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
             "automationOutcome": lambda n : setattr(self, 'automation_outcome', n.get_str_value()),
             "automationRunId": lambda n : setattr(self, 'automation_run_id', n.get_str_value()),
             "automationTextFailure": lambda n : setattr(self, 'automation_text_failure', n.get_str_value()),
+            "automationTextSkipped": lambda n : setattr(self, 'automation_text_skipped', n.get_bool_value()),
             "billableAmount": lambda n : setattr(self, 'billable_amount', n.get_float_value()),
             "billingStatus": lambda n : setattr(self, 'billing_status', n.get_str_value()),
             "blockedAt": lambda n : setattr(self, 'blocked_at', n.get_datetime_value()),
@@ -258,6 +261,7 @@ class EventTableRow(AdditionalDataHolder, Parsable):
         writer.write_str_value("automationOutcome", self.automation_outcome)
         writer.write_str_value("automationRunId", self.automation_run_id)
         writer.write_str_value("automationTextFailure", self.automation_text_failure)
+        writer.write_bool_value("automationTextSkipped", self.automation_text_skipped)
         writer.write_float_value("billableAmount", self.billable_amount)
         writer.write_str_value("billingStatus", self.billing_status)
         writer.write_datetime_value("blockedAt", self.blocked_at)

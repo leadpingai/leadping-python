@@ -20,6 +20,10 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
 
     # Automation actions configured or returned for this workflow.
     actions: Optional[list[AutomationActionRunRecord]] = None
+    # Booking that triggered this run.
+    appointment_id: Optional[str] = None
+    # Original start time used to detect a rescheduled booking.
+    appointment_start_at: Optional[datetime.datetime] = None
     # Automation ID connected to this workflow, run, or event.
     automation_id: Optional[str] = None
     # Persisted origin of an automation run and the events produced by its actions.
@@ -87,6 +91,8 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
 
         fields: dict[str, Callable[[Any], None]] = {
             "actions": lambda n : setattr(self, 'actions', n.get_collection_of_object_values(AutomationActionRunRecord)),
+            "appointmentId": lambda n : setattr(self, 'appointment_id', n.get_str_value()),
+            "appointmentStartAt": lambda n : setattr(self, 'appointment_start_at', n.get_datetime_value()),
             "automationId": lambda n : setattr(self, 'automation_id', n.get_str_value()),
             "automationLineage": lambda n : setattr(self, 'automation_lineage', n.get_object_value(AutomationRunRecord_automationLineage)),
             "awaitingSmsReply": lambda n : setattr(self, 'awaiting_sms_reply', n.get_bool_value()),
@@ -119,6 +125,8 @@ class AutomationRunRecord(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_collection_of_object_values("actions", self.actions)
+        writer.write_str_value("appointmentId", self.appointment_id)
+        writer.write_datetime_value("appointmentStartAt", self.appointment_start_at)
         writer.write_str_value("automationId", self.automation_id)
         writer.write_object_value("automationLineage", self.automation_lineage)
         writer.write_bool_value("awaitingSmsReply", self.awaiting_sms_reply)
